@@ -100,7 +100,7 @@ header.hide{transform:translateY(-100%)}
 }
 
 /* вход */
-.intro{position:fixed;inset:0;z-index:60;background:var(--ink);pointer-events:none}
+.intro{display:none!important;position:fixed;inset:0;z-index:60;background:var(--ink);pointer-events:none}
 .intro .irow{position:absolute;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-50%);display:grid;grid-template-columns:1fr var(--ww,240px) 1fr;column-gap:clamp(20px,2.4vw,40px);align-items:center}
 .intro .wd.l{justify-self:end}
 .intro .wd{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3.3vw,56px);letter-spacing:-.015em;overflow:hidden;line-height:1.2;white-space:nowrap}
@@ -692,7 +692,7 @@ function heroIn(){$$('#hero .sp,#hero .rv').forEach(function(e){e.classList.add(
 /* вход-ритуал: окно с фото раскрывается в первый экран */
 var intro=D.getElementById('intro'),seen=false;try{seen=sessionStorage.getItem('cimIntro')==='1'}catch(e){}
 function endIntro(){intro.remove();heroIn();arm()}
-if(calm||seen||scrollY>40){endIntro()}else{
+if(true){endIntro()}else{
  try{sessionStorage.setItem('cimIntro','1')}catch(e){}
  D.documentElement.style.overflow='hidden';
  var win=D.getElementById('win'),vw=innerWidth,vh=innerHeight,ww=Math.min(vw*.15,240),wh=ww*.62,cx=vw*.5,cy=vh*.5;
