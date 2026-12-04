@@ -111,7 +111,7 @@
     '.cimh{opacity:0;transition:opacity .3s ease}.cimh.is-ready{opacity:1}',
 
     /* слева — контекст страницы */
-    '.cimh-left{justify-self:start;display:flex;align-items:center;gap:28px;min-width:0;font-size:14px;line-height:20px;color:var(--c2);white-space:nowrap;transition:opacity .3s}',
+    '.cimh-left{grid-column:2;justify-self:center;display:flex;align-items:center;gap:28px;min-width:0;font-size:14px;line-height:20px;color:var(--c2);white-space:nowrap;transition:opacity .3s}',
     '.cimh-left .meta,.cimh-left .hd-l{font:inherit;font-size:14px;letter-spacing:0;text-transform:none;color:var(--c2)}',
     '.cimh-left .mode{display:flex;gap:28px}',
     '.cimh-left .mode button{font:inherit;font-size:14px;line-height:20px;letter-spacing:0;text-transform:none;font-weight:400;padding:6px 0;background:none;border:0;color:var(--c3);cursor:pointer;position:relative;transition:color .4s}',
@@ -120,11 +120,9 @@
     '.cimh-left .mode button[aria-pressed="true"]::after{transform:scaleX(1)}',
 
     /* по центру — логотип и раздел */
-    '.cimh-brand{display:flex;align-items:center;gap:10px}',
+    '.cimh-brand{grid-column:1;justify-self:start;display:flex;align-items:center;gap:18px}',
     '.cimh.is-home .cimh-left{display:none}',
-    '.cimh.is-home .cimh-brand{grid-column:1;justify-self:start}',
-    '.cimh.is-home .cimh-home{width:36px;height:51px}',
-    '.cimh-home{display:block;width:38px;height:38px;flex:none;transition:opacity .3s,width .5s var(--ease),height .5s var(--ease)}',
+    '.cimh-home{display:block;width:36px;height:51px;flex:none;transition:opacity .3s,width .5s var(--ease),height .5s var(--ease)}',
     '.cimh-home:hover{opacity:.72}',
     '.cimh-home svg{display:block;width:100%;height:100%}',
     '.cimh-home path{fill:currentColor}',
@@ -185,12 +183,11 @@
     '.cimh-brand,.cimh.is-home .cimh-brand{grid-column:1}',
     '.cimh-left,.cimh-right .cimh-cta{display:none}',
     '.cimh-brand{justify-self:start}',
-    '.cimh-home{width:32px;height:32px}',
+    '.cimh-home{width:29px;height:41px}',
     '.cimh-label{font-size:16px}',
     '.cimh-mgrid,.cimh-mgrid.no-cover{height:auto;min-height:100%;grid-template-columns:1fr;grid-template-rows:none;row-gap:36px;padding-top:calc(var(--h) + 28px)}',
     '.cimh-cover{display:none}',
     '.cimh-mfoot{grid-column:1}',
-    '.cimh.is-home .cimh-home{width:29px;height:41px}',
     '.cimh-big a{font-size:clamp(32px,9vw,44px)}',
     '.cimh-mfoot{flex-direction:column;align-items:flex-start}',
     '.cimh-mfoot p{flex-direction:column;gap:4px}',
@@ -217,7 +214,7 @@
   function ac(h, key) { return cur(h, key) ? ' aria-current="page"' : ''; }
 
   function conf(path) {
-    var key = ALIAS[path] || path, p = PAGES[key] || {};
+    var key = ALIAS[path] || path; if (!PAGES[key] && !document.querySelector('[data-cim-page]')) key = '/'; var p = PAGES[key] || {};
     var c = { key: key, label: p.label || null, meta: p.meta || null, cta: p.cta || null, sticky: p.sticky,
       anchors: (p.anchors || []).map(function (a) { return { t: a[0], h: a[1] }; }) };
     var el = document.querySelector('[data-cim-page]');
@@ -255,11 +252,11 @@
 
     var html =
       '<div class="cimh-bar">' +
-        '<div class="cimh-left">' + (c.meta ? '<span class="meta">' + esc(c.meta) + '</span>' : '') + '</div>' +
         '<div class="cimh-brand">' +
-          '<a class="cimh-home" ' + href('/') + ' aria-label="Центр Искусств Москва — на главную"><svg viewBox="' + (isHome ? '0 0 412 586' : '0 0 590 586') + '" aria-hidden="true"><path fill-rule="evenodd" d="' + (isHome ? LOGO_MARK : LOGO_D) + '"/></svg></a>' +
+          '<a class="cimh-home" ' + href('/') + ' aria-label="Центр Искусств Москва — на главную"><svg viewBox="0 0 412 586" aria-hidden="true"><path fill-rule="evenodd" d="' + LOGO_MARK + '"/></svg></a>' +
           (c.label ? '<a class="cimh-label" href="#top" data-cimh-anchor aria-label="' + esc(c.label) + ' — в начало страницы">' + esc(c.label) + '</a>' : '') +
         '</div>' +
+        '<div class="cimh-left">' + (c.meta ? '<span class="meta">' + esc(c.meta) + '</span>' : '') + '</div>' +
         '<div class="cimh-right">' +
           (c.cta ? '<a class="cimh-cta" ' + ctaAttr + '>' + esc(c.cta.t) + '</a>' : '') +
           '<button class="cimh-mbtn" type="button" aria-expanded="false" aria-controls="cimh-menu"><span class="cimh-mtxt">Меню</span><i class="cimh-burger" aria-hidden="true"></i></button>' +
