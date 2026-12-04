@@ -106,7 +106,7 @@
     '.cimh.is-open .cimh-bar{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}',
     '.cimh.is-open .cimh-bar::after{opacity:0}',
     '.cimh.is-hidden .cimh-bar{transform:translateY(-100%)}',
-    '.cimh{opacity:0;transition:opacity .8s ease .2s}.cimh.is-ready{opacity:1}',
+    '.cimh{opacity:0;transition:opacity .3s ease}.cimh.is-ready{opacity:1}',
 
     /* слева — контекст страницы */
     '.cimh-left{justify-self:start;display:flex;align-items:center;gap:28px;min-width:0;font-size:14px;line-height:20px;color:var(--c2);white-space:nowrap;transition:opacity .3s}',
@@ -188,11 +188,7 @@
     '.cimh-mgrid,.cimh-mgrid.no-cover{height:auto;min-height:100%;grid-template-columns:1fr;grid-template-rows:none;row-gap:36px;padding-top:calc(var(--h) + 28px)}',
     '.cimh-cover{display:none}',
     '.cimh-mfoot{grid-column:1}',
-    '.cimh.is-home{--h:104px}.cimh.is-home.is-solid{--h:64px}',
-    '.cimh.is-home .cimh-home{width:54px;height:77px}.cimh.is-home.is-solid .cimh-home{width:29px;height:41px}',
-    '.cimh.is-home .cimh-bar{align-items:center;padding-top:6px}.cimh.is-home.is-solid .cimh-bar{padding-top:0}',
-    '.cimh.is-home .cimh-mbtn{width:48px;height:48px;justify-content:center;border:1px solid rgba(243,237,228,.4);border-radius:50%;padding:0;margin-right:-2px;transition:border-color .4s}',
-    '.cimh.is-home .cimh-mtxt{display:none}.cimh.is-home .cimh-right{justify-self:end}',
+    '.cimh.is-home .cimh-home{width:29px;height:41px}',
     '.cimh-big a{font-size:clamp(32px,9vw,44px)}',
     '.cimh-mfoot{flex-direction:column;align-items:flex-start}',
     '.cimh-mfoot p{flex-direction:column;gap:4px}',
@@ -363,11 +359,18 @@
 
   window.CIMHeader = { init: init, SITE: SITE, PAGES: PAGES };
 
+  // стили и скрытие старой шапки — сразу при загрузке скрипта, чтобы шапка не мелькала и не ждала остальной страницы
+  function injectCss() {
+    if (document.getElementById('cimh-css')) return;
+    var st = document.createElement('style'); st.id = 'cimh-css'; st.textContent = CSS; (document.head || document.documentElement).appendChild(st);
+  }
+  if (!window.CIMH_DEMO) { injectCss(); document.documentElement.classList.add('cimh-on'); }
+
   function start() {
-    if (document.querySelector('.t-records[data-tilda-mode="edit"]')) return; // редактор Тильды
-    if (!document.getElementById('cimh-css')) {
-      var st = document.createElement('style'); st.id = 'cimh-css'; st.textContent = CSS; document.head.appendChild(st);
+    if (document.querySelector('.t-records[data-tilda-mode="edit"]')) { // редактор Тильды: ничего не трогаем
+      document.documentElement.classList.remove('cimh-on'); var cs = document.getElementById('cimh-css'); if (cs) cs.remove(); return;
     }
+    injectCss();
     if (window.CIMH_DEMO) return;
     proto = !/(^|\.)artcentre\.(online|moscow)$/.test(location.hostname) && !/\.tilda\.ws$/.test(location.hostname);
     init();
