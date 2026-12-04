@@ -70,7 +70,8 @@
     '/upd-business-test': '/business',
     '/concert': '/concert_in_the_dark',
     '/sad-serdtsa-test': '/sad-serdtsa',
-    '/home': '/'
+    '/home': '/',
+    '/home2': '/'
   };
 
   // На тестовом сервере (не artcentre.*) ссылки ведут в папки прототипов, остальные разделы — на живой сайт
@@ -119,7 +120,7 @@
     '.cimh-brand{display:flex;align-items:center;gap:10px}',
     '.cimh.is-home .cimh-left{display:none}',
     '.cimh.is-home .cimh-brand{grid-column:1;justify-self:start}',
-    '.cimh.is-home .cimh-home{width:27px}',
+    '.cimh.is-home .cimh-home{width:36px;height:51px}',
     '.cimh-home{display:block;width:38px;height:38px;flex:none;transition:opacity .3s}',
     '.cimh-home:hover{opacity:.72}',
     '.cimh-home svg{display:block;width:100%;height:100%}',
@@ -186,7 +187,7 @@
     '.cimh-mgrid,.cimh-mgrid.no-cover{height:auto;min-height:100%;grid-template-columns:1fr;grid-template-rows:none;row-gap:36px;padding-top:calc(var(--h) + 28px)}',
     '.cimh-cover{display:none}',
     '.cimh-mfoot{grid-column:1}',
-    '.cimh.is-home .cimh-home{width:22px}',
+    '.cimh.is-home .cimh-home{width:29px;height:41px}',
     '.cimh-big a{font-size:clamp(32px,9vw,44px)}',
     '.cimh-mfoot{flex-direction:column;align-items:flex-start}',
     '.cimh-mfoot p{flex-direction:column;gap:4px}',
