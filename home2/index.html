@@ -110,6 +110,10 @@ section{position:relative;padding:var(--sec) var(--pad)}
 .evc .ph img{left:50%;right:auto;width:30vw;max-width:none;min-width:100%;transform:translate3d(-50%,0,0) scale(1);transition:transform 1.4s var(--ease);will-change:transform;backface-visibility:hidden}
 .evc:hover .ph img{transform:translate3d(-50%,0,0) scale(1.05)}
 .evr.wait{pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+ .js .evr .evc{opacity:0;transform:translateY(40px);transition:opacity 1.3s var(--ease) calc(var(--i) * 90ms),transform 1.5s var(--ease) calc(var(--i) * 90ms),flex-grow .9s var(--ease)}
+ .js .evr.in .evc{opacity:1;transform:none}
+}
 .evc .top,.evc .bot{position:absolute;z-index:2;left:clamp(16px,1.5vw,24px);right:clamp(16px,1.5vw,24px)}
 .evc .top{top:clamp(16px,1.5vw,24px)}.evc .bot{bottom:clamp(18px,1.6vw,26px)}
 .evc h3{font-weight:300;font-size:clamp(18px,1.35vw,24px);line-height:1.12;letter-spacing:-.01em;text-shadow:0 1px 2px rgba(0,0,0,.4),0 2px 18px rgba(0,0,0,.5)}
@@ -131,6 +135,7 @@ section{position:relative;padding:var(--sec) var(--pad)}
 .bc .ph img{transition:transform 1.8s var(--ease)}
 .bc:hover .ph img{transform:scale(1.05)}
 .bn{padding-bottom:0}
+.bc .more{display:none}
 .bc .cap{text-shadow:0 1px 2px rgba(0,0,0,.4),0 2px 20px rgba(0,0,0,.5)}
 .bc .cap{position:absolute;z-index:2;left:clamp(20px,2vw,32px);right:clamp(20px,2vw,32px);bottom:clamp(20px,2vw,32px)}
 .bc h3{font-weight:300;font-size:clamp(28px,2.6vw,46px);line-height:1.06;letter-spacing:-.02em}
@@ -179,15 +184,23 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
  .hero .btn:not(.fill){border-color:rgba(243,237,228,.3);background:rgba(14,11,10,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
  .hero h1{max-width:9ch;line-height:.96}
  .af-track{scroll-snap-type:x mandatory;cursor:auto}
- .af-card{width:76vw}
+ .af-card{width:72vw}
  .ab-g{grid-template-columns:1fr;height:auto;min-height:0;gap:12px}.ab-tx{padding:0}.ab-r{display:contents}.ab-r figure{aspect-ratio:4/3;flex:none}
- .evc{flex:none;width:68vw;min-width:0;aspect-ratio:3/4;scroll-snap-align:start}
+ .evc{flex:none;width:72vw;min-width:0;aspect-ratio:4/5;scroll-snap-align:start}
  .evc h3{font-size:21px}
  .evc .ph img,.evc:hover .ph img{left:0;width:100%;transform:none!important}
- .ev2 h2{max-width:none;font-size:23px;line-height:1.15}
+ .ev2 h2{max-width:none;font-size:29px;line-height:1.12}
  .vid{height:auto;min-height:0;aspect-ratio:4/5;margin:0 var(--pad)}
- .bn-g{grid-template-columns:1fr}.bc,.c-cons,.c-gal,.c-neuro,.c-shop{grid-column:1;aspect-ratio:4/4.4}.bc.s{aspect-ratio:16/10}
- .au-g{grid-template-columns:1fr;height:auto;min-height:0;gap:28px}.au-im{min-height:0;aspect-ratio:4/3}.au-p{background:none;padding:0}.au-p .h2{margin-top:0}.au-p .acts{margin-top:28px}
+ .bn-g{display:flex;flex-direction:column;gap:44px;height:auto;min-height:0}
+ .bc,.bc.s{display:block;grid-column:auto;grid-row:auto;aspect-ratio:auto;background:none;overflow:visible}
+ .bc.shade-b::after{display:none}
+ .bc .ph{position:relative;inset:auto;aspect-ratio:4/3}
+ .bc .cap,.bc .cap{position:static;padding-top:18px;text-shadow:none}
+ .bc h3,.bc.s h3{font-size:26px;line-height:1.1;max-width:none}
+ .bc p{margin-top:10px;font-size:15px;line-height:1.55;max-width:none}
+ .bc .more{display:inline-block;margin-top:16px}
+ .au{padding-top:44px}
+ .au-g{grid-template-columns:1fr;height:auto;min-height:0;gap:36px}.au-im{order:2;min-height:0;aspect-ratio:4/3}.au-p .h2{font-size:29px}.au-p{background:none;padding:0}.au-p .h2{margin-top:0}.au-p .acts{margin-top:28px}
  .au-p .acts{flex-direction:column;align-items:stretch}.au-p .btn{width:100%}
  .fg{grid-template-columns:1fr 1fr;row-gap:36px}
 }
@@ -226,12 +239,12 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
 
 <section class="ev2" id="events">
   <h2 class="sp">Корпоративные и&nbsp;частные мероприятия <em>с&nbsp;акцентом на&nbsp;смысл, культуру и&nbsp;впечатления</em></h2>
-  <div class="evr rv t1 wait" id="evr">
-    <a class="evc" href="/business"><div class="ph"><img src="img/tours.jpg" alt="Приватные экскурсии" loading="lazy"></div><div class="top"><h3>Приватные<br>экскурсии</h3></div><div class="bot"><b class="num">20+</b></div></a>
-    <a class="evc" href="/dinner"><div class="ph"><img src="img/dinner.jpg" alt="Гастрономический ужин" loading="lazy" style="object-position:50% 60%"></div><div class="top"><span class="pill">Еда как искусство</span></div><div class="bot"><h3>Гастрономический<br>ужин</h3></div></a>
-    <a class="evc" href="/business"><div class="ph"><img src="img/lectures.jpg" alt="Камерные лекции и дискуссии" loading="lazy"></div><div class="top"><h3>Камерные<br>лекции<br>и&nbsp;дискуссии</h3></div><div class="bot"><span class="faces"><img src="img/expert1.png" alt="Спикер"><img src="img/expert2.png" alt="Спикер"><i>+10</i></span></div></a>
-    <a class="evc" href="/business"><div class="ph"><img src="img/rent.jpg" alt="Аренда галереи" loading="lazy"></div><div class="top"><span class="pill">Ивент под ключ</span></div><div class="bot"><h3>Аренда<br>галереи</h3></div></a>
-    <a class="evc" href="/concerts"><div class="ph"><img src="img/concerts.jpg" alt="Концертные программы" loading="lazy"></div><div class="top"><h3>Концертные<br>программы</h3></div><div class="bot"><b class="num">6+</b></div></a>
+  <div class="evr wait" id="evr">
+    <a class="evc" style="--i:0" href="/business"><div class="ph"><img src="img/tours.jpg" alt="Приватные экскурсии" loading="lazy"></div><div class="top"><h3>Приватные<br>экскурсии</h3></div><div class="bot"><b class="num">20+</b></div></a>
+    <a class="evc" style="--i:1" href="/dinner"><div class="ph"><img src="img/dinner.jpg" alt="Гастрономический ужин" loading="lazy" style="object-position:50% 60%"></div><div class="top"><span class="pill">Еда как искусство</span></div><div class="bot"><h3>Гастрономический<br>ужин</h3></div></a>
+    <a class="evc" style="--i:2" href="/business"><div class="ph"><img src="img/lectures.jpg" alt="Камерные лекции и дискуссии" loading="lazy"></div><div class="top"><h3>Камерные<br>лекции<br>и&nbsp;дискуссии</h3></div><div class="bot"><span class="faces"><img src="img/expert1.png" alt="Спикер"><img src="img/expert2.png" alt="Спикер"><i>+10</i></span></div></a>
+    <a class="evc" style="--i:3" href="/business"><div class="ph"><img src="img/rent.jpg" alt="Аренда галереи" loading="lazy"></div><div class="top"><span class="pill">Ивент под ключ</span></div><div class="bot"><h3>Аренда<br>галереи</h3></div></a>
+    <a class="evc" style="--i:4" href="/concerts"><div class="ph"><img src="img/concerts.jpg" alt="Концертные программы" loading="lazy"></div><div class="top"><h3>Концертные<br>программы</h3></div><div class="bot"><b class="num">6+</b></div></a>
   </div>
 </section>
 
@@ -241,10 +254,10 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
 
 <section class="bn" id="projects">
   <div class="bn-g">
-    <a class="bc c-cons shade-b" href="/artconsalting"><div class="ph"><img src="https://static.tildacdn.com/tild6262-3763-4661-a561-633063316165/__2026-05-18__232708.png" alt="Арт-консалтинг" loading="lazy" style="object-position:50% 8%"></div><div class="cap"><h3>Арт-консалтинг</h3><p>Команда с&nbsp;многолетним опытом работы на&nbsp;международном арт-рынке. Формируем и&nbsp;обслуживаем коллекции, сопровождаем сделки на&nbsp;ведущих ярмарках мира: от&nbsp;BRAFA в&nbsp;Брюсселе до&nbsp;Moscow World Fine Art Fair.</p></div></a>
-    <a class="bc s c-neuro shade-b" href="/neurohub"><div class="ph"><img src="https://static.tildacdn.com/tild3635-6130-4636-a563-653734316235/__2026-04-09__160652.png" alt="Нейрохаб" loading="lazy"></div><div class="cap"><h3>Как мы используем нейроинтерфейсы и&nbsp;цифровые технологии</h3></div></a>
-    <a class="bc s c-shop shade-b" href="/shop"><div class="ph"><img src="https://static.tildacdn.com/tild3030-6161-4431-b036-336338323235/Fhntafrns.png" alt="Магазин артефактов" loading="lazy"></div><div class="cap"><h3>Магазин артефактов</h3></div></a>
-    <a class="bc c-gal shade-b" href="/gallery"><div class="ph px"><img src="https://static.tildacdn.com/tild6166-3237-4637-b337-396165326536/037_1_1.jpg" alt="Галерея частных коллекций" loading="lazy"></div><div class="cap"><h3>Галерея частных коллекций</h3><p>Мы открываем частные коллекции и&nbsp;демонстрируем искусство широкой аудитории. И&nbsp;при помощи технологий&nbsp;— создаем многослойный опыт, переосмысляя формат «выставочной площадки».</p></div></a>
+    <a class="bc c-cons shade-b rv" href="/artconsalting"><div class="ph"><img src="https://static.tildacdn.com/tild6262-3763-4661-a561-633063316165/__2026-05-18__232708.png" alt="Арт-консалтинг" loading="lazy" style="object-position:50% 8%"></div><div class="cap"><h3>Арт-консалтинг</h3><p>Команда с&nbsp;многолетним опытом работы на&nbsp;международном арт-рынке. Формируем и&nbsp;обслуживаем коллекции, сопровождаем сделки на&nbsp;ведущих ярмарках мира: от&nbsp;BRAFA в&nbsp;Брюсселе до&nbsp;Moscow World Fine Art Fair.</p><span class="more">Подробнее</span></div></a>
+    <a class="bc s c-neuro shade-b rv t1" href="/neurohub"><div class="ph"><img src="https://static.tildacdn.com/tild3635-6130-4636-a563-653734316235/__2026-04-09__160652.png" alt="Нейрохаб" loading="lazy"></div><div class="cap"><h3>Как мы используем нейроинтерфейсы и&nbsp;цифровые технологии</h3><span class="more">Подробнее</span></div></a>
+    <a class="bc s c-shop shade-b rv t2" href="/shop"><div class="ph"><img src="https://static.tildacdn.com/tild3030-6161-4431-b036-336338323235/Fhntafrns.png" alt="Магазин артефактов" loading="lazy"></div><div class="cap"><h3>Магазин артефактов</h3><span class="more">Подробнее</span></div></a>
+    <a class="bc c-gal shade-b rv t1" href="/gallery"><div class="ph px"><img src="https://static.tildacdn.com/tild6166-3237-4637-b337-396165326536/037_1_1.jpg" alt="Галерея частных коллекций" loading="lazy"></div><div class="cap"><h3>Галерея частных коллекций</h3><p>Мы открываем частные коллекции и&nbsp;демонстрируем искусство широкой аудитории. И&nbsp;при помощи технологий&nbsp;— создаем многослойный опыт, переосмысляя формат «выставочной площадки».</p><span class="more">Подробнее</span></div></a>
   </div>
 </section>
 
@@ -292,8 +305,8 @@ $$('.sp').forEach(function(el){var i=0;(function walk(n){[].slice.call(n.childNo
  else if(c.nodeType===1)walk(c)})})(el)});
 
 /* появление */
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var tg=e.target;tg.classList.add('in');io.unobserve(tg);if(tg.id==='evr')setTimeout(function(){tg.classList.remove('wait')},1900)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
-$$('.rv,.sp').forEach(function(e){if(e.closest('#hero')){setTimeout(function(){e.classList.add('in')},150)}else io.observe(e)});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var tg=e.target;tg.classList.add('in');io.unobserve(tg);if(tg.id==='evr')setTimeout(function(){tg.classList.remove('wait')},2000)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+$$('.rv,.sp,#evr').forEach(function(e){if(e.closest('#hero')){setTimeout(function(){e.classList.add('in')},150)}else io.observe(e)});
 var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target._rm.forEach(function(x){x.classList.add('in')});rio.unobserve(e.target)}})},{threshold:.05});
 $$('.rm').forEach(function(e){var p=e.parentNode;while(p!==D.body&&getComputedStyle(p).display==='contents')p=p.parentNode;(p._rm=p._rm||[]).push(e);rio.observe(p)});
 
