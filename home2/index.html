@@ -95,6 +95,9 @@ section{position:relative;padding:var(--sec) var(--pad)}
 .ab-tall{position:relative;overflow:hidden}
 .ab-r{display:flex;flex-direction:column;gap:var(--gap)}
 .ab-r figure{position:relative;flex:1;overflow:hidden}
+.ab-swap-wrap{display:none}
+.ab-swap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.07);transition:opacity 1.1s var(--ease),transform 1.8s var(--ease)}
+.ab-swap img.on{opacity:1;transform:none}
 .tags{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px}
 .tags li{padding:8px 14px;border:1px solid var(--line);font-size:13px;line-height:18px;color:var(--c2);transition:border-color .5s,color .5s}
 .tags li:hover{border-color:rgba(243,237,228,.5);color:var(--cream)}
@@ -185,7 +188,14 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
  .hero h1{max-width:9ch;line-height:.96}
  .af-track{scroll-snap-type:x mandatory;cursor:auto}
  .af-card{width:72vw}
- .ab-g{grid-template-columns:1fr;height:auto;min-height:0;gap:12px}.ab-tx{padding:0}.ab-r{display:contents}.ab-r figure{aspect-ratio:4/3;flex:none}
+ .js .af-card{opacity:1;transform:none;transition:none}
+ .js .af-track{opacity:0;transform:translate3d(48px,0,0);transition:opacity 1.1s var(--ease),transform 1.4s var(--ease)}
+ .js .af.in .af-track{opacity:1;transform:none}
+ .ab-g{grid-template-columns:1fr;height:auto;min-height:0;gap:12px}.ab-tx{padding:0;margin-bottom:28px}.ab-r{display:contents}
+ .ab-tall,.ab-r figure,.ab-sm{display:none}
+ .ab-swap-wrap{display:block;height:250svh}
+ .ab-swap{position:sticky;top:20px;height:min(calc(100svh - 40px),700px);overflow:hidden;background:#2a2321}
+ .tags{padding-top:20px}
  .evc{flex:none;width:72vw;min-width:0;aspect-ratio:4/5;scroll-snap-align:start}
  .evc h3{font-size:21px}
  .evc .ph img,.evc:hover .ph img{left:0;width:100%;transform:none!important}
@@ -199,8 +209,9 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
  .bc h3,.bc.s h3{font-size:26px;line-height:1.1;max-width:none}
  .bc p{margin-top:10px;font-size:15px;line-height:1.55;max-width:none}
  .bc .more{display:inline-block;margin-top:16px}
+ .bc .ph,.bc .cap{opacity:calc(1 - var(--dim,0) * .75)}
  .au{padding-top:44px}
- .au-g{grid-template-columns:1fr;height:auto;min-height:0;gap:36px}.au-im{order:2;min-height:0;aspect-ratio:4/3}.au-p .h2{font-size:29px}.au-p{background:none;padding:0}.au-p .h2{margin-top:0}.au-p .acts{margin-top:28px}
+ .au-g{grid-template-columns:1fr;height:auto;min-height:0;gap:36px}.au-im{min-height:0;aspect-ratio:4/3}.au-p .h2{font-size:29px}.au-p{background:none;padding:0}.au-p .h2{margin-top:0}.au-p .acts{margin-top:28px}
  .au-p .acts{flex-direction:column;align-items:stretch}.au-p .btn{width:100%}
  .fg{grid-template-columns:1fr 1fr;row-gap:36px}
 }
@@ -219,7 +230,7 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
 
 <section class="af" id="afisha">
   <div class="af-h rv"><span class="meta">Сейчас в центре</span><div class="af-bar" aria-hidden="true"><i id="afBar"></i></div></div>
-  <div class="af-track" id="afTrack"><a class="af-card shade-b" style="--i:0" href="/dinner"><div class="ph"><img src="img/inspiro.jpg" alt="Еда как искусство" loading="lazy"></div><div class="cap"><span class="up">ЦИМ × Inspiro</span><h3>Еда как искусство</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b" style="--i:1" href="/opera"><div class="ph"><img src="img/opera.jpg" alt="Опера «Сад сердца»" loading="lazy"></div><div class="cap"><span class="up">Private Viewing</span><h3>Опера «Сад сердца»</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b" style="--i:2" href="/ny"><div class="ph"><img src="img/tree.jpg" alt="Ёлка как искусство" loading="lazy"></div><div class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Ёлка как искусство</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b" style="--i:3" href="/concerts"><div class="ph"><img src="img/stage.jpg" alt="Концертные программы" loading="lazy" style="object-position:50% 45%"></div><div class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Концертные программы</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b" style="--i:4" href="/private-viewing"><div class="ph"><img src="img/salon.jpg" alt="Private Viewing" loading="lazy"></div><div class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Private Viewing</h3><span class="more">Подробнее</span></div></a></div>
+  <div class="af-track" id="afTrack"><a class="af-card shade-b" style="--i:0" href="/dinner"><div class="ph"><img src="img/inspiro.jpg" alt="Еда как искусство" loading="eager" decoding="async"></div><div class="cap"><span class="up">ЦИМ × Inspiro</span><h3>Еда как искусство</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b" style="--i:1" href="/opera"><div class="ph"><img src="img/opera.jpg" alt="Опера «Сад сердца»" loading="eager" decoding="async"></div><div class="cap"><span class="up">Private Viewing</span><h3>Опера «Сад сердца»</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b" style="--i:2" href="/ny"><div class="ph"><img src="img/tree.jpg" alt="Ёлка как искусство" loading="eager" decoding="async"></div><div class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Ёлка как искусство</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b" style="--i:3" href="/concerts"><div class="ph"><img src="img/stage.jpg" alt="Концертные программы" loading="eager" decoding="async" style="object-position:50% 45%"></div><div class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Концертные программы</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b" style="--i:4" href="/private-viewing"><div class="ph"><img src="img/salon.jpg" alt="Private Viewing" loading="eager" decoding="async"></div><div class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Private Viewing</h3><span class="more">Подробнее</span></div></a></div>
 </section>
 
 <section class="ab" id="about">
@@ -229,6 +240,7 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
       <p class="sub rv t1">от исключительной возможности в&nbsp;мире искусств и&nbsp;персонального чувственного опыта до&nbsp;совместного созидательного союза и&nbsp;соучастия.</p>
       <figure class="ab-sm rm"><div class="ph px"><img src="https://static.tildacdn.com/tild3234-3763-4732-b961-333665623831/2026-02-24_003336.jpg" alt="Гости в галерее" loading="lazy"></div></figure>
     </div>
+    <div class="ab-swap-wrap"><div class="ab-swap" id="abSwap"><img class="on" src="https://static.tildacdn.com/tild3337-3663-4434-b266-656638316638/045-prostranstvo.jpg" alt="Пространство галереи" loading="lazy"><img src="https://static.tildacdn.com/tild3434-3762-4538-a363-366534396462/2026-02-24_003706.jpg" alt="Зал частной коллекции" loading="lazy"><img src="https://static.tildacdn.com/tild3234-3763-4732-b961-333665623831/2026-02-24_003336.jpg" alt="Гости в галерее" loading="lazy"></div></div>
     <figure class="ab-tall rm"><div class="ph px"><img src="https://static.tildacdn.com/tild3337-3663-4434-b266-656638316638/045-prostranstvo.jpg" alt="Пространство галереи" loading="lazy"></div></figure>
     <div class="ab-r">
       <figure class="rm"><div class="ph px"><img src="https://static.tildacdn.com/tild3434-3762-4538-a363-366534396462/2026-02-24_003706.jpg" alt="Зал частной коллекции" loading="lazy"></div></figure>
@@ -339,6 +351,13 @@ function parFx(){if(calm)return;var vh=innerHeight;pxs.forEach(function(p){if(!p
 var vs=D.getElementById('film');
 function vidFx(){if(calm)return;var r=vs.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;var p=clamp((vh-r.top)/(vh+r.height),0,1);vs.querySelector('.ph').style.transform='scale('+(1.12-0.12*p).toFixed(4)+')'}
 
+/* телефон: смена фото в «о центре» при прокрутке и затемнение прошлых карточек направлений */
+var swap=D.getElementById('abSwap'),swImgs=swap?[].slice.call(swap.children):[],swLast=-1,bcs=$$('.bc');
+function swapFx(){if(innerWidth>820||!swap)return;var w=swap.parentNode.getBoundingClientRect(),span=w.height-swap.offsetHeight-40;if(span<=0)return;
+ var p=clamp(-(w.top-20)/span,0,.999),i=Math.floor(p*swImgs.length);if(i!==swLast){swLast=i;swImgs.forEach(function(im,k){im.classList.toggle('on',k===i)})}}
+function dimFx(){var vh=innerHeight,mob=innerWidth<=820;bcs.forEach(function(c){if(!mob){c.style.removeProperty('--dim');return}var r=c.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;
+ c.style.setProperty('--dim',clamp((vh*.18-r.top)/(r.height*.7),0,1).toFixed(3))})}
+
 /* ===== Жидкость в футере (WebGL2) ===== */
 function Fluid(canvas,host,o){
  var gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false});
@@ -416,7 +435,7 @@ function Fluid(canvas,host,o){
 
 
 var tk=false;
-function onScroll(){if(tk)return;tk=true;requestAnimationFrame(function(){parFx();vidFx();tk=false})}
+function onScroll(){if(tk)return;tk=true;requestAnimationFrame(function(){parFx();vidFx();swapFx();dimFx();tk=false})}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 })();
 </script>
