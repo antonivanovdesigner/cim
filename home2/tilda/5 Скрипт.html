@@ -43,10 +43,10 @@ tr.addEventListener('scroll',afBarFx,{passive:true});addEventListener('resize',a
 })();
 
 /* параллакс */
-var pxs=$$('.px').map(function(p){return {el:p,img:p.querySelector('img'),on:false}});
+var pxs=$$('.px').map(function(p){return {el:p,img:p.querySelector('img'),z:parseFloat(getComputedStyle(p).getPropertyValue('--z'))||1.12,on:false}});
 var pio=new IntersectionObserver(function(es){es.forEach(function(e){e.target._px.on=e.isIntersecting})},{rootMargin:'80px 0px'});
 pxs.forEach(function(p){p.el._px=p;pio.observe(p.el)});
-function parFx(){if(calm)return;var vh=innerHeight;pxs.forEach(function(p){if(!p.on)return;var r=p.el.getBoundingClientRect(),c=(r.top+r.height/2-vh/2)/vh;p.img.style.transform='translate3d(0,'+(c*-5).toFixed(2)+'%,0) scale(1.12)'})}
+function parFx(){if(calm)return;var vh=innerHeight;pxs.forEach(function(p){if(!p.on)return;var r=p.el.getBoundingClientRect(),c=(r.top+r.height/2-vh/2)/vh;p.img.style.transform='translate3d(0,'+(c*-5).toFixed(2)+'%,0) scale('+p.z+')'})}
 
 /* видео-блок: лёгкое приближение при прокрутке */
 var vs=D.getElementById('film');
