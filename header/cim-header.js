@@ -32,6 +32,7 @@
   //   cta    — кнопка справа и внизу на телефоне;  anchors — пункты «На этой странице»
   var PAGES = {
     '/': {
+      sticky: false,
       cta: { t: 'Билеты', h: '/gallery' }
     },
     '/business': {
@@ -96,7 +97,7 @@
     '.cimh :focus-visible{outline:1px solid var(--cream);outline-offset:4px}',
 
     /* полоса */
-    '.cimh-bar{position:fixed;left:0;right:0;top:0;height:var(--h);z-index:1000;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:24px;padding:0 var(--pad);transition:transform .6s var(--ease),background-color .45s ease,-webkit-backdrop-filter .45s,backdrop-filter .45s}',
+    '.cimh-bar{position:fixed;left:0;right:0;top:0;height:var(--h);z-index:1000;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:24px;padding:0 var(--pad);transition:transform .6s var(--ease),height .5s var(--ease),background-color .45s ease,-webkit-backdrop-filter .45s,backdrop-filter .45s}',
     '.cimh-bar::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-40px;background:linear-gradient(rgba(23,18,17,.42),rgba(23,18,17,0));pointer-events:none;z-index:-1;transition:opacity .45s}',
     '.cimh-bar::after{content:"";position:absolute;left:var(--pad);right:var(--pad);bottom:0;height:1px;background:var(--line);opacity:0;transition:opacity .45s}',
     '.cimh.is-solid .cimh-bar{background:rgba(23,18,17,.8);-webkit-backdrop-filter:blur(18px) saturate(1.1);backdrop-filter:blur(18px) saturate(1.1)}',
@@ -121,7 +122,7 @@
     '.cimh.is-home .cimh-left{display:none}',
     '.cimh.is-home .cimh-brand{grid-column:1;justify-self:start}',
     '.cimh.is-home .cimh-home{width:36px;height:51px}',
-    '.cimh-home{display:block;width:38px;height:38px;flex:none;transition:opacity .3s}',
+    '.cimh-home{display:block;width:38px;height:38px;flex:none;transition:opacity .3s,width .5s var(--ease),height .5s var(--ease)}',
     '.cimh-home:hover{opacity:.72}',
     '.cimh-home svg{display:block;width:100%;height:100%}',
     '.cimh-home path{fill:currentColor}',
@@ -187,7 +188,11 @@
     '.cimh-mgrid,.cimh-mgrid.no-cover{height:auto;min-height:100%;grid-template-columns:1fr;grid-template-rows:none;row-gap:36px;padding-top:calc(var(--h) + 28px)}',
     '.cimh-cover{display:none}',
     '.cimh-mfoot{grid-column:1}',
-    '.cimh.is-home .cimh-home{width:29px;height:41px}',
+    '.cimh.is-home{--h:104px}.cimh.is-home.is-solid{--h:64px}',
+    '.cimh.is-home .cimh-home{width:54px;height:77px}.cimh.is-home.is-solid .cimh-home{width:29px;height:41px}',
+    '.cimh.is-home .cimh-bar{align-items:center;padding-top:6px}.cimh.is-home.is-solid .cimh-bar{padding-top:0}',
+    '.cimh.is-home .cimh-mbtn{width:48px;height:48px;justify-content:center;border:1px solid rgba(243,237,228,.4);border-radius:50%;padding:0;margin-right:-2px;transition:border-color .4s}',
+    '.cimh.is-home .cimh-mtxt{display:none}.cimh.is-home .cimh-right{justify-self:end}',
     '.cimh-big a{font-size:clamp(32px,9vw,44px)}',
     '.cimh-mfoot{flex-direction:column;align-items:flex-start}',
     '.cimh-mfoot p{flex-direction:column;gap:4px}',
@@ -215,7 +220,7 @@
 
   function conf(path) {
     var key = ALIAS[path] || path, p = PAGES[key] || {};
-    var c = { key: key, label: p.label || null, meta: p.meta || null, cta: p.cta || null,
+    var c = { key: key, label: p.label || null, meta: p.meta || null, cta: p.cta || null, sticky: p.sticky,
       anchors: (p.anchors || []).map(function (a) { return { t: a[0], h: a[1] }; }) };
     var el = document.querySelector('[data-cim-page]');
     if (el) {
@@ -271,7 +276,7 @@
           (c.cta ? '<a class="cimh-mcta" ' + ctaAttr + '>' + esc(c.cta.t) + '</a>' : '') +
         '</div>' +
       '</div></div>' +
-      (c.cta ? '<div class="cimh-sticky"><a ' + ctaAttr + '>' + esc(c.cta.t) + '</a></div>' : '');
+      (c.cta && c.sticky !== false ? '<div class="cimh-sticky"><a ' + ctaAttr + '>' + esc(c.cta.t) + '</a></div>' : '');
 
     root = document.createElement('div');
     root.className = 'cimh' + (isHome ? ' is-home' : '');
