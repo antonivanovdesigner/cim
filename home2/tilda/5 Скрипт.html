@@ -26,9 +26,9 @@ $$('.rm').forEach(function(e){var p=e.parentNode;while(p!==D.body&&getComputedSt
 /* видео: первый экран и отдельный блок */
 $$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('section'),host=p.closest('.bc')||sec,v=null;
  function make(){v=D.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.autoplay=true;v.preload='auto';
-  v.addEventListener('playing',function(){host.classList.add('live')});v.addEventListener('error',function(){v.remove()});v.src=p.getAttribute('data-video');p.appendChild(v)}
+  v.addEventListener('playing',function(){host.classList.add('live')});var src=p.getAttribute('data-video'),q=['720p','480p','360p'];v.addEventListener('error',function(){var cur=v.getAttribute('src'),n;do{n=q.shift()}while(n&&cur.indexOf('/'+n)>=0);if(n){v.src=cur.replace(/\/\d+p$/,'/'+n);v.play().catch(function(){})}else{v.remove();p.classList.add('novid')}});v.src=src;p.appendChild(v)}
  if(sec.id==='hero')make();
- new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v)make();v.play().catch(function(){})}else if(v)v.pause()})},{rootMargin:'200px 0px'}).observe(sec)});
+ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v)make();v.play().catch(function(){})}else if(v)v.pause()})},{rootMargin:'600px 0px'}).observe(sec)});
 
 /* афиша: обычная лента — листается пальцем, колесом/тачпадом или перетаскиванием; карточки выезжают справа при появлении */
 var af=D.getElementById('afisha'),tr=D.getElementById('afTrack'),bar=D.getElementById('afBar');
