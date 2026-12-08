@@ -20,7 +20,7 @@
             linear-gradient(to bottom,rgba(28,23,21,.55) 0%,rgba(28,23,21,0) 22%,rgba(28,23,21,0) 78%,rgba(28,23,21,.7) 100%)}
 .sh-cap{position:relative;z-index:2;max-width:min(980px,100%);text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.35),0 2px 28px rgba(0,0,0,.5)}
 .sh-h{font-weight:300;font-size:clamp(26px,2.75vw,48px);line-height:1.14;letter-spacing:-.02em;max-width:30ch;margin:0 auto}
-.sh-sub{margin:clamp(22px,2.2vw,34px) auto 0;font-weight:300;font-size:clamp(15px,1.1vw,18px);line-height:1.5;color:var(--c2);max-width:40ch}
+.sh-sub{margin:clamp(22px,2.2vw,34px) auto 0;font-weight:300;font-size:clamp(15px,1.1vw,18px);line-height:1.5;color:var(--c2);max-width:54ch}
 
 @media (max-width:820px){
  .sh-hero{padding-top:calc(var(--hdr) + 12px)}
