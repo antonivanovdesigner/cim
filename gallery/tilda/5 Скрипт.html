@@ -64,13 +64,7 @@ function track(tr,bar){
  tr.addEventListener('dragstart',function(e){e.preventDefault()})}
 track(D.getElementById('hlTrack'),D.getElementById('hlBar'));
 
-/* «о центре»: лента фото едет вместе со скроллом, замирает под курсором */
-var strip=D.getElementById('strip'),stripIn=D.getElementById('stripIn'),stOff=0,stHover=false,stLast=null;
-strip.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')stHover=true});strip.addEventListener('pointerleave',function(){stHover=false});
-function stripFx(){if(calm)return;var y=scrollY;if(stLast===null)stLast=y;var dy=y-stLast;stLast=y;if(stHover)return;var r=strip.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;
- var max=Math.max(0,stripIn.scrollWidth-strip.clientWidth);stOff=clamp(stOff+dy*.6,0,max);stripIn.style.transform='translate3d('+(-stOff).toFixed(1)+'px,0,0)'}
-// стартовая позиция по месту на странице
-(function(){var r=strip.getBoundingClientRect(),max=Math.max(0,stripIn.scrollWidth-strip.clientWidth);stOff=clamp((innerHeight-r.top)*.6,0,max);stripIn.style.transform='translate3d('+(-stOff)+'px,0,0)'})();
+track(D.getElementById('stripTrack'),D.getElementById('stripBar'));
 
 /* параллакс */
 var pxs=$$('.px').map(function(p){return {el:p,img:p.querySelector('img'),z:1.12,on:false}});
@@ -159,7 +153,7 @@ function Fluid(canvas,host,o){
 
 
 var tk=false;
-function onScroll(){if(tk)return;tk=true;requestAnimationFrame(function(){parFx();vidFx();stripFx();tk=false})}
+function onScroll(){if(tk)return;tk=true;requestAnimationFrame(function(){parFx();vidFx();tk=false})}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 })();
 
