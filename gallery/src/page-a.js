@@ -1,0 +1,77 @@
+(function(){
+var D=document,W=window;D.documentElement.classList.add('js');
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function $$(s,r){return [].slice.call((r||D).querySelectorAll(s))}
+// в прототипе ссылки ведут на живой сайт
+if(!/artcentre|tilda\.ws/.test(location.hostname)){$$('main a[href^="/"],footer a[href^="/"]').forEach(function(a){a.href='https://artcentre.online'+a.getAttribute('href');a.target='_blank';a.rel='noopener'})}
+
+/* неразрывные пробелы */
+(function(){var w=D.createTreeWalker(D.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentNode.closest('script,style,svg,template')?2:1}}),n,re=/(^|[\s («])(в|во|на|с|со|и|к|ко|о|об|у|для|от|до|по|за|из|без|а|но|не|ни|что|как|мы|при|под|над)\s/gi;
+ while(n=w.nextNode()){var t=n.nodeValue;if(!/\S/.test(t))continue;var o=t.replace(re,'$1$2 ').replace(re,'$1$2 ');if(o!==t)n.nodeValue=o}})();
+/* слова */
+$$('.sp').forEach(function(el){var i=0;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){
+ if(c.nodeType===3){var f=D.createDocumentFragment();c.textContent.split(/([ \t\n\r]+)/).forEach(function(p){if(!p)return;if(/^[ \t\n\r]+$/.test(p)){f.appendChild(D.createTextNode(p));return}
+  var w=D.createElement('span');w.className='w';var s=D.createElement('span');s.textContent=p;s.style.setProperty('--d',i++);w.appendChild(s);f.appendChild(w)});n.replaceChild(f,c)}
+ else if(c.nodeType===1)walk(c)})})(el)});
+
+/* появление */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+$$('.rv,.sp').forEach(function(e){if(e.closest('#hero')){setTimeout(function(){e.classList.add('in')},150)}else io.observe(e)});
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}})},{threshold:.05});
+$$('.rm').forEach(function(e){rio.observe(e)});
+
+/* видео */
+$$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('section'),v=null;
+ function make(){v=D.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.autoplay=true;v.preload='auto';
+  v.addEventListener('playing',function(){sec.classList.add('live')});v.addEventListener('error',function(){v.remove()});v.src=p.getAttribute('data-video');p.appendChild(v)}
+ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v)make();v.play().catch(function(){})}else if(v)v.pause()})},{rootMargin:'200px 0px'}).observe(sec)});
+
+/* фильтр карточек: плавная смена */
+function filt(items,test){
+ items.forEach(function(it){var show=test(it);if(show&&it.hidden){it.hidden=false;it.classList.add('out','in');requestAnimationFrame(function(){requestAnimationFrame(function(){it.classList.remove('out')})})}
+  else if(!show&&!it.hidden){it.hidden=true}})}
+function tabs(btns,on){btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){var a=x===b;x.classList.toggle('on',a);x.setAttribute('aria-selected',a)});on(b)})})}
+var pcs=$$('#pgG .pc'),pgG=D.getElementById('pgG');
+tabs($$('#programs .chip'),function(b){var f=b.getAttribute('data-f');filt(pcs,function(c){return f==='all'||c.getAttribute('data-c').split(' ').indexOf(f)>-1});pgG.scrollLeft=0});
+var xcs=$$('#exG .xc');
+tabs($$('#exhibitions .tab'),function(b){var t=b.getAttribute('data-t');filt(xcs,function(c){return c.getAttribute('data-t')===t})});
+
+/* шторка программы */
+var dr=D.getElementById('dr'),drC=D.getElementById('drC'),drP=dr.querySelector('.dr-p'),lastF=null;
+function openDr(card){var k=card.getAttribute('data-d'),tp=D.getElementById('d-'+k)||D.getElementById('d-short');drC.innerHTML='';drC.appendChild(tp.content.cloneNode(true));
+ if(tp.id==='d-short'){drC.querySelector('[data-k=img]').src=card.querySelector('img').src;drC.querySelector('[data-k=title]').textContent=card.querySelector('h3').textContent;drC.querySelector('[data-k=mt]').textContent=card.querySelector('.mt').textContent}
+ lastF=card;drP.scrollTop=0;dr.classList.add('open');dr.setAttribute('aria-hidden','false');D.documentElement.classList.add('dr-lock');setTimeout(function(){dr.querySelector('.dr-x button').focus({preventScroll:true})},50)}
+function closeDr(){dr.classList.remove('open');dr.setAttribute('aria-hidden','true');D.documentElement.classList.remove('dr-lock');if(lastF)lastF.focus({preventScroll:true})}
+pcs.forEach(function(c){c.addEventListener('click',function(){if(c._drag)return;openDr(c)})});
+$$('[data-close]',dr).forEach(function(b){b.addEventListener('click',closeDr)});
+D.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.contains('open'))closeDr()});
+
+/* лента залов: колесо/тачпад, палец, перетаскивание мышью */
+function track(tr,bar){
+ function fx(){var m=tr.scrollWidth-tr.clientWidth,w=tr.clientWidth/tr.scrollWidth;bar.style.width=(w*100).toFixed(1)+'%';bar.style.transform='translateX('+(m>0?(tr.scrollLeft/m)*(1/w-1)*100:0).toFixed(1)+'%)'}
+ tr.addEventListener('scroll',fx,{passive:true});addEventListener('resize',fx);fx();
+ var down=false,sx=0,sl=0,moved=false;
+ tr.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=tr.scrollLeft});
+ addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4&&!moved){moved=true;tr.classList.add('drag')}if(moved)tr.scrollLeft=sl-dx});
+ addEventListener('pointerup',function(){if(!down)return;down=false;setTimeout(function(){tr.classList.remove('drag')},0)});
+ tr.addEventListener('dragstart',function(e){e.preventDefault()})}
+track(D.getElementById('hlTrack'),D.getElementById('hlBar'));
+
+/* «о центре»: лента фото едет вместе со скроллом, замирает под курсором */
+var strip=D.getElementById('strip'),stripIn=D.getElementById('stripIn'),stOff=0,stHover=false,stLast=null;
+strip.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')stHover=true});strip.addEventListener('pointerleave',function(){stHover=false});
+function stripFx(){if(calm)return;var y=scrollY;if(stLast===null)stLast=y;var dy=y-stLast;stLast=y;if(stHover)return;var r=strip.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;
+ var max=Math.max(0,stripIn.scrollWidth-strip.clientWidth);stOff=clamp(stOff+dy*.6,0,max);stripIn.style.transform='translate3d('+(-stOff).toFixed(1)+'px,0,0)'}
+// стартовая позиция по месту на странице
+(function(){var r=strip.getBoundingClientRect(),max=Math.max(0,stripIn.scrollWidth-strip.clientWidth);stOff=clamp((innerHeight-r.top)*.6,0,max);stripIn.style.transform='translate3d('+(-stOff)+'px,0,0)'})();
+
+/* параллакс */
+var pxs=$$('.px').map(function(p){return {el:p,img:p.querySelector('img'),z:1.12,on:false}});
+var pio=new IntersectionObserver(function(es){es.forEach(function(e){e.target._px.on=e.isIntersecting})},{rootMargin:'80px 0px'});
+pxs.forEach(function(p){p.el._px=p;pio.observe(p.el)});
+function parFx(){if(calm)return;var vh=innerHeight;pxs.forEach(function(p){if(!p.on)return;var r=p.el.getBoundingClientRect(),c=(r.top+r.height/2-vh/2)/vh;p.img.style.transform='translate3d(0,'+(c*-5).toFixed(2)+'%,0) scale('+p.z+')'})}
+/* видео-блок: лёгкое приближение при прокрутке */
+var vs=D.getElementById('film');
+function vidFx(){if(calm)return;var r=vs.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;var p=clamp((vh-r.top)/(vh+r.height),0,1);vs.querySelector('.ph').style.transform='scale('+(1.12-0.12*p).toFixed(4)+')'}
+
