@@ -91,7 +91,7 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
 .chip.on{background:var(--cream);border-color:var(--cream);color:var(--ink)}
 .chip sup{font-size:10px;margin-left:4px;opacity:.55;vertical-align:top;position:relative;top:-2px}
 .pg-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,2.6vw,44px) var(--gap)}
-.pc{display:block;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.pc{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .pc[hidden]{display:none!important}
 .pc.out{opacity:0;transform:translateY(12px)}
 .pc .im{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:#2a2321}
@@ -102,11 +102,11 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
 .pc .mt{display:block;margin-top:18px;font-size:13px;line-height:18px;color:var(--c3)}
 .pc h3{margin-top:6px;font-weight:300;font-size:clamp(20px,1.5vw,25px);line-height:1.15;letter-spacing:-.012em;max-width:18ch}
 .pc p{margin-top:10px;font-size:14px;line-height:1.55;color:var(--c2);max-width:34ch;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.pc .more{margin-top:14px;color:var(--cream)}
+.pc .more{margin-top:14px;color:var(--cream);align-self:flex-start}
 .pc:hover .more::after{transform:scaleX(.4)}
 
 /* 3. залы — лента */
-.hl .sec-h .h2{max-width:30ch}
+.hl .sec-h .h2{max-width:none}
 .hl{padding-left:0;padding-right:0;overflow:hidden}
 .hl .sec-h{padding:0 var(--pad)}
 .hl-track{display:flex;gap:var(--gap);padding:0 var(--pad);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
