@@ -71,9 +71,9 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,11,10,.86) 0%,rgba(14,11,10,.3) 50%,rgba(14,11,10,.12) 70%,rgba(14,11,10,.5) 100%);pointer-events:none}
 .hero .cap{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(40px,7vh,84px);display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
 .hero h1{font-weight:300;font-size:clamp(36px,3.7vw,62px);line-height:1;letter-spacing:-.025em;max-width:25ch}
-.hero .info{margin-top:clamp(18px,2vw,28px);font-size:15px;line-height:1.5;color:var(--c2)}
+.hero .acts{margin-top:clamp(22px,2.4vw,36px)}
+.hero .info{margin-top:clamp(16px,1.6vw,24px);font-size:15px;line-height:1.5;color:var(--c2)}
 .hero .info b{font-weight:400;color:var(--cream)}
-.hero .acts{flex:none;justify-content:flex-end}
 
 /* 2. программы */
 .pg{padding-bottom:clamp(40px,4vw,64px)}
@@ -156,11 +156,11 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
 .strip figure.w{aspect-ratio:3/2}
 .strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
+.vid::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(12,9,8,.62),rgba(12,9,8,.38) 60%,rgba(12,9,8,.5)),linear-gradient(rgba(12,9,8,.25),rgba(12,9,8,.25));pointer-events:none}
+.vid-t{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100%,26ch);max-width:calc(100% - 2 * var(--pad));text-align:center;font-size:clamp(28px,3.3vw,56px);line-height:1.12;letter-spacing:-.022em;text-shadow:0 1px 3px rgba(0,0,0,.4),0 2px 30px rgba(0,0,0,.5)}
 .vid{padding:0;margin-top:var(--sec);height:min(100svh,56.25vw);min-height:420px;overflow:hidden}
 .vid .ph video{opacity:0;transition:opacity 1.6s}.vid.live .ph video{opacity:1}
 
-.co{padding-top:clamp(96px,11vw,200px);padding-bottom:clamp(96px,11vw,200px);text-align:center}
-.co .lead{max-width:26ch;margin:0 auto;font-size:clamp(28px,3.3vw,56px);line-height:1.12;letter-spacing:-.022em}
 
 /* 6. как добраться */
 .vs{padding-top:0}
@@ -227,6 +227,7 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
  .hero h1{font-size:clamp(34px,9.6vw,46px);max-width:none}
  .hero .info{font-size:14px}
  .hero .acts{flex-direction:column;align-items:stretch;gap:8px}
+ .hero .info{margin-top:14px}
  .hero .btn{width:100%;height:46px;padding:0 20px;font-size:10.5px;letter-spacing:.12em}
  .hero .btn:not(.fill){border-color:rgba(243,237,228,.3);background:rgba(14,11,10,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
  .sec-h{flex-direction:column;align-items:flex-start;gap:20px}
@@ -246,8 +247,7 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
  .xc:nth-child(n){margin-top:0}
    .strip figure{height:260px}
  .vid{height:auto;min-height:0;aspect-ratio:4/5;margin:var(--sec) var(--pad) 0}
- .co{padding-top:88px;padding-bottom:88px}
- .co .lead{font-size:27px}
+ .vid-t{font-size:clamp(22px,6.4vw,30px);padding:0 24px}
  .vs{padding-left:0;padding-right:0}
  .vs-im{aspect-ratio:4/3}
  .vs-p{background:none;padding:36px var(--pad) 0}
@@ -268,9 +268,9 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
   <div class="cap">
     <div>
       <h1 class="sp">Мы открываем частные коллекции и&nbsp;демонстрируем искусство широкой аудитории</h1>
-      <p class="info rv t1"><b>Волхонка, 15</b> · вторник, суббота и&nbsp;воскресенье, 12:00–18:00</p>
+      <div class="acts rv t2"><a class="btn fill" href="#visit">Купить входной билет</a><a class="btn" href="#programs">Экскурсии и&nbsp;лекции</a></div>
+      <p class="info rv t3"><b>Волхонка, 15</b> · вторник, суббота и&nbsp;воскресенье, 12:00–18:00</p>
     </div>
-    <div class="acts rv t2"><a class="btn fill" href="#visit">Купить входной билет</a><a class="btn" href="#programs">Экскурсии и&nbsp;лекции</a></div>
   </div>
 </section>
 
@@ -350,10 +350,7 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 
 <section class="vid" id="film">
   <div class="ph" data-video="https://kinescope.io/ooyT9iXuvdYACFyV6Nkeur/1080p"><img src="https://static.tildacdn.com/tild6166-3237-4637-b337-396165326536/037_1_1.jpg" alt="" loading="lazy"></div>
-</section>
-
-<section class="co">
-  <p class="lead sp lines">Демонстрируем частные коллекции широкой публике. Центр сотрудничает с&nbsp;ведущими галереями и&nbsp;частными собраниями России и&nbsp;мира.</p>
+  <p class="lead sp lines vid-t">Демонстрируем частные коллекции широкой публике. Центр сотрудничает с&nbsp;ведущими галереями и&nbsp;частными собраниями России и&nbsp;мира.</p>
 </section>
 
 <section class="vs" id="visit" data-nav="Как добраться">
