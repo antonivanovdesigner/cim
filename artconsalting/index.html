@@ -78,9 +78,7 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
 .hero .cap{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(40px,7vh,84px);display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
 .hero h1{font-weight:300;font-size:clamp(40px,4.6vw,78px);line-height:1;letter-spacing:-.025em;max-width:14ch}
 .hero .acts{margin-top:clamp(24px,2.6vw,40px)}
-.svc{flex:none;width:min(340px,30vw);counter-reset:s;font-size:15px;line-height:1.3;color:var(--cream)}
-.svc li{display:block;padding:14px 0;border-top:1px solid rgba(243,237,228,.22);text-shadow:0 1px 12px rgba(0,0,0,.45)}
-.svc li:last-child{border-bottom:1px solid rgba(243,237,228,.22)}
+.mb{display:none}
 
 /* 2. клуб */
 .cl-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:start}
@@ -147,18 +145,14 @@ html.vm-lock,html.vm-lock body{overflow:hidden}
  .cl-v{margin-top:32px;max-width:560px}
  .cl-im2{margin-top:clamp(40px,8vw,80px)}
  .cl{padding-bottom:var(--sec)}
- .svc{width:min(340px,42vw)}
 }
 @media (max-width:820px){
  :root{--hdr:64px;--sec:64px}
  .hero .cap{flex-direction:column;align-items:stretch;gap:28px;bottom:max(28px,env(safe-area-inset-bottom))}
- .hero h1{font-size:clamp(36px,10.4vw,50px);max-width:none}
+ .hero h1{font-size:clamp(36px,11.4vw,56px);max-width:none}
+ .mb{display:inline}
  .hero .acts{flex-direction:column;align-items:stretch}
  .hero .btn{width:100%;height:46px;padding:0 20px;font-size:10.5px;letter-spacing:.12em}
- .svc{order:-1;width:100%;font-size:14px;background:rgba(14,11,10,.34);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:2px 16px;border:1px solid rgba(243,237,228,.18)}
- .svc li{padding:10px 0}
- .svc li:first-child{border-top:0}
- .svc li:last-child{border-bottom:0}
  .cl-g{display:flex;flex-direction:column;gap:12px}
  .cl-t .h2{font-size:32px}
  .cl-v{max-width:none}
@@ -181,18 +175,9 @@ html.vm-lock,html.vm-lock body{overflow:hidden}
   <div class="ph" data-video="https://kinescope.io/7hejYXakbg8SgVwxwC1Rj7/1080p"><img src="https://static.tildacdn.com/tild6262-3763-4661-a561-633063316165/__2026-05-18__232708.png" fetchpriority="high" alt="Реставратор держит картину в золочёной раме"></div>
   <div class="cap">
     <div class="cap-l">
-      <h1 class="sp">Консультирование в&nbsp;сфере искусства</h1>
+      <h1 class="sp">Консультирование <br class="mb">в&nbsp;сфере <br class="mb">искусства</h1>
       <div class="acts rv t2"><a class="btn fill" href="#request">Оставить заявку</a></div>
     </div>
-    <ul class="svc rv t3" aria-label="Услуги">
-      <li>Консультирование</li>
-      <li>Формирование музейных и&nbsp;частных коллекций</li>
-      <li>Создание каталогов</li>
-      <li>Приобретение искусства</li>
-      <li>Хранение</li>
-      <li>Экспонирование и&nbsp;продвижение</li>
-      <li>Реставрация</li>
-    </ul>
   </div>
 </section>
 
