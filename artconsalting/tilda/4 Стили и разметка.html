@@ -1,0 +1,252 @@
+<!-- Блок 4 из 5: стили и вся разметка страницы «Арт-консалтинг» (вставить в T123) -->
+<style>
+:root{--ink:#1c1715;--ink2:#141110;--panel:#221c1a;--cream:#f3ede4;--c2:rgba(243,237,228,.7);--c3:rgba(243,237,228,.45);--line:rgba(243,237,228,.12);
+--pad:clamp(20px,4.4vw,72px);--hdr:84px;--gap:clamp(10px,1vw,16px);
+--f:"Cygre","Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.22,1,.36,1);--io:cubic-bezier(.76,0,.24,1);--sec:clamp(64px,6.4vw,110px)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--f);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}img{display:block;max-width:100%}em{font-style:normal}
+::selection{background:var(--cream);color:var(--ink)}
+h1,h2,h3,.lead{text-wrap:balance}p{text-wrap:pretty}
+
+.meta{font-size:14px;line-height:20px;color:var(--c3)}
+.h1{font-weight:300;font-size:clamp(42px,5vw,86px);line-height:1.02;letter-spacing:-.025em}
+.h2{font-weight:300;font-size:clamp(30px,2.9vw,50px);line-height:1.1;letter-spacing:-.02em}
+.lead{font-weight:300;font-size:clamp(24px,2.25vw,38px);line-height:1.16;letter-spacing:-.02em}
+.h2 em{color:var(--c3)}
+.sub{font-weight:300;font-size:clamp(15px,1.1vw,18px);line-height:1.5;color:var(--c2);max-width:36ch}
+.txt{font-size:15px;color:var(--c2);max-width:420px}
+
+/* кнопки: короткие, без стрелок */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 32px;border:1px solid rgba(243,237,228,.38);font:500 11px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--cream);background:transparent;cursor:pointer;transition:background .6s var(--ease),color .6s var(--ease),border-color .6s var(--ease);white-space:nowrap}
+.btn:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.btn.fill{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.btn.fill:hover{background:transparent;color:var(--cream)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.more{position:relative;display:inline-block;padding-bottom:5px;font-size:13px;color:var(--c2)}
+.more::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;opacity:.5;transform-origin:0 50%;transition:transform .8s var(--io)}
+
+/* медиа */
+.ph{position:absolute;inset:0;overflow:hidden;background:#2a2321}
+.ph>img,.ph>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.px>img{transform:scale(var(--z,1.12));will-change:transform}
+.c-gal{--z:1.5}.c-gal .ph img{object-position:42% 62%}
+.shade-b::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(12,9,8,.95) 0%,rgba(12,9,8,.78) 26%,rgba(12,9,8,.34) 52%,rgba(12,9,8,0) 74%);pointer-events:none}
+.tx-sh{text-shadow:0 1px 2px rgba(0,0,0,.35),0 2px 22px rgba(0,0,0,.45)}
+
+/* появление */
+@media (prefers-reduced-motion:no-preference){
+ .js .rv{opacity:0;transform:translateY(28px);transition:opacity 1.6s var(--ease),transform 1.6s var(--ease)}
+ .js .rv.in{opacity:1;transform:none}
+ .js .rv.t1{transition-delay:.12s}.js .rv.t2{transition-delay:.24s}.js .rv.t3{transition-delay:.36s}
+ .js .sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .02em .1em;margin:-.12em -.02em -.1em}
+ .js .sp .w>span{display:inline-block;transform:translateY(110%);transition:transform 1.5s var(--ease);transition-delay:calc(var(--d) * 40ms)}
+ .js .sp.in .w>span{transform:none}
+ .js .rm{clip-path:inset(100% 0 0 0);transition:clip-path 1.8s var(--io)}.js .rm.in{clip-path:inset(0)}
+}
+section{position:relative;padding:var(--sec) var(--pad)}
+
+/* футер */
+footer{position:relative;background:var(--ink2);color:var(--c2);display:flex;flex-direction:column}
+.fg{display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:24px;padding:clamp(56px,6vw,88px) var(--pad) 0;font-size:14px}
+.fg .meta{display:block;margin-bottom:16px}
+.fg a,.fg span{display:block;margin-bottom:7px;transition:color .4s}.fg a:hover{color:var(--cream)}
+.mark{position:relative;margin:clamp(32px,3vw,48px) var(--pad) 0;height:var(--mh,300px);touch-action:pan-y}
+.mark canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.legal{margin-top:clamp(40px,4vw,64px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px var(--pad) 26px;font-size:12px;color:var(--c3)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offset:6px}
+
+/* ===== Арт-консалтинг ===== */
+.fine{font-size:12px;line-height:1.55;color:var(--c3)}
+
+/* 1. первый экран */
+.hero{height:100svh;min-height:640px;padding:0;overflow:hidden}
+.hero .ph{background:#151110}
+.hero .ph>img{animation:kb 26s ease-in-out infinite alternate;object-position:50% 35%}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,11,10,.88) 0%,rgba(14,11,10,.35) 48%,rgba(14,11,10,.12) 70%,rgba(14,11,10,.5) 100%);pointer-events:none}
+.hero .cap{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(40px,7vh,84px);display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.hero h1{font-weight:300;font-size:clamp(40px,4.6vw,78px);line-height:1;letter-spacing:-.025em;max-width:14ch}
+.hero .acts{margin-top:clamp(24px,2.6vw,40px)}
+.svc{flex:none;text-align:right;font-size:15px;line-height:1.5;color:var(--c2)}
+.svc li{padding:4px 0}
+.svc li+li{border-top:1px solid var(--line)}
+
+/* 2. клуб */
+.cl-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:stretch}
+.cl-t{display:flex;flex-direction:column;padding-right:clamp(0px,2vw,32px)}
+.cl-t .h2{max-width:12ch}
+.cl-t .txt{margin-top:clamp(20px,2vw,32px);max-width:44ch;line-height:1.7}
+.cl-v{position:relative;margin-top:auto;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#2a2321;overflow:hidden;cursor:pointer;color:var(--cream)}
+.cl-t .txt{margin-bottom:32px}
+.cl-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.8s var(--ease)}
+.cl-v::after{content:"";position:absolute;inset:0;background:rgba(12,9,8,.28);transition:background .8s var(--ease)}
+.cl-v:hover img{transform:scale(1.05)}.cl-v:hover::after{background:rgba(12,9,8,.12)}
+.play{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);height:46px;padding:0 24px;display:inline-flex;align-items:center;border:1px solid rgba(243,237,228,.5);background:rgba(14,11,10,.25);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 11px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:background .5s var(--ease),color .5s var(--ease)}
+.cl-v:hover .play{background:var(--cream);color:var(--ink)}
+.cl-im{position:relative;overflow:hidden;aspect-ratio:4/5.1;background:#2a2321}
+.cl-im2{margin-top:clamp(40px,6vw,110px);margin-bottom:calc(-1 * clamp(40px,6vw,110px))}
+
+/* 3. видео */
+.vid{padding:0;margin-top:calc(var(--sec) + clamp(40px,6vw,110px));height:min(100svh,56.25vw);min-height:420px;overflow:hidden;background:#151110}
+.vid .ph{background:#151110}
+.vid .ph video{opacity:0;transition:opacity 1.6s}.vid.live .ph video{opacity:1}
+.vid::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom,rgba(28,23,21,.5),rgba(28,23,21,0) 18%,rgba(28,23,21,0) 82%,rgba(28,23,21,.5));pointer-events:none}
+
+/* 4. нам доверяют */
+.tr{padding-left:0;padding-right:0;overflow:hidden}
+.tr .h2{padding:0 var(--pad)}
+.lg{margin-top:clamp(36px,4vw,64px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.lg-r{display:flex;align-items:center;width:max-content;animation:lg 38s linear infinite}
+.lg:hover .lg-r{animation-play-state:paused}
+.lg-r img{flex:none;height:clamp(30px,2.8vw,44px);width:auto;max-width:180px;object-fit:contain;margin:0 clamp(36px,4.4vw,80px);filter:grayscale(1);opacity:.62;transition:opacity .6s var(--ease)}
+.lg-r img:hover{opacity:1}
+@keyframes lg{to{transform:translateX(-50%)}}
+
+/* 5. заявка */
+.rq{padding-top:0}
+.rq-p{background:var(--panel);padding:clamp(40px,5.4vw,96px) clamp(24px,4vw,72px);display:flex;flex-direction:column;align-items:center;text-align:center}
+.rq-p .h2{max-width:22ch}
+.rq-f{margin-top:clamp(28px,3vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:var(--gap);width:min(100%,860px)}
+.rq-f input{width:100%;height:54px;padding:0 20px;border:1px solid rgba(243,237,228,.22);border-radius:0;background:transparent;color:var(--cream);font:400 15px/1 var(--f);outline:0;transition:border-color .4s var(--ease);-webkit-appearance:none;appearance:none}
+.rq-f input::placeholder{color:var(--c3)}
+.rq-f input:focus{border-color:rgba(243,237,228,.6)}
+.rq-f input.bad{border-color:#c98a6b}
+.rq-f .btn{cursor:pointer;font-family:var(--f)}
+.rq-f.busy{opacity:.55;pointer-events:none}
+.rq-p .fine{margin-top:18px;max-width:52ch}
+.rq-p .fine.ok{font-size:clamp(17px,1.3vw,21px);font-weight:300;color:var(--cream)}
+.rq-p .fine.err{color:#d9a184}
+
+/* окно с фильмом */
+.vm{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,64px);visibility:hidden;pointer-events:none}
+.vm.open{visibility:visible;pointer-events:auto}
+.vm-bg{position:absolute;inset:0;background:rgba(10,8,7,.88);opacity:0;transition:opacity .6s var(--ease)}
+.vm.open .vm-bg{opacity:1}
+.vm-p{position:relative;width:min(100%,calc((100svh - 140px) * 16 / 9),1280px);opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.vm.open .vm-p{opacity:1;transform:none}
+.vm-x{display:block;margin:0 0 14px auto;background:none;border:0;padding:6px 0;color:var(--c2);font:400 13px/1 var(--f);cursor:pointer;border-bottom:1px solid rgba(243,237,228,.3);transition:color .4s}
+.vm-x:hover{color:var(--cream)}
+.vm-f{position:relative;aspect-ratio:16/9;background:#000}
+.vm-f iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+html.vm-lock,html.vm-lock body{overflow:hidden}
+
+/* исходная форма Тильды: работает невидимо, данные отправляет она */
+.t-rec:has(.t396 form){position:absolute!important;left:-9999px!important;top:0;width:1px;height:1px;overflow:hidden}
+
+@media (max-width:1000px){
+ .fg{grid-template-columns:1fr 1fr 1fr}
+ .cl-g{grid-template-columns:1fr 1fr}
+ .cl-t{grid-column:1/-1;padding-right:0;margin-bottom:clamp(24px,4vw,40px)}
+ .cl-t .txt{max-width:60ch}
+ .cl-v{margin-top:32px;max-width:560px}
+ .cl-im2{margin-top:clamp(40px,8vw,80px);margin-bottom:0}
+ .vid{margin-top:var(--sec)}
+}
+@media (max-width:820px){
+ :root{--hdr:64px;--sec:64px}
+ .hero .cap{flex-direction:column;align-items:stretch;gap:28px;bottom:max(28px,env(safe-area-inset-bottom))}
+ .hero h1{font-size:clamp(36px,10.4vw,50px);max-width:none}
+ .hero .acts{flex-direction:column;align-items:stretch}
+ .hero .btn{width:100%;height:46px;padding:0 20px;font-size:10.5px;letter-spacing:.12em}
+ .svc{order:-1;text-align:left;font-size:13px;display:flex;flex-wrap:wrap;gap:6px}
+ .svc li{padding:6px 12px;border:1px solid rgba(243,237,228,.24);background:rgba(14,11,10,.25);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+ .svc li+li{border-top:1px solid rgba(243,237,228,.24)}
+ .cl-g{display:flex;flex-direction:column;gap:12px}
+ .cl-t .h2{font-size:32px}
+ .cl-v{max-width:none}
+ .cl-im,.cl-im2{margin:0;aspect-ratio:4/5}
+ .vid{height:auto;min-height:0;aspect-ratio:4/5;margin:var(--sec) var(--pad) 0}
+ .tr .h2{font-size:32px}
+ .lg-r img{height:30px;margin:0 28px}
+ .rq{padding-left:0;padding-right:0}
+ .rq-p{padding:56px var(--pad);text-align:left;align-items:stretch}
+ .rq-p .h2{font-size:30px}
+ .rq-f{grid-template-columns:1fr}
+ .rq-f .btn{width:100%}
+ .fg{grid-template-columns:1fr 1fr;row-gap:36px}
+}
+@media (prefers-reduced-motion:reduce){.hero .ph>img{animation:none}.lg-r{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
+
+</style>
+<main id="top" data-cim-page data-label="Арт-консалтинг" data-cta-text="Оставить заявку" data-cta-href="#request">
+<section class="hero" id="hero">
+  <div class="ph"><img src="https://static.tildacdn.com/tild6262-3763-4661-a561-633063316165/__2026-05-18__232708.png" fetchpriority="high" alt="Реставратор держит картину в золочёной раме"></div>
+  <div class="cap">
+    <div class="cap-l">
+      <h1 class="sp">Консультирование в&nbsp;сфере искусства</h1>
+      <div class="acts rv t2"><a class="btn fill" href="#request">Оставить заявку</a></div>
+    </div>
+    <ul class="svc rv t3" aria-label="Услуги">
+      <li>Консультирование</li>
+      <li>Формирование музейных и&nbsp;частных коллекций</li>
+      <li>Создание каталогов</li>
+      <li>Приобретение искусства</li>
+      <li>Хранение</li>
+      <li>Экспонирование и&nbsp;продвижение</li>
+      <li>Реставрация</li>
+    </ul>
+  </div>
+</section>
+
+<section class="cl" id="club" data-nav="Клуб коллекционеров">
+  <div class="cl-g">
+    <div class="cl-t">
+      <h2 class="h2 sp">Закрытый клуб коллекционеров</h2>
+      <p class="txt rv t1">Команда «Центра Искусств. Москва» имеет многолетний российский и&nbsp;международный опыт в&nbsp;реализации произведений искусства на&nbsp;арт-рынке и&nbsp;формировании коллекций. Компания и&nbsp;партнеры представляли интересы коллекционеров на&nbsp;ведущих арт-ярмарках, включая BRAFA в&nbsp;Брюсселе, Masterpiece в&nbsp;Лондоне, La&nbsp;Biennale Paris в&nbsp;Париже, Point Art Monaco в&nbsp;Монако, Russian Antique &amp; Art Fair, Moscow World Fine Art Fair.</p>
+      <button class="cl-v rm" type="button" id="filmBtn" data-embed="https://kinescope.io/embed/3CmM1E3shUHhPVY2RF85Tq" aria-label="Смотреть фильм о мастерской">
+        <img src="https://static.tildacdn.com/tild6630-3230-4562-b132-643766353835/__2026-05-12__110317.png" alt="" loading="lazy">
+        <span class="play">Смотреть фильм</span>
+      </button>
+    </div>
+    <figure class="cl-im rm"><div class="ph px"><img src="https://static.tildacdn.com/tild3735-3964-4633-a632-356630396637/__2026-05-19__000801.png" alt="Мастер работает с золочёной рамой" loading="lazy"></div></figure>
+    <figure class="cl-im cl-im2 rm"><div class="ph px"><img src="https://static.tildacdn.com/tild3537-3566-4031-a135-313165343065/__2026-05-19__000823.png" alt="Реставратор в мастерской" loading="lazy"></div></figure>
+  </div>
+</section>
+
+<section class="vid" id="film">
+  <div class="ph" data-video="https://kinescope.io/7hejYXakbg8SgVwxwC1Rj7/1080p"></div>
+</section>
+
+<section class="tr" id="trust" data-nav="Нам доверяют">
+  <h2 class="h2 sp">Нам доверяют</h2>
+  <div class="lg rv t1" aria-label="Клиенты">
+    <div class="lg-r">
+      <img src="https://static.tildacdn.com/tild6433-3361-4234-b466-363832363835/VTB_Logo_2018svg_1.png" alt="ВТБ" loading="lazy">
+      <img src="https://static.tildacdn.com/tild3432-3164-4832-a333-643164333266/PSB_logo_original_pn.png" alt="ПСБ" loading="lazy">
+      <img src="https://static.tildacdn.com/tild3762-3439-4236-b463-633439313634/png-klev-club-4k1r-p.png" alt="Альфа-Банк" loading="lazy">
+      <img src="https://static.tildacdn.com/tild3431-6339-4466-b130-363461383331/mercury-8-logo-png-t.png" alt="Mercury" loading="lazy">
+      <img src="https://static.tildacdn.com/tild6630-3965-4232-b265-663632313565/Louis-Vuitton-logo_1.png" alt="Louis Vuitton" loading="lazy">
+      <img src="https://static.tildacdn.com/tild3966-6266-4766-a239-313965353136/BMW_logo_graysvg_1.png" alt="BMW" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="rq" id="request" data-nav="Заявка">
+  <div class="rq-p">
+    <h2 class="h2 sp">Оставьте контакт, и&nbsp;персональный менеджер свяжется с&nbsp;вами</h2>
+    <form class="rq-f rv t1" id="rqForm" novalidate>
+      <label><span class="sr">Имя</span><input name="name" type="text" autocomplete="name" placeholder="Имя" required></label>
+      <label><span class="sr">Телефон</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Телефон" required></label>
+      <button class="btn fill" type="submit">Оставить заявку</button>
+    </form>
+    <p class="fine rv t2" id="rqMsg" aria-live="polite">Нажимая на&nbsp;кнопку, вы&nbsp;соглашаетесь с&nbsp;политикой обработки персональных данных</p>
+  </div>
+</section>
+</main>
+
+<div class="vm" id="vm" aria-hidden="true"><div class="vm-bg" data-close></div><div class="vm-p" role="dialog" aria-modal="true" aria-label="Фильм"><button class="vm-x" type="button" data-close>Закрыть</button><div class="vm-f" id="vmF"></div></div></div>
+
+<footer id="footer">
+  <svg id="markLogo" class="sr" aria-hidden="true" viewBox="0 0 205 293"><path d="M288.0,288.7C287.6,288.4 287.5,272.2 287.4,147.2C287.4,49.5 287.4,5.8 287.7,5.3C288.2,4.4 290.2,4.4 290.7,5.3C290.9,5.8 291.0,49.8 290.9,147.2C290.8,272.2 290.8,288.4 290.3,288.7C289.7,289.1 288.6,289.1 288.0,288.7ZM37.3,283.6C37.3,283.4 37.7,282.2 38.2,280.9C39.7,276.7 39.2,274.2 35.1,265.1C28.2,249.5 26.3,242.8 26.2,233.3C26.2,228.3 26.3,227.5 27.1,224.3C28.4,219.6 30.1,216.2 33.6,211.5C36.8,207.2 41.8,202.7 43.2,202.7C44.5,202.7 45.0,203.6 50.0,215.5C54.8,226.8 56.5,233.1 56.8,240.2C57.0,244.5 56.9,245.3 56.0,249.7C54.6,257.2 51.8,263.9 47.1,271.8C42.6,279.2 37.3,285.6 37.3,283.6ZM71.0,283.5C71.0,283.3 71.3,282.4 71.7,281.6C73.2,278.0 72.9,274.4 70.3,268.6C63.9,254.2 62.2,249.7 60.8,243.0C60.0,239.8 59.9,238.3 59.9,233.3C59.8,228.2 59.9,227.1 60.6,224.5C61.9,219.6 63.6,216.3 67.3,211.5C69.8,208.3 72.5,205.5 74.8,203.8C77.7,201.6 77.7,201.5 82.5,212.8C85.5,219.7 86.7,222.9 86.7,223.9C86.7,224.9 85.8,225.5 81.7,227.5C79.1,228.7 78.2,229.1 77.8,228.8C77.5,228.6 76.6,226.6 75.8,224.3C73.3,217.4 71.3,212.2 70.8,211.7C70.3,211.2 70.2,211.3 69.5,212.2C68.1,213.8 67.3,217.1 67.3,220.7C67.3,225.1 67.9,227.6 75.5,250.5C77.3,256.2 79.2,262.0 79.5,263.3C79.8,264.7 80.2,266.0 80.4,266.2C81.2,267.0 82.8,263.3 83.4,259.4C83.8,256.4 83.3,250.1 82.4,245.8C82.0,244.1 81.9,242.9 82.1,242.4C82.4,241.8 88.9,238.3 89.8,238.3C90.5,238.3 90.6,239.1 90.5,243.4C90.1,250.7 88.1,257.9 83.8,266.3C80.9,272.0 75.8,279.7 72.7,283.1C71.8,284.1 71.0,284.3 71.0,283.5ZM5.1,282.3C4.8,282.0 4.7,251.3 4.7,146.1C4.7,12.2 4.7,10.4 5.3,10.0C5.7,9.8 8.6,9.7 12.3,9.7C17.7,9.7 18.6,9.7 19.0,10.2C19.4,10.7 19.5,15.3 19.7,35.8L19.8,60.8L22.3,62.2C27.8,65.1 32.6,69.1 35.9,73.3C38.2,76.4 39.9,79.3 41.2,82.5C41.8,84.0 42.4,85.2 42.7,85.2C42.9,85.2 43.7,83.8 44.5,82.1C46.2,78.2 47.3,76.4 49.6,73.5C53.4,68.8 57.6,65.3 62.9,62.4L65.8,60.8L65.9,35.7C66.0,12.5 66.0,10.5 66.6,10.1C67.3,9.6 79.4,9.5 80.4,10.0C81.0,10.4 81.0,11.8 81.0,103.5L81.0,196.7L80.2,197.0C79.7,197.2 76.5,197.3 73.0,197.2C67.8,197.2 66.6,197.1 66.3,196.7C66.1,196.4 66.0,171.2 66.0,130.4C66.0,71.0 65.9,64.6 65.5,64.4C64.7,64.1 60.7,67.0 58.2,69.7C55.6,72.4 53.3,76.8 52.3,80.8C50.5,88.3 50.5,87.6 50.3,144.2C50.2,173.0 50.0,196.7 49.9,196.9C49.5,197.3 38.0,197.4 36.6,197.1L35.5,196.8L35.3,144.5C35.1,98.0 35.0,91.7 34.5,87.8C33.4,78.7 31.3,73.6 26.9,69.1C24.8,66.9 20.9,64.2 20.2,64.5C19.7,64.6 19.7,77.5 19.7,173.1C19.7,271.3 19.6,281.7 19.1,282.1C18.7,282.6 17.6,282.7 12.0,282.7C7.4,282.7 5.4,282.6 5.1,282.3ZM96.9,282.4C96.8,282.3 96.7,248.7 96.7,207.6C96.7,134.8 96.7,133.0 97.3,132.7C97.7,132.5 105.4,132.4 118.9,132.4C136.8,132.4 139.9,132.4 140.6,132.9L141.3,133.3L141.3,144.8C141.3,151.0 141.2,156.4 141.0,156.6C140.8,157.0 139.6,157.1 135.8,157.2C126.8,157.4 120.8,159.3 116.7,163.2C114.1,165.6 113.1,167.3 112.3,170.8C110.3,178.6 113.8,186.1 121.1,189.7C122.6,190.4 124.8,191.2 126.0,191.5C128.8,192.1 134.3,192.7 137.8,192.7C139.5,192.7 140.7,192.8 140.9,193.1C141.5,193.6 141.5,281.7 140.9,282.3C140.6,282.6 135.3,282.7 118.8,282.7C106.9,282.7 97.0,282.6 96.9,282.4ZM156.0,282.0C155.8,281.6 155.7,246.4 155.7,168.8C155.8,69.2 155.9,56.3 156.3,56.0C156.6,55.8 158.3,55.7 160.0,55.7C169.8,55.7 175.9,53.9 180.3,49.8C182.7,47.6 184.1,45.3 184.8,42.2C185.6,39.0 185.6,14.8 184.9,14.1C184.4,13.6 183.8,13.6 179.6,14.1C174.4,14.8 170.7,15.8 167.5,17.4C165.0,18.8 162.0,21.5 162.0,22.5C162.0,22.8 163.3,25.0 164.9,27.2C168.5,32.1 170.6,35.4 170.9,36.9C171.2,38.5 170.5,40.0 168.3,43.0C165.9,46.2 163.9,48.1 163.2,47.8C162.3,47.4 155.7,38.4 154.2,35.4C153.2,33.4 153.1,32.2 153.8,28.9C154.7,25.0 156.4,21.9 159.5,18.8C162.6,15.8 165.2,14.1 169.8,12.4C175.1,10.4 178.3,10.0 189.4,9.8C199.1,9.6 199.3,9.6 200.0,10.3L200.7,11.0L200.7,146.0C200.7,280.6 200.7,281.0 200.0,281.7C199.4,282.3 198.9,282.3 192.9,282.3C187.4,282.3 186.3,282.3 185.9,281.8C185.4,281.3 185.3,276.0 185.3,225.3C185.3,194.4 185.3,169.2 185.2,169.1C184.8,168.7 183.9,169.5 182.5,171.7C175.8,181.9 172.3,194.0 171.0,210.6C170.8,213.2 170.7,229.2 170.7,248.5C170.7,274.0 170.6,282.0 170.3,282.3C170.0,282.6 167.9,282.7 163.1,282.7C156.8,282.7 156.3,282.6 156.0,282.0ZM125.7,278.7C126.3,278.3 126.3,277.5 126.3,237.2C126.3,198.5 126.3,196.1 125.8,195.6C125.4,195.3 124.1,194.6 122.7,194.1C119.6,192.8 116.3,190.8 114.3,189.0C111.4,186.5 111.7,182.0 111.7,233.1C111.7,269.2 111.8,278.6 112.1,278.8C112.9,279.1 125.0,279.0 125.7,278.7ZM47.6,265.9C47.8,265.7 48.3,264.7 48.7,263.7C50.7,258.6 50.1,250.2 47.1,239.5C45.3,233.1 39.7,217.1 37.7,212.8C36.3,209.5 33.7,214.5 33.7,220.7C33.7,222.2 33.9,224.5 34.1,225.7C34.7,228.2 37.5,237.6 40.3,246.0C44.0,257.2 45.4,261.5 45.9,263.7C46.5,266.5 46.8,266.9 47.6,265.9ZM172.7,178.2C176.7,173.2 178.2,171.4 181.6,167.8L185.3,163.6L185.4,107.9C185.4,77.2 185.4,51.9 185.4,51.5C185.3,50.2 185.3,50.2 182.1,52.8C180.1,54.4 174.9,57.2 172.6,58.0C171.9,58.2 171.2,58.7 171.0,59.0C170.6,59.7 170.5,179.1 170.9,179.4C171.3,179.9 171.6,179.7 172.7,178.2ZM113.2,161.7C113.3,161.5 114.3,160.7 115.4,159.8C117.7,158.0 120.8,156.4 123.6,155.3C124.6,154.9 125.7,154.4 125.9,154.1C126.2,153.7 126.3,151.4 126.3,145.3C126.3,137.1 126.3,137.0 125.6,136.5C125.0,136.1 123.7,136.0 118.9,136.0C115.4,136.0 112.7,136.1 112.3,136.3C111.7,136.7 111.7,137.2 111.7,149.3C111.7,161.6 111.7,162.0 112.3,162.0C112.7,162.0 113.0,161.9 113.2,161.7ZM97.1,124.6C96.5,124.0 96.5,10.6 97.1,10.1C97.4,9.8 99.3,9.7 103.9,9.7C109.9,9.7 110.4,9.7 111.0,10.3C111.6,11.0 111.7,11.4 111.7,28.2C111.7,42.5 111.7,45.3 112.1,45.3C112.4,45.3 113.5,44.6 114.5,43.8C117.2,41.8 119.7,40.3 122.7,39.0C126.7,37.2 126.3,38.8 126.3,23.8C126.3,12.3 126.4,10.6 126.9,10.2C127.6,9.4 140.0,9.4 140.8,10.2C141.3,10.7 141.3,12.5 141.3,25.1C141.3,36.3 141.2,39.7 140.9,39.9C140.7,40.1 138.3,40.3 135.7,40.5C130.1,40.7 127.9,41.0 124.1,42.2C114.7,45.1 110.1,53.2 112.2,62.8C113.4,68.3 117.6,72.5 124.2,74.6C127.4,75.7 132.5,76.3 137.7,76.3C139.5,76.3 140.7,76.5 140.9,76.7C141.5,77.3 141.5,123.4 141.0,124.4C140.7,125.0 140.2,125.0 133.9,125.0C129.1,125.0 127.0,124.9 126.7,124.6C126.4,124.3 126.3,118.8 126.3,101.8L126.3,79.4L125.6,78.9C125.2,78.7 124.1,78.2 123.1,77.9C120.7,77.1 116.7,74.9 114.6,73.4C111.4,71.0 111.7,68.5 111.6,98.2C111.5,121.0 111.4,124.4 111.0,124.7C110.2,125.2 97.6,125.1 97.1,124.6ZM41.3,57.7C40.5,57.2 37.3,52.2 36.2,49.6C35.3,47.3 35.3,47.3 35.8,45.5C36.4,43.6 39.6,39.1 42.1,36.7C44.0,34.9 44.3,35.0 46.7,38.7C48.9,42.2 50.0,44.7 50.0,46.7C50.0,48.1 49.7,48.7 48.0,51.2C46.1,54.0 42.6,58.0 42.1,58.0C41.9,58.0 41.6,57.8 41.3,57.7ZM40.8,30.6C39.9,29.6 37.9,26.4 36.7,24.1C35.8,22.2 35.5,21.1 35.6,19.3C35.7,18.2 38.1,14.6 40.9,11.4C43.8,8.2 44.2,8.2 46.4,11.6C49.8,16.9 50.6,19.6 49.6,22.1C48.4,24.8 43.1,31.3 42.0,31.3C41.7,31.3 41.1,31.0 40.8,30.6Z"/></svg>
+  <div class="fg">
+    <div><span class="meta">Почта</span><a href="mailto:info@artcentre.moscow">info@artcentre.moscow</a><span class="meta" style="margin-top:22px">Справочный центр</span><a href="tel:+74959899561">+7 (495) 989 95 61</a></div>
+    <div><span class="meta">Галерея</span><a href="/gallery">Экспозиция</a><a href="/gallery">События</a><a href="#">Социальное</a><a href="#">Клуб</a></div>
+    <div><span class="meta">Клиентам</span><a href="/business">Бизнесу</a><a href="/gallery">Частным клиентам</a><a href="/artconsalting">Коллекционерам</a><a href="/studio">Галереям</a></div>
+    <div><span class="meta">Создаем</span><a href="/auction">Аукционы</a><a href="#">Соц. проекты</a><a href="/neurohub">Нейрохаб</a><a href="/shop">Магазин</a></div>
+    <div><span class="meta">Проекты</span><a href="https://experience.inspiro.rest/" target="_blank" rel="noopener">Inspiro</a><a href="https://altaybiorezerv.ru/" target="_blank" rel="noopener">Алтайбиорезерв</a><a href="#">Kurator</a><a href="#">ArtCentre Production</a><a href="#">Онлайн галерея</a></div>
+  </div>
+  <div class="mark" id="mark"><canvas id="markC" aria-hidden="true"></canvas><span class="sr">Центр Искусств Москва</span></div>
+  <div class="legal"><span>2009 – 2026 © Центр Искусств Москва · Волхонка, 15</span><span>Политика конфиденциальности · Пользовательское соглашение</span></div>
+</footer>
