@@ -15,6 +15,9 @@ $$('.sp').forEach(function(el){var i=0;(function walk(n){[].slice.call(n.childNo
   var w=D.createElement('span');w.className='w';var s=D.createElement('span');s.textContent=p;s.style.setProperty('--d',i++);w.appendChild(s);f.appendChild(w)});n.replaceChild(f,c)}
  else if(c.nodeType===1)walk(c)})})(el)});
 
+/* построчное появление: задержка по номеру строки */
+function lineDelay(){$$('.sp.lines').forEach(function(el){var top=-1,n=-1;$$('.w',el).forEach(function(w){var t=Math.round(w.getBoundingClientRect().top+scrollY);if(Math.abs(t-top)>8){top=t;n++}w.firstChild.style.setProperty('--d',n*7)})})}
+lineDelay();if(D.fonts&&D.fonts.ready)D.fonts.ready.then(lineDelay);addEventListener('resize',lineDelay);
 /* появление */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 $$('.rv,.sp').forEach(function(e){if(e.closest('#hero')){setTimeout(function(){e.classList.add('in')},150)}else io.observe(e)});
