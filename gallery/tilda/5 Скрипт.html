@@ -40,8 +40,6 @@ function filt(items,test){
 function tabs(btns,on){btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){var a=x===b;x.classList.toggle('on',a);x.setAttribute('aria-selected',a)});on(b)})})}
 var pcs=$$('#pgG .pc'),pgG=D.getElementById('pgG');
 tabs($$('#programs .chip'),function(b){var f=b.getAttribute('data-f');filt(pcs,function(c){return f==='all'||c.getAttribute('data-c').split(' ').indexOf(f)>-1});pgG.scrollLeft=0});
-var xcs=$$('#exG .xc');
-tabs($$('#exhibitions .tab'),function(b){var t=b.getAttribute('data-t');filt(xcs,function(c){return c.getAttribute('data-t')===t})});
 
 /* шторка программы */
 var dr=D.getElementById('dr'),drC=D.getElementById('drC'),drP=dr.querySelector('.dr-p'),lastF=null;
