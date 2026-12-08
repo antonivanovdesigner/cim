@@ -449,8 +449,9 @@ $$('.sp').forEach(function(el){var i=0;(function walk(n){[].slice.call(n.childNo
 /* появление */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 $$('.rv,.sp').forEach(function(e){if(e.closest('#hero')){setTimeout(function(){e.classList.add('in')},150)}else io.observe(e)});
-var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}})},{threshold:.05});
-$$('.rm').forEach(function(e){rio.observe(e)});
+// .rm скрыт clip-path, поэтому наблюдаем за родителем
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target._rm.forEach(function(x){x.classList.add('in')});rio.unobserve(e.target)}})},{threshold:.05});
+$$('.rm').forEach(function(e){var p=e.parentNode;(p._rm=p._rm||[]).push(e);rio.observe(p)});
 
 /* видео */
 $$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('section'),v=null;
