@@ -92,9 +92,9 @@ section{position:relative;padding:var(--sec) var(--pad)}
 /* 3. о центре: видео на весь экран, заголовок и подзаголовок поверх */
 .ab{padding:0;margin-top:clamp(24px,3vw,48px);position:relative;overflow:hidden}
 .ab-m{position:relative;height:100svh;min-height:600px;max-height:1000px;overflow:hidden}
-.ab-m::after{content:"";position:absolute;inset:-2px -1px;z-index:1;background:linear-gradient(to top,var(--ink) 0%,rgba(28,23,21,.72) 30%,rgba(28,23,21,.25) 58%,rgba(28,23,21,.35) 82%,var(--ink) 100%);pointer-events:none}
+.ab-m::after{content:"";position:absolute;inset:-2px -1px;z-index:1;background:linear-gradient(to top,var(--ink) 0%,rgba(28,23,21,.66) 30%,rgba(28,23,21,.12) 58%,rgba(28,23,21,.2) 82%,var(--ink) 100%);pointer-events:none}
 .ab-t{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(48px,7vw,110px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end}
-.ab-t .lead{grid-column:1/9;font-size:clamp(32px,3.5vw,60px);line-height:1.06;letter-spacing:-.026em;text-wrap:wrap;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.ab-t .lead{grid-column:1/9;font-size:clamp(32px,3.5vw,60px);line-height:1.06;letter-spacing:-.026em;text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.5)}
 .ab-t .lead .nw{white-space:nowrap}
 .ab-t .sub{grid-column:9/13;max-width:34ch;padding-bottom:.4em;color:var(--cream);text-shadow:0 1px 16px rgba(0,0,0,.6)}
 
