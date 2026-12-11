@@ -33,7 +33,7 @@ $$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('sect
   if(b)v.addEventListener('timeupdate',function(){if(v.currentTime>=b||v.ended){v.currentTime=a;v.play().catch(function(){})}});
   v.addEventListener('ended',function(){v.currentTime=a;v.play().catch(function(){})});
   v.src=p.getAttribute('data-video');p.appendChild(v)}
- new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v)make();v.play().catch(function(){})}else if(v)v.pause()})},{rootMargin:'200px 0px'}).observe(p.closest('.im,.ab-v,.vid-m')||sec)});
+ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v)make();v.play().catch(function(){})}else if(v)v.pause()})},{rootMargin:'200px 0px'}).observe(p.closest('.im,figure,.vid-m')||sec)});
 
 /* фильтр карточек: плавная смена */
 function filt(items,test){
