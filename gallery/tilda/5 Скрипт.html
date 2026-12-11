@@ -58,7 +58,7 @@ D.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.conta
 /* лента залов: колесо/тачпад, палец, перетаскивание мышью */
 function track(tr,bar){
  function fx(){var m=tr.scrollWidth-tr.clientWidth,w=tr.clientWidth/tr.scrollWidth;bar.style.width=(w*100).toFixed(1)+'%';bar.style.transform='translateX('+(m>0?(tr.scrollLeft/m)*(1/w-1)*100:0).toFixed(1)+'%)'}
- var nav=D.createElement('div');nav.className='tnav';bar.parentNode.insertBefore(nav,bar);nav.appendChild(bar);
+ var nav=D.createElement('div'),B=bar.parentNode;nav.className='tnav';B.parentNode.insertBefore(nav,B);nav.appendChild(B);
  var ar='<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
  var pb=D.createElement('button'),nb=D.createElement('button');pb.type=nb.type='button';pb.className='tb';nb.className='tb nx';pb.innerHTML=nb.innerHTML=ar;pb.setAttribute('aria-label','Назад');nb.setAttribute('aria-label','Вперёд');nav.appendChild(pb);nav.appendChild(nb);
  function step(d){var f=tr.querySelector('figure'),w=f?f.getBoundingClientRect().width+12:tr.clientWidth*.8;tr.scrollBy({left:d*Math.max(w,tr.clientWidth*.6),behavior:'smooth'})}
