@@ -238,7 +238,7 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
  .xc:nth-child(1) .mt{margin-top:-110px}.xc:nth-child(1) .im{aspect-ratio:4/5}
  .xc:nth-child(n) .im{aspect-ratio:4/5}
  .xc:nth-child(1) h3{font-size:28px}
- .ab-g{display:block}.ab-g .lead{font-size:30px}
+ .ab-g{display:flex;flex-direction:column}.ab-g .lead{font-size:30px;order:1}.ab-g .txt{order:2}.ab-v{order:3;align-self:flex-end}
  .ab-g .txt{grid-template-columns:1fr;margin-top:24px;gap:14px}
  .ab-v{width:58%;margin:32px 0 -120px auto;z-index:2}
    .strip .hl-track figure,.strip .hl-track figure.w{height:260px;width:auto}
