@@ -29,7 +29,7 @@ $$('.rm').forEach(function(e){var p=e.parentNode;(p._rm=p._rm||[]).push(e);rio.o
 
 /* видео */
 $$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('section'),v=null,a=+p.getAttribute('data-from')||0,b=+p.getAttribute('data-to')||0;
- function make(){v=D.createElement('video');v.muted=true;v.loop=!b;v.playsInline=true;v.setAttribute('playsinline','');v.autoplay=true;v.preload='auto';
+ function make(){v=D.createElement('video');v.muted=true;v.loop=!a&&!b;v.playsInline=true;v.setAttribute('playsinline','');v.autoplay=true;v.preload='auto';
   v.addEventListener('playing',function(){p.classList.add('live');if(p.parentNode.closest('section')===sec&&(sec.id==='hero'||sec.id==='film'))sec.classList.add('live')});v.addEventListener('error',function(){v.remove()});
   if(a)v.addEventListener('loadedmetadata',function(){v.currentTime=a});
   if(b)v.addEventListener('timeupdate',function(){if(v.currentTime>=b||v.ended){v.currentTime=a;v.play().catch(function(){})}});

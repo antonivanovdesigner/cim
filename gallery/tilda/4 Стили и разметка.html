@@ -99,13 +99,13 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
 /* верх: видео-карточка + вертикальная фотография со сдвигом */
 .pg-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:start}
 .feat{grid-column:1/9;position:relative}
-.feat .im{aspect-ratio:16/10}
+.feat .im{aspect-ratio:4/3}
 .feat .im::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,9,8,.88),rgba(12,9,8,.35) 42%,rgba(12,9,8,0) 70%);pointer-events:none}
 .feat .cap{position:absolute;z-index:2;left:clamp(20px,2.6vw,44px);right:clamp(20px,2.6vw,44px);bottom:clamp(20px,2.6vw,44px);display:block}
 .feat .mt{color:var(--c2)}
 .feat h3{margin-top:10px;font-size:clamp(28px,3vw,54px);line-height:1.04;letter-spacing:-.024em;max-width:17ch}
 .feat .more{margin-top:18px}
-.tall{grid-column:10/13;margin-top:clamp(80px,12vw,220px)}
+.tall{grid-column:10/13;margin-top:clamp(60px,9vw,170px)}
 .tall .im{aspect-ratio:3/4}
 .tall .mt{margin-top:18px}
 .tall h3{margin-top:6px;font-size:clamp(22px,1.7vw,30px);line-height:1.12}
@@ -115,10 +115,10 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
 .pg-list{counter-reset:pg;margin-top:clamp(56px,6vw,110px);border-top:1px solid var(--line);position:relative}
 .row{counter-increment:pg;position:relative;display:grid;grid-template-columns:clamp(48px,6vw,110px) minmax(0,1fr) minmax(0,auto);align-items:baseline;gap:var(--gap);width:100%;padding:clamp(18px,1.9vw,30px) 0;border-bottom:1px solid var(--line)}
 .row::before{content:counter(pg,decimal-leading-zero);font-size:13px;color:var(--c3);align-self:start;padding-top:.6em}
-.row h3{font-size:clamp(24px,2.6vw,46px);line-height:1.06;letter-spacing:-.022em;transition:transform .8s var(--ease),color .6s}
+.row h3{position:relative;z-index:4;text-shadow:0 1px 18px rgba(0,0,0,.6);font-size:clamp(24px,2.6vw,46px);line-height:1.06;letter-spacing:-.022em;transition:transform .8s var(--ease),color .6s}
 .row .mt{text-align:right;white-space:nowrap}
-.row .th{position:absolute;z-index:3;right:24%;top:50%;width:clamp(150px,13vw,220px);aspect-ratio:4/5;overflow:hidden;pointer-events:none;opacity:0;transform:translateY(-50%) rotate(-2deg) scale(.92);transition:opacity .5s var(--ease),transform .9s var(--ease)}
-.row:nth-child(even) .th{right:34%;transform:translateY(-50%) rotate(2deg) scale(.92)}
+.row .th{position:absolute;z-index:3;right:16%;top:50%;width:clamp(150px,13vw,220px);aspect-ratio:4/5;overflow:hidden;pointer-events:none;opacity:0;transform:translateY(-50%) rotate(-2deg) scale(.92);transition:opacity .5s var(--ease),transform .9s var(--ease)}
+.row:nth-child(even) .th{right:26%;transform:translateY(-50%) rotate(2deg) scale(.92)}
 .row .th img{width:100%;height:100%;object-fit:cover}
 @media (hover:hover){.row:hover h3{transform:translateX(18px)}.pg-list:hover .row:not(:hover) h3{color:var(--c3)}.row:hover .th{opacity:1;transform:translateY(-50%) rotate(-2deg) scale(1)}.row:nth-child(even):hover .th{transform:translateY(-50%) rotate(2deg) scale(1)}}
 
@@ -324,7 +324,7 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 </style>
 <main id="top" data-cim-page data-label="Галерея" data-cta-text="Купить билет" data-cta-href="#visit">
 <section class="hero" id="hero">
-  <div class="ph" data-video="https://kinescope.io/ooyT9iXuvdYACFyV6Nkeur/720p"><img src="https://static.tildacdn.com/tild3235-6533-4164-a530-643838636362/008_1.jpg" fetchpriority="high" alt="Гости в зале Центра Искусств Москва"></div>
+  <div class="ph" data-video="https://kinescope.io/ooyT9iXuvdYACFyV6Nkeur/720p" data-from="7"><img src="https://static.tildacdn.com/tild3235-6533-4164-a530-643838636362/008_1.jpg" fetchpriority="high" alt="Гости в зале Центра Искусств Москва"></div>
   <p class="kick rv">Галерея частных коллекций<span>Волхонка, 15</span></p>
   <div class="cap">
     <div>
@@ -347,7 +347,7 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
   </div>
   <div class="pg-g" id="pgG">
     <div class="pg-top">
-      <button class="pc feat rv" data-c="adult group" data-d="lections"><span class="im rm dn"><span class="ph" data-video="https://kinescope.io/7hejYXakbg8SgVwxwC1Rj7/720p" data-from="0" data-to="58"><img src="https://static.tildacdn.com/tild3161-3663-4962-a462-373437366164/128.jpg" alt="" loading="lazy"></span></span><span class="cap"><span class="mt">Для взрослых · группы · 60 мин</span><h3>Лекции по&nbsp;искусству для групп от&nbsp;16 до&nbsp;80 человек</h3><span class="more">Программа и&nbsp;запись</span></span></button>
+      <button class="pc feat rv" data-c="adult group" data-d="lections"><span class="im rm dn"><span class="ph" data-video="https://kinescope.io/7hejYXakbg8SgVwxwC1Rj7/720p" data-from="30" data-to="78"><img src="https://static.tildacdn.com/tild3161-3663-4962-a462-373437366164/128.jpg" alt="" loading="lazy"></span></span><span class="cap"><span class="mt">Для взрослых · группы · 60 мин</span><h3>Лекции по&nbsp;искусству для групп от&nbsp;16 до&nbsp;80 человек</h3><span class="more">Программа и&nbsp;запись</span></span></button>
       <button class="pc tall rv t2" data-c="adult group" data-d="excursion"><span class="im rm dn"><img src="https://static.tildacdn.com/tild3539-3631-4531-a331-393238343561/014-prostranstvo.jpg" alt="" loading="lazy"></span><span class="mt">14+ · 60–90 мин · до&nbsp;20 человек</span><h3>Экскурсии</h3><p>Экспозиция состоит из&nbsp;12 залов с&nbsp;постоянно обновляющимися выставками, в&nbsp;экспозиции которых представлены произведения из&nbsp;частных коллекций.</p><span class="more">Форматы и&nbsp;запись</span></button>
     </div>
     <div class="pg-list">
