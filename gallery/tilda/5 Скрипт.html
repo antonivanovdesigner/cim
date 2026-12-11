@@ -28,10 +28,14 @@ var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInte
 $$('.rm').forEach(function(e){var p=e.parentNode;(p._rm=p._rm||[]).push(e);rio.observe(p)});
 
 /* видео */
-$$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('section'),v=null;
- function make(){v=D.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.autoplay=true;v.preload='auto';
-  v.addEventListener('playing',function(){sec.classList.add('live')});v.addEventListener('error',function(){v.remove()});v.src=p.getAttribute('data-video');p.appendChild(v)}
- new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v)make();v.play().catch(function(){})}else if(v)v.pause()})},{rootMargin:'200px 0px'}).observe(sec)});
+$$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('section'),v=null,a=+p.getAttribute('data-from')||0,b=+p.getAttribute('data-to')||0;
+ function make(){v=D.createElement('video');v.muted=true;v.loop=!b;v.playsInline=true;v.setAttribute('playsinline','');v.autoplay=true;v.preload='auto';
+  v.addEventListener('playing',function(){p.classList.add('live');if(p.parentNode.closest('section')===sec&&(sec.id==='hero'||sec.id==='film'))sec.classList.add('live')});v.addEventListener('error',function(){v.remove()});
+  if(a)v.addEventListener('loadedmetadata',function(){v.currentTime=a});
+  if(b)v.addEventListener('timeupdate',function(){if(v.currentTime>=b||v.ended){v.currentTime=a;v.play().catch(function(){})}});
+  v.addEventListener('ended',function(){v.currentTime=a;v.play().catch(function(){})});
+  v.src=p.getAttribute('data-video');p.appendChild(v)}
+ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v)make();v.play().catch(function(){})}else if(v)v.pause()})},{rootMargin:'200px 0px'}).observe(p.closest('.im,.ab-v,.vid-m')||sec)});
 
 /* фильтр карточек: плавная смена */
 function filt(items,test){
@@ -71,7 +75,7 @@ pxs.forEach(function(p){p.el._px=p;pio.observe(p.el)});
 function parFx(){if(calm)return;var vh=innerHeight;pxs.forEach(function(p){if(!p.on)return;var r=p.el.getBoundingClientRect(),c=(r.top+r.height/2-vh/2)/vh;p.img.style.transform='translate3d(0,'+(c*-5).toFixed(2)+'%,0) scale('+p.z+')'})}
 /* видео-блок: лёгкое приближение при прокрутке */
 var vs=D.getElementById('film');
-function vidFx(){if(calm)return;var r=vs.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;var p=clamp((vh-r.top)/(vh+r.height),0,1);vs.querySelector('.ph').style.transform='scale('+(1.12-0.12*p).toFixed(4)+')'}
+function vidFx(){if(calm)return;var r=vs.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;var p=clamp((vh-r.top)/(vh+r.height),0,1);vs.querySelector('.ph').style.transform='scale('+(1.14-0.14*p).toFixed(4)+')'}
 
 /* ===== Жидкость в футере (WebGL2) ===== */
 function Fluid(canvas,host,o){
