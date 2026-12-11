@@ -58,7 +58,13 @@ D.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.conta
 /* лента залов: колесо/тачпад, палец, перетаскивание мышью */
 function track(tr,bar){
  function fx(){var m=tr.scrollWidth-tr.clientWidth,w=tr.clientWidth/tr.scrollWidth;bar.style.width=(w*100).toFixed(1)+'%';bar.style.transform='translateX('+(m>0?(tr.scrollLeft/m)*(1/w-1)*100:0).toFixed(1)+'%)'}
- tr.addEventListener('scroll',fx,{passive:true});addEventListener('resize',fx);fx();
+ var nav=D.createElement('div');nav.className='tnav';bar.parentNode.insertBefore(nav,bar);nav.appendChild(bar);
+ var ar='<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+ var pb=D.createElement('button'),nb=D.createElement('button');pb.type=nb.type='button';pb.className='tb';nb.className='tb nx';pb.innerHTML=nb.innerHTML=ar;pb.setAttribute('aria-label','Назад');nb.setAttribute('aria-label','Вперёд');nav.appendChild(pb);nav.appendChild(nb);
+ function step(d){var f=tr.querySelector('figure'),w=f?f.getBoundingClientRect().width+12:tr.clientWidth*.8;tr.scrollBy({left:d*Math.max(w,tr.clientWidth*.6),behavior:'smooth'})}
+ pb.addEventListener('click',function(){step(-1)});nb.addEventListener('click',function(){step(1)});
+ function ends(){var m=tr.scrollWidth-tr.clientWidth;pb.disabled=tr.scrollLeft<4;nb.disabled=tr.scrollLeft>m-4}
+ tr.addEventListener('scroll',function(){fx();ends()},{passive:true});addEventListener('resize',function(){fx();ends()});fx();ends();
  var down=false,sx=0,sl=0,moved=false;
  tr.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=tr.scrollLeft});
  addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4&&!moved){moved=true;tr.classList.add('drag')}if(moved)tr.scrollLeft=sl-dx});
