@@ -23,24 +23,46 @@ $$('.rv,.sp,#evr').forEach(function(e){if(e.closest('#hero')){setTimeout(functio
 var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target._rm.forEach(function(x){x.classList.add('in')});rio.unobserve(e.target)}})},{threshold:.05});
 $$('.rm').forEach(function(e){var p=e.parentNode;while(p!==D.body&&getComputedStyle(p).display==='contents')p=p.parentNode;(p._rm=p._rm||[]).push(e);rio.observe(p)});
 
-/* видео: первый экран и отдельный блок */
-$$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('section'),host=p.closest('.bc')||sec,v=null;
- function make(){v=D.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.autoplay=true;v.preload='auto';
-  v.addEventListener('playing',function(){host.classList.add('live')});var src=p.getAttribute('data-video'),q=['720p','480p','360p'];v.addEventListener('error',function(){var cur=v.getAttribute('src'),n;do{n=q.shift()}while(n&&cur.indexOf('/'+n)>=0);if(n){v.src=cur.replace(/\/\d+p$/,'/'+n);v.play().catch(function(){})}else{v.remove();p.classList.add('novid')}});v.src=src;p.appendChild(v)}
+/* видео: фоном и внутри карточек; data-from/data-to — отрезок для петли, запасные качества при ошибке */
+$$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('section'),v=null,a=+p.getAttribute('data-from')||0,b=+p.getAttribute('data-to')||0;
+ function make(){v=D.createElement('video');v.muted=true;v.loop=!a&&!b;v.playsInline=true;v.setAttribute('playsinline','');v.autoplay=true;v.preload='auto';
+  v.addEventListener('playing',function(){p.classList.add('live');if(sec.id==='hero')sec.classList.add('live')});
+  var q=['720p','1080p','480p','360p'];v.addEventListener('error',function(){var cur=v.getAttribute('src'),n;do{n=q.shift()}while(n&&cur.indexOf('/'+n)>=0);if(n){v.src=cur.replace(/\/\d+p$/,'/'+n);v.play().catch(function(){})}else{v.remove()}});
+  if(a)v.addEventListener('loadedmetadata',function(){v.currentTime=a});
+  if(b)v.addEventListener('timeupdate',function(){if(v.currentTime>=b){v.currentTime=a;v.play().catch(function(){})}});
+  v.addEventListener('ended',function(){v.currentTime=a;v.play().catch(function(){})});
+  v.src=p.getAttribute('data-video');p.appendChild(v)}
  if(sec.id==='hero')make();
- new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v)make();v.play().catch(function(){})}else if(v)v.pause()})},{rootMargin:'600px 0px'}).observe(sec)});
+ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v)make();v.play().catch(function(){})}else if(v)v.pause()})},{rootMargin:'300px 0px'}).observe(p)});
 
-/* афиша: обычная лента — листается пальцем, колесом/тачпадом или перетаскиванием; карточки выезжают справа при появлении */
-var af=D.getElementById('afisha'),tr=D.getElementById('afTrack'),bar=D.getElementById('afBar');
-new IntersectionObserver(function(es,o){if(es[0].isIntersecting){af.classList.add('in');o.disconnect()}},{threshold:.25}).observe(af);
-function afBarFx(){var m=tr.scrollWidth-tr.clientWidth,w=tr.clientWidth/tr.scrollWidth;bar.style.width=(w*100).toFixed(1)+'%';bar.style.transform='translateX('+(m>0?(tr.scrollLeft/m)*(1/w-1)*100:0).toFixed(1)+'%)'}
-tr.addEventListener('scroll',afBarFx,{passive:true});addEventListener('resize',afBarFx);afBarFx();
-(function(){var down=false,sx=0,sl=0,moved=false;
+/* ленты: колесо/тачпад, палец, перетаскивание мышью, кнопки и индикатор */
+function track(tr,bar,home){
+ function fx(){var m=tr.scrollWidth-tr.clientWidth,w=tr.clientWidth/tr.scrollWidth;bar.style.width=(w*100).toFixed(1)+'%';bar.style.transform='translateX('+(m>0?(tr.scrollLeft/m)*(1/w-1)*100:0).toFixed(1)+'%)'}
+ var nav=D.createElement('div'),B=bar.parentNode;nav.className='tnav';B.parentNode.insertBefore(nav,B);nav.appendChild(B);
+ var ar='<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+ var pb=D.createElement('button'),nb=D.createElement('button');pb.type=nb.type='button';pb.className='tb';nb.className='tb nx';pb.innerHTML=nb.innerHTML=ar;pb.setAttribute('aria-label','Назад');nb.setAttribute('aria-label','Вперёд');nav.appendChild(pb);nav.appendChild(nb);
+ if(home){var mq=matchMedia('(max-width:820px)');var place=function(){if(mq.matches)tr.parentNode.insertBefore(nav,tr.nextSibling);else home.appendChild(nav)};place();mq.addEventListener('change',place)}
+ function step(d){var f=tr.firstElementChild,w=f?f.getBoundingClientRect().width+12:tr.clientWidth*.8;tr.scrollBy({left:d*w,behavior:'smooth'})}
+ pb.addEventListener('click',function(){step(-1)});nb.addEventListener('click',function(){step(1)});
+ function ends(){var m=tr.scrollWidth-tr.clientWidth;pb.disabled=tr.scrollLeft<4;nb.disabled=tr.scrollLeft>m-4}
+ tr.addEventListener('scroll',function(){fx();ends()},{passive:true});addEventListener('resize',function(){fx();ends()});fx();ends();
+ var down=false,sx=0,sl=0,moved=false;
  tr.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=tr.scrollLeft});
  addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4&&!moved){moved=true;tr.classList.add('drag')}if(moved)tr.scrollLeft=sl-dx});
  addEventListener('pointerup',function(){if(!down)return;down=false;setTimeout(function(){tr.classList.remove('drag')},0)});
- tr.addEventListener('dragstart',function(e){e.preventDefault()});
-})();
+ tr.addEventListener('dragstart',function(e){e.preventDefault()})}
+var af=D.getElementById('afisha');
+new IntersectionObserver(function(es,o){if(es[0].isIntersecting){af.classList.add('in');o.disconnect()}},{threshold:.25}).observe(af);
+track(D.getElementById('afTrack'),D.getElementById('afBar'),D.querySelector('#afisha .af-h'));
+
+/* «20+» по высоте двух строк заголовка: от верха прописных до базовой линии последней строки */
+(function(){var n=D.getElementById('toursNum'),h=D.getElementById('toursH');if(!n||!h)return;var cv=D.createElement('canvas').getContext('2d');
+ function m(el,txt,fs){var cs=getComputedStyle(el);cv.font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;var r=cv.measureText(txt);return {a:r.actualBoundingBoxAscent,fa:r.fontBoundingBoxAscent||fs*.8,fd:r.fontBoundingBoxDescent||fs*.2}}
+ function fit(){n.style.fontSize='';n.style.marginTop='';var hs=getComputedStyle(h),fs=parseFloat(hs.fontSize),lh=parseFloat(hs.lineHeight)||fs*1.12,k=m(h,'П',fs);
+  var base=(lh-(k.fa+k.fd))/2+k.fa,lines=Math.round(h.getBoundingClientRect().height/lh),top=base-k.a,H=(lines-1)*lh+base-top;
+  var r=m(n,'20',100).a/100,F=H/r;n.style.fontSize=F.toFixed(1)+'px';var nl=parseFloat(getComputedStyle(n).lineHeight),q=m(n,'20',F),nb=(nl-(q.fa+q.fd))/2+q.fa;
+  n.style.marginTop=(top-(nb-q.a)).toFixed(1)+'px'}
+ fit();if(D.fonts&&D.fonts.ready)D.fonts.ready.then(fit);addEventListener('resize',fit)})();
 
 /* параллакс */
 var pxs=$$('.px').map(function(p){return {el:p,img:p.querySelector('img'),z:parseFloat(getComputedStyle(p).getPropertyValue('--z'))||1.12,on:false}});
@@ -51,14 +73,6 @@ function parFx(){if(calm)return;var vh=innerHeight;pxs.forEach(function(p){if(!p
 /* видео-блок: лёгкое приближение при прокрутке */
 var vs=D.getElementById('film');
 function vidFx(){if(calm)return;var r=vs.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;var p=clamp((vh-r.top)/(vh+r.height),0,1);vs.querySelector('.ph').style.transform='scale('+(1.12-0.12*p).toFixed(4)+')'}
-
-(function(){var s=D.getElementById('abSwap');if(!s)return;for(var a=s.parentNode;a&&a!==D.documentElement;a=a.parentNode){var c=getComputedStyle(a);if(/(hidden|auto|scroll)/.test(c.overflowX+c.overflowY))a.style.overflow='clip'}})();
-/* телефон: смена фото в «о центре» при прокрутке и затемнение прошлых карточек направлений */
-var swap=D.getElementById('abSwap'),swImgs=swap?[].slice.call(swap.children):[],swLast=-1,bcs=$$('.bc');
-function swapFx(){if(innerWidth>820||!swap)return;var w=swap.parentNode.getBoundingClientRect(),span=w.height-swap.offsetHeight-40;if(span<=0)return;
- var p=clamp(-(w.top-20)/span,0,.999),i=Math.floor(p*swImgs.length);if(i!==swLast){swLast=i;swImgs.forEach(function(im,k){im.classList.toggle('on',k===i)})}}
-function dimFx(){var vh=innerHeight,mob=innerWidth<=820;bcs.forEach(function(c){if(!mob){c.style.removeProperty('--dim');return}var r=c.getBoundingClientRect();if(r.bottom<-50||r.top>vh+50)return;
- c.style.setProperty('--dim',clamp((vh*.18-r.top)/(r.height*.7),0,1).toFixed(3))})}
 
 /* ===== Жидкость в футере (WebGL2) ===== */
 function Fluid(canvas,host,o){
@@ -137,7 +151,7 @@ function Fluid(canvas,host,o){
 
 
 var tk=false;
-function onScroll(){if(tk)return;tk=true;requestAnimationFrame(function(){parFx();vidFx();swapFx();dimFx();tk=false})}
+function onScroll(){if(tk)return;tk=true;requestAnimationFrame(function(){parFx();vidFx();tk=false})}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 })();
 </script>
