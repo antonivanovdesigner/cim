@@ -312,6 +312,12 @@ section{position:relative;padding:clamp(110px,13vw,200px) var(--pad)}
 .vf-sign span{display:block;margin-top:6px;font-size:13px;color:var(--c2)}
 .vf-tx{grid-column:3/5;padding-top:clamp(20px,4vh,60px)}
 .vf-tx .small{max-width:440px}
+.vf .vf-grid.vf-np>.vf-tx{grid-column:1/3;padding-top:0;padding-right:clamp(24px,4vw,64px)}
+.vf .vf-grid.vf-np>.vf-fm{grid-column:3/5}
+.vf .vf-grid.vf-np #formWrap{margin-top:0}
+.vf-who{margin-top:clamp(40px,6vh,72px);padding-top:20px;border-top:1px solid rgba(255,255,255,.14);max-width:440px}
+.vf-who b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(20px,1.6vw,26px);letter-spacing:-.01em;line-height:1.15}
+.vf-who span{display:block;margin-top:6px;font-size:13px;color:var(--c2)}
 #formWrap{margin-top:clamp(40px,5vw,72px)}
 form{display:grid;gap:22px}
 .fld{position:relative}
@@ -364,7 +370,7 @@ footer{min-height:100svh;display:flex;flex-direction:column}footer .legal{margin
  .mission{grid-template-columns:1fr}.mission .img{aspect-ratio:4/5}
  .shot,.shot:nth-child(even){flex-basis:82vw;aspect-ratio:4/5}
  .cases .case{grid-column:1!important;padding:0!important;margin:0 0 48px!important}
-  .vf-grid{grid-template-columns:1fr}.vf-img{grid-column:1;position:relative;top:0;height:auto;aspect-ratio:1/1;margin:0 0 40px}.vf-tx{grid-column:1;padding:0}.ways.two,.ways.three{grid-template-columns:1fr}.faq-h{position:static}
+  .vf-grid{grid-template-columns:1fr}.vf-img{grid-column:1;position:relative;top:0;height:auto;aspect-ratio:1/1;margin:0 0 40px}.vf-tx{grid-column:1;padding:0}.vf .vf-grid.vf-np>.vf-tx,.vf .vf-grid.vf-np>.vf-fm{grid-column:1;padding:0}.vf .vf-grid.vf-np>.vf-fm{margin-top:40px}.ways.two,.ways.three{grid-template-columns:1fr}.faq-h{position:static}
  .faq{margin-top:40px}
  .menu{grid-template-columns:1fr}.menu-side{justify-self:start;text-align:left}.menu-side .lk{justify-self:start}
  .fg{grid-template-columns:1fr 1fr;row-gap:32px}
@@ -618,13 +624,14 @@ footer{min-height:100svh;display:flex;flex-direction:column}footer .legal{margin
 
 
 <section id="form" class="vf">
-  <div class="vf-grid">
-    <div class="vf-img rm fr"><div class="ph"><img src="img/eric.jpg" alt="Эрик Кравец"></div>
-      <div class="vf-sign"><b>Эрик Кравец</b><span>Директор по&nbsp;корпоративным и&nbsp;VIP-проектам</span></div></div>
+  <div class="vf-grid vf-np">
     <div class="vf-tx">
       <h2 class="d2 sp">Приглашаем на&nbsp;частный <span class="inh">просмотр</span></h2>
       <p class="small rv t2" style="margin-top:28px" data-m="corp">Коллекция, залы и&nbsp;личный разговор о&nbsp;вашем событии. Без спешки. Оставьте контакт — я&nbsp;свяжусь с&nbsp;вами, чтобы выбрать время.</p>
       <p class="small rv t2" style="margin-top:28px" data-m="agency">Приезжайте с&nbsp;продюсером и&nbsp;техническим специалистом: покажем залы и&nbsp;разберём ваш сценарий. Оставьте контакт — договоримся о&nbsp;встрече.</p>
+      <div class="vf-who rv t2"><b>Эрик Кравец</b><span>Директор по&nbsp;корпоративным и&nbsp;VIP-проектам</span></div>
+    </div>
+    <div class="vf-fm">
       <div id="formWrap" class="rv t2">
         <form id="reqForm">
           <div class="fld"><input id="f1" type="text" placeholder=" " autocomplete="name"><label for="f1">Имя</label></div>
