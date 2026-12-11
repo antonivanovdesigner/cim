@@ -122,6 +122,7 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
 
 /* 3. залы — лента */
 .hl .sec-h .h2{max-width:none}
+br.m{display:none}
 .hl .sec-h{position:relative;justify-content:flex-start;align-items:flex-start;gap:clamp(20px,2.4vw,40px)}
 .hl .num{font-weight:300;font-size:clamp(140px,19vw,330px);line-height:.72;margin-top:-.1em;letter-spacing:-.06em;color:var(--cream);margin-left:-.06em}
 .hl .sec-h .h2{max-width:16ch;margin-top:-.08em}
@@ -188,7 +189,7 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
 /* видео на всю ширину, текст поверх */
 .vid{padding:0;margin-top:var(--sec);position:relative;overflow:hidden}
 .vid-m{position:relative;height:min(100svh,56.25vw);min-height:520px;overflow:hidden}
-.vid-m::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,var(--ink) 0%,rgba(28,23,21,.55) 30%,rgba(28,23,21,.1) 60%,rgba(28,23,21,.35) 100%);pointer-events:none}
+.vid-m::after{content:"";position:absolute;inset:-1px -1px -2px;z-index:1;background:linear-gradient(to top,var(--ink) 0%,rgba(28,23,21,.55) 30%,rgba(28,23,21,.1) 60%,rgba(28,23,21,.35) 100%);pointer-events:none}
 .vid-t{position:absolute;z-index:2;left:var(--pad);bottom:clamp(40px,6vw,96px);width:min(26ch,calc(100% - 2 * var(--pad)));font-size:clamp(30px,3.3vw,58px);line-height:1.08;letter-spacing:-.024em;text-shadow:0 2px 24px rgba(0,0,0,.5)}
 .vid-t .meta{display:block;margin-bottom:18px;text-shadow:none;letter-spacing:0;color:var(--c2)}
 
@@ -287,9 +288,12 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
  .row:nth-child(n) .th{display:block;position:relative;right:auto;top:auto;grid-row:1/3;width:76px;opacity:1;transform:none!important}
  .row h3{grid-column:2;font-size:21px;line-height:1.15;align-self:end}
  .row .mt{grid-column:2;text-align:left;white-space:normal;align-self:start}
- .hl .sec-h{flex-direction:row;align-items:flex-start;gap:16px;margin-bottom:28px}
- .hl .num{font-size:120px}
- .hl .sec-h .h2{font-size:24px}
+ br.m{display:inline}
+ .hl .sec-h{flex-direction:row;align-items:flex-start;gap:14px;margin-bottom:28px}
+ .hl .num{font-size:120px;line-height:1;margin-left:-.04em}
+ .hl .sec-h .h2{font-size:clamp(18px,5.3vw,22px);line-height:1.18;margin-top:0;white-space:nowrap}
+ .hl > .tnav,.strip .tnav{display:flex;width:auto;margin:16px var(--pad) 0}
+ .tnav .bar{flex:1;width:auto}
  .hl .sec-h .tnav{display:none}
  .hl-track figure,.hl-track figure:nth-child(even){height:auto;width:84vw;aspect-ratio:4/5}
  .hl-track{scroll-snap-type:x mandatory;cursor:auto}
@@ -297,19 +301,21 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
  .ex-g{display:flex;flex-direction:column;gap:44px}
  .xc:nth-child(n){margin-top:0;width:82%}
  .xc:nth-child(even){align-self:flex-end}
- .xc:nth-child(1){width:calc(100% + 2 * var(--pad));margin:0 calc(-1 * var(--pad))}.xc:nth-child(1) .mt,.xc:nth-child(1) h3,.xc:nth-child(1) .more{margin-left:var(--pad);margin-right:var(--pad)}
- .xc:nth-child(1) .mt{margin-top:-110px}.xc:nth-child(1) .im{aspect-ratio:4/5}
+ .xc:nth-child(1){width:82%;margin:0}
+ .xc .cap{position:static;padding:0!important}.xc:nth-child(1) .im::after{display:none}
+ .xc .cap .mt{margin-top:18px;color:var(--c3)}.xc .cap h3{text-shadow:none}.xc .cap .more{margin-top:14px}
  .xc:nth-child(n) .im{aspect-ratio:4/5}
- .xc:nth-child(1) h3{font-size:28px}
+ .xc:nth-child(1) h3{font-size:clamp(21px,1.6vw,27px)}
  .ab-g{display:block}.ab-g .lead{font-size:30px}
  .ab-g .txt{grid-template-columns:1fr;margin-top:24px;gap:14px}
 
    .strip .hl-track figure{height:300px;width:auto;aspect-ratio:4/5}.strip .hl-track figure.w{aspect-ratio:1/1}
- .strip .tnav{margin-top:16px}
+
  .vid-m{height:auto;min-height:0;aspect-ratio:3/4}
  .vid-t{bottom:32px;font-size:clamp(24px,7vw,32px)}
- .vs{padding-left:0;padding-right:0;padding-top:40px}
- .vs-im{aspect-ratio:4/5;order:0}
+ .vs{padding-left:0;padding-right:0;padding-top:var(--sec)}
+ .vid{margin-bottom:-1px}
+ .vs-im{aspect-ratio:6/5;order:0;margin:0 var(--pad)}
  .vs-g{display:flex;flex-direction:column;gap:36px}
  .vs-l>div:first-child p:first-of-type{white-space:normal}
  .vs-l{grid-template-columns:1fr 1fr}
@@ -368,7 +374,7 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 <section class="hl" id="halls" data-nav="Залы">
   <div class="sec-h">
     <span class="num" aria-hidden="true">12</span>
-    <h2 class="h2 sp">Двенадцать залов <em>с&nbsp;постоянно обновляющимися выставками</em></h2>
+    <h2 class="h2 sp">Двенадцать залов<br class="m"> <em>с&nbsp;постоянно<br class="m"> обновляющимися<br class="m"> выставками</em></h2>
     <div class="bar rv" aria-hidden="true"><i id="hlBar"></i></div>
   </div>
   <div class="hl-track" id="hlTrack">
