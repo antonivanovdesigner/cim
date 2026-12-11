@@ -59,8 +59,7 @@
     '/concert_in_the_dark': {
       label: 'Концерт',
       meta: '2 декабря, 19:00',
-      cta: { t: 'Купить билет', h: '#tickets' },
-      anchors: [['О концерте', '#about'], ['Программа', '#program'], ['Место', '#venue'], ['Музыканты', '#artists'], ['Вопросы', '#faq']]
+      anchors: [['О концерте', '#about'], ['Программа', '#program'], ['Место', '#venue'], ['Музыканты', '#artists'], ['Вопросы', '#faq'], ['Как найти', '#tickets']]
     },
     '/sad-serdtsa': {
       label: 'Опера',
@@ -319,7 +318,7 @@
     }
     var cols = ['<div><span class="meta">Почта</span><a href="mailto:' + esc(C.mail) + '">' + esc(C.mail) + '</a>' +
       '<span class="meta" style="margin-top:22px">Справочный центр</span><a href="tel:' + esc(C.tel) + '">' + esc(C.phone.replace(/-/g, ' ')) + '</a></div>'];
-    var own = c.anchors.slice(0, 5);
+    var own = c.anchors.slice(0, 6);
     if (own.length && c.label) {
       if (c.cta && !own.some(function (a) { return a.h === c.cta.h; })) own.push(c.cta);
       cols.push('<div><span class="meta">' + esc(c.label) + '</span>' + own.map(function (a) {
