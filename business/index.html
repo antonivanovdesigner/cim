@@ -306,6 +306,7 @@ section{position:relative;padding:clamp(110px,13vw,200px) var(--pad)}
 .vf-grid{display:grid;grid-template-columns:repeat(4,1fr);align-items:start}
 .vf-img{grid-column:1/3;position:sticky;top:calc(var(--hdr) + 24px);height:calc(100svh - var(--hdr) - 48px);max-height:900px;overflow:hidden;margin-right:clamp(24px,4vw,64px)}
 .vf-img .ph img{object-position:50% 30%}
+.vf-in .ph img{object-position:42% 50%}
 .vf-img::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(to top,rgba(10,8,7,.7),transparent 40%)}
 .vf-sign{position:absolute;z-index:3;left:28px;right:28px;bottom:26px}
 .vf-sign b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(24px,2vw,32px);letter-spacing:-.01em;line-height:1.1}
@@ -624,14 +625,13 @@ footer{min-height:100svh;display:flex;flex-direction:column}footer .legal{margin
 
 
 <section id="form" class="vf">
-  <div class="vf-grid vf-np">
+  <div class="vf-grid">
+    <div class="vf-img vf-in rm fr"><div class="ph"><img src="https://static.tildacdn.com/tild3463-3966-4436-b965-353531633634/IMG_5505.jpg" alt="Вход в Центр Искусств Москва с Соймоновского проезда" loading="lazy"></div>
+      <div class="vf-sign"><b>ул. Волхонка, 15</b><span>Вход со&nbsp;стороны Соймоновского проезда</span></div></div>
     <div class="vf-tx">
       <h2 class="d2 sp">Приглашаем на&nbsp;частный <span class="inh">просмотр</span></h2>
       <p class="small rv t2" style="margin-top:28px" data-m="corp">Коллекция, залы и&nbsp;личный разговор о&nbsp;вашем событии. Без спешки. Оставьте контакт — я&nbsp;свяжусь с&nbsp;вами, чтобы выбрать время.</p>
       <p class="small rv t2" style="margin-top:28px" data-m="agency">Приезжайте с&nbsp;продюсером и&nbsp;техническим специалистом: покажем залы и&nbsp;разберём ваш сценарий. Оставьте контакт — договоримся о&nbsp;встрече.</p>
-      <div class="vf-who rv t2"><b>Эрик Кравец</b><span>Директор по&nbsp;корпоративным и&nbsp;VIP-проектам</span></div>
-    </div>
-    <div class="vf-fm">
       <div id="formWrap" class="rv t2">
         <form id="reqForm">
           <div class="fld"><input id="f1" type="text" placeholder=" " autocomplete="name"><label for="f1">Имя</label></div>
