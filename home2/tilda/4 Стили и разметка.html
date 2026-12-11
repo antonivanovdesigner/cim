@@ -87,20 +87,17 @@ section{position:relative;padding:var(--sec) var(--pad)}
 .tb:hover:not(:disabled){background:var(--cream);color:var(--ink);border-color:var(--cream)}
 .tb:disabled{opacity:.3;cursor:default}
 
-/* 3. о центре: текст, фото и видео со сдвигом, указатель направлений */
-.ab{padding-top:clamp(56px,6vw,104px)}
-.ab-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);row-gap:24px;align-items:end}
-.ab-g .lead{grid-column:1/9;font-size:clamp(32px,3.5vw,60px);line-height:1.06;letter-spacing:-.026em;max-width:21ch}
-.ab-g .sub{grid-column:9/13;max-width:34ch;padding-bottom:.35em}
-.ab-m{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin-top:clamp(48px,5.4vw,96px);align-items:start}
-.ab-a{grid-column:1/6;grid-row:1/3;aspect-ratio:4/5}
-.ab-v{grid-column:7/13;grid-row:1;aspect-ratio:16/10;margin-top:clamp(48px,7vw,130px)}
-.ab-l{grid-column:7/13;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);margin-top:clamp(36px,3.4vw,56px);border-top:1px solid var(--line)}
-.ab-l li{padding:15px 0 14px;border-bottom:1px solid var(--line);font-weight:300;font-size:clamp(17px,1.3vw,22px);line-height:1.3;color:var(--c2);transition:color .5s}
-.ab-l li:hover{color:var(--cream)}
+/* 3. о центре: видео на весь экран, заголовок и подзаголовок поверх */
+.ab{padding:0;margin-top:clamp(24px,3vw,48px);position:relative;overflow:hidden}
+.ab-m{position:relative;height:100svh;min-height:600px;max-height:1000px;overflow:hidden}
+.ab-m::after{content:"";position:absolute;inset:-2px -1px;z-index:1;background:linear-gradient(to top,var(--ink) 0%,rgba(28,23,21,.72) 30%,rgba(28,23,21,.25) 58%,rgba(28,23,21,.35) 82%,var(--ink) 100%);pointer-events:none}
+.ab-t{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(48px,7vw,110px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end}
+.ab-t .lead{grid-column:1/9;font-size:clamp(32px,3.5vw,60px);line-height:1.06;letter-spacing:-.026em;text-wrap:wrap;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.ab-t .lead .nw{white-space:nowrap}
+.ab-t .sub{grid-column:9/13;max-width:34ch;padding-bottom:.4em;color:var(--cream);text-shadow:0 1px 16px rgba(0,0,0,.6)}
 
 /* 4. мероприятия: видео-карточка, вертикальная со счётчиком, типографский указатель */
-.ev{padding-bottom:clamp(48px,5vw,88px)}
+.ev{padding-top:clamp(96px,9vw,160px);padding-bottom:clamp(48px,5vw,88px)}
 .ev-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:start}
 .ec{display:block;position:relative}
 .ec:hover .im>img{transform:scale(1.05)}
@@ -121,7 +118,9 @@ section{position:relative;padding:var(--sec) var(--pad)}
 .faces{display:flex;align-items:center;flex:none}
 .faces img,.faces i{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--ink)}
 .faces img+img,.faces i{margin-left:-10px}
-.faces i{display:flex;align-items:center;justify-content:center;background:var(--cream);color:var(--ink);font-style:normal;font-size:13px}
+.faces i{display:flex;align-items:center;justify-content:center;gap:1px;background:var(--ink);border-color:rgba(243,237,228,.35);color:var(--cream);font-style:normal;font-size:14px;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.faces i svg{width:9px;height:9px;flex:none;display:block}
+.faces i b{font-weight:400;display:block;line-height:1;padding-top:1px}
 .ev-list{margin-top:clamp(56px,6vw,110px);border-top:1px solid var(--line);position:relative}
 .row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:baseline;gap:var(--gap);width:100%;padding:clamp(18px,1.9vw,30px) 0;border-bottom:1px solid var(--line)}
 .row h3{position:relative;z-index:4;font-weight:300;font-size:clamp(24px,2.6vw,46px);line-height:1.06;letter-spacing:-.022em;text-shadow:0 1px 18px rgba(0,0,0,.6);transition:transform .8s var(--ease),color .6s}
@@ -158,13 +157,13 @@ section{position:relative;padding:var(--sec) var(--pad)}
 
 /* 7. аукционы: видео и текст без подложки */
 .au{padding-top:var(--sec);padding-bottom:var(--sec)}
-.au-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);min-height:min(82svh,720px)}
-.au-im{grid-column:1/7;position:relative;overflow:hidden;min-height:480px}
+.au-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end}
+.au-im{grid-column:1/7;position:relative;overflow:hidden;aspect-ratio:5/4}
 .au-p{grid-column:8/13;display:flex;flex-direction:column;min-height:0}
 .au-p .orn{display:flex;align-items:center;gap:clamp(14px,1.2vw,20px);align-self:flex-start}
 .au-p .orn svg{height:clamp(52px,4.6vw,76px);width:auto;display:block}
 .au-p .orn span{font-weight:300;font-size:clamp(22px,2vw,32px);line-height:1;letter-spacing:-.01em}
-.au-p .h2{max-width:16ch;margin-top:auto;padding-top:48px}
+.au-p .h2{max-width:16ch;margin-top:clamp(36px,3.4vw,56px)}
 .au-p .txt{margin-top:18px}
 .au-p .acts{margin-top:clamp(28px,2.6vw,40px)}
 
@@ -180,10 +179,9 @@ footer{position:relative;background:var(--ink2);color:var(--c2);display:flex;fle
 button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offset:6px}
 
 @media (max-width:1100px){
- .ab-g .lead{grid-column:1/-1}.ab-g .sub{grid-column:1/9}
+ .ab-t .lead{grid-column:1/-1}.ab-t .sub{grid-column:1/9;margin-top:20px}
 }
 @media (max-width:1000px){
- .ab-a{grid-column:1/7}.ab-v,.ab-l{grid-column:7/-1}
  .ec.feat{grid-column:1/-1}.ec.tall{grid-column:6/-1;margin-top:36px}
  .row .th{display:none}
  .c-gal{grid-column:1/-1;grid-row:auto}.c-gal .im{aspect-ratio:16/10}
@@ -202,12 +200,12 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
  .af-card{width:76vw}
  .af > .tnav{display:flex;margin:16px var(--pad) 0}
  .tnav .bar{flex:1;width:auto}
- .ab-g{display:block}.ab-g .lead{font-size:30px}.ab-g .sub{margin-top:18px}
- .ab-m{display:flex;flex-direction:column;margin-top:40px}
- .ab-v{order:0;width:100%;margin:0;aspect-ratio:4/5}
- .ab-a{order:1;width:62%;margin:16px 0 0 auto;aspect-ratio:4/5}
- .ab-l{order:2;width:100%;margin-top:36px}
- .ab-l li{font-size:16px;padding:12px 0 11px;-webkit-hyphens:auto;hyphens:auto}
+ .ab{margin-top:16px}
+ .ab-m{height:auto;min-height:0;max-height:none;aspect-ratio:9/16;max-height:calc(100svh - 40px);min-height:560px}
+ .ab-t{display:block;bottom:36px}
+ .ab-t .lead{font-size:clamp(23px,7.3vw,30px);line-height:1.1}
+ .ab-t .sub{margin-top:16px;font-size:15px;max-width:none;padding:0}
+ .ev{padding-top:88px}
  .ev-top{display:block}
  .ec.feat{margin:0 calc(-1 * var(--pad));width:calc(100% + 2 * var(--pad))}
  .feat .im{aspect-ratio:4/5}
@@ -238,7 +236,6 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
  .au-p .acts{margin-top:28px;flex-direction:column;align-items:stretch}.au-p .btn{width:100%}
  .fg{grid-template-columns:1fr 1fr;row-gap:36px}
 }
-@media (max-width:360px){.ab-l li{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.hero .ph>img{animation:none}}
 </style>
 <main id="top">
@@ -256,21 +253,17 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
 </section>
 
 <section class="ab" id="about">
-  <div class="ab-g">
-    <p class="lead sp">Центр Искусств Москва&nbsp;— это экосистема проектов, где каждый причастный получает комплекс достоинств</p>
+  <div class="ab-m"><div class="ph" data-video="https://kinescope.io/ooyT9iXuvdYACFyV6Nkeur/720p" data-from="7"><img src="https://static.tildacdn.com/tild3234-3763-4732-b961-333665623831/2026-02-24_003336.jpg" alt="Гости в галерее" loading="lazy"></div></div>
+  <div class="ab-t">
+    <p class="lead sp"><span class="nw">Центр Искусств Москва&nbsp;—</span> это&nbsp;экосистема проектов, где каждый причастный получает комплекс достоинств</p>
     <p class="sub rv t1">от исключительной возможности в&nbsp;мире искусств и&nbsp;персонального чувственного опыта до&nbsp;совместного созидательного союза и&nbsp;соучастия.</p>
-  </div>
-  <div class="ab-m">
-    <figure class="ab-a im rm dn"><div class="ph px"><img src="https://static.tildacdn.com/tild3337-3663-4434-b266-656638316638/045-prostranstvo.jpg" alt="Пространство галереи" loading="lazy"></div></figure>
-    <figure class="ab-v im rm dn"><div class="ph" data-video="https://kinescope.io/ooyT9iXuvdYACFyV6Nkeur/720p" data-from="7"><img src="https://static.tildacdn.com/tild3234-3763-4732-b961-333665623831/2026-02-24_003336.jpg" alt="Гости в галерее" loading="lazy"></div></figure>
-    <ul class="ab-l rv t1"><li>Галерея</li><li>Артлаборатория</li><li>Арт-консалтинг</li><li>Бизнес-мероприятия</li><li>Благотворительность</li><li>Наука</li><li>Аукционы</li><li>Исследования</li><li>Музейные пространства</li><li>Продакшен</li></ul>
   </div>
 </section>
 
 <section class="ev" id="events">
   <div class="sec-h"><h2 class="h2 sp">Корпоративные и&nbsp;частные мероприятия <em>с&nbsp;акцентом на&nbsp;смысл, культуру и&nbsp;впечатления</em></h2></div>
   <div class="ev-top">
-    <a class="ec feat rv" href="/business"><span class="im rm dn"><span class="ph" data-video="https://kinescope.io/7hejYXakbg8SgVwxwC1Rj7/720p" data-from="30" data-to="78"><img src="https://cim-eight.vercel.app/home2/img/lectures.jpg" alt="Камерные лекции и дискуссии" loading="lazy"></span></span><span class="cap"><span><h3>Камерные лекции и&nbsp;дискуссии</h3><span class="more">Подробнее</span></span><span class="faces"><img src="https://cim-eight.vercel.app/home2/img/expert1.png" alt="Спикер"><img src="https://cim-eight.vercel.app/home2/img/expert2.png" alt="Спикер"><i>+10</i></span></span></a>
+    <a class="ec feat rv" href="/business"><span class="im rm dn"><span class="ph" data-video="https://kinescope.io/7hejYXakbg8SgVwxwC1Rj7/720p" data-from="30" data-to="78"><img src="https://cim-eight.vercel.app/home2/img/lectures.jpg" alt="Камерные лекции и дискуссии" loading="lazy"></span></span><span class="cap"><span><h3>Камерные лекции и&nbsp;дискуссии</h3><span class="more">Подробнее</span></span><span class="faces"><img src="https://cim-eight.vercel.app/home2/img/expert1.png" alt="Спикер"><img src="https://cim-eight.vercel.app/home2/img/expert2.png" alt="Спикер"><i aria-label="ещё 10"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .5v9M.5 5h9" stroke="currentColor" stroke-width="1.2" fill="none"/></svg><b>10</b></i></span></span></a>
     <a class="ec tall rv t2" href="/business"><span class="im rm dn"><img src="https://cim-eight.vercel.app/home2/img/tours.jpg" alt="Приватные экскурсии" loading="lazy"></span><span class="kv"><b class="num" id="toursNum">20+</b><h3 id="toursH">Приватные<br>экскурсии</h3></span></a>
   </div>
   <div class="ev-list">
