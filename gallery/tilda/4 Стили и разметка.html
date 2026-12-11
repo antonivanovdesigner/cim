@@ -154,11 +154,10 @@ br.m{display:none}
 .ex-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:dense;align-items:start;gap:clamp(40px,4vw,72px) var(--gap)}
 .xc:nth-child(1){grid-column:span 7}.xc:nth-child(1) .im{aspect-ratio:6/5}.xc:nth-child(1) h3{font-size:clamp(26px,2.4vw,42px);max-width:22ch}
 .xc:nth-child(2){grid-column:span 5}.xc:nth-child(2) .im{aspect-ratio:1/1}
-.xc:nth-child(3){grid-column:span 4}.xc:nth-child(3) .im{aspect-ratio:3/4}
-.xc:nth-child(4){grid-column:span 4;margin-top:clamp(40px,5vw,90px)}.xc:nth-child(4) .im{aspect-ratio:1/1}
-.xc:nth-child(5){grid-column:span 4;margin-top:clamp(16px,2vw,32px)}.xc:nth-child(5) .im{aspect-ratio:3/4}
-.xc:nth-child(6){grid-column:5/13}.xc:nth-child(6) .im{aspect-ratio:16/9}
-.xc:nth-child(6) h3{font-size:clamp(24px,2vw,34px);max-width:26ch}
+.xc:nth-child(3){grid-column:span 6}.xc:nth-child(3) .im{aspect-ratio:4/5}
+.xc:nth-child(4){grid-column:span 6;margin-top:clamp(40px,5vw,90px)}.xc:nth-child(4) .im{aspect-ratio:4/5}
+.xc:nth-child(5){grid-column:5/13}.xc:nth-child(5) .im{aspect-ratio:16/9}
+.xc:nth-child(5) h3{font-size:clamp(24px,2vw,34px);max-width:26ch}
 .ex-g{counter-reset:xc}
 .xc .cap{position:absolute;z-index:2;left:0;right:0;bottom:0;display:block;padding:clamp(24px,2.8vw,48px)}
 .xc:nth-child(1) .im::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,9,8,.88),rgba(12,9,8,.3) 45%,rgba(12,9,8,0) 70%);pointer-events:none}
@@ -254,8 +253,8 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 @media (max-width:1000px){
  .fg{grid-template-columns:1fr 1fr 1fr}
  .ex-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px var(--gap)}
- .xc:nth-child(n){grid-column:auto;margin-top:0}.xc:nth-child(1),.xc:nth-child(6){grid-column:1/-1}
- .xc:nth-child(1) .im,.xc:nth-child(6) .im{aspect-ratio:16/10}
+ .xc:nth-child(n){grid-column:auto;margin-top:0}.xc:nth-child(1){grid-column:1/-1}
+ .xc:nth-child(1) .im{aspect-ratio:16/10}.xc:nth-child(5) .im{aspect-ratio:4/5}.xc:nth-child(5) h3{font-size:clamp(21px,1.6vw,27px)}
  .feat{grid-column:1/-1}.tall{grid-column:5/-1;margin-top:32px}
  .row .th{display:none}
  .ab-g .lead,.ab-g .txt{grid-column:1/-1}.ab-g .txt{grid-template-columns:1fr 1fr;padding-top:0}
@@ -395,7 +394,6 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
     <a class="xc rv" data-t="now" href="/tpost/r5c14xdhg1-sovremennoe-kamnereznoe-iskusstvo-iz-cha"><span class="im rm dn"><img src="https://static.tildacdn.com/tild3864-3166-4364-a638-353733643063/----scaled.jpeg" alt="" loading="lazy"></span><span class="cap"><span class="mt">Основная экспозиция</span><h3>Современное камнерезное искусство из&nbsp;частных собраний</h3><span class="more">О выставке</span></span></a>
     <a class="xc rv t1" data-t="now" href="/tpost/84jmmvels1-kabinet-starih-masterov-evropeiskaya-zhi"><span class="im rm dn"><img src="https://static.tildacdn.com/tild6334-3562-4636-a332-306535343335/-----2048x1412.jpeg" alt="" loading="lazy"></span><span class="mt">Основная экспозиция</span><h3>Кабинет старых мастеров. Европейская живопись XV–XIX веков из&nbsp;частных собраний</h3><span class="more">О выставке</span></a>
     <a class="xc rv" data-t="now" href="/tpost/gcpspn8xb1-obrazi-veri-italyanskaya-zhivopis-i-russ"><span class="im rm dn"><img src="https://static.tildacdn.com/tild3864-6234-4239-a336-616463336562/---.jpeg" alt="" loading="lazy"></span><span class="mt">Выставка</span><h3>Образы веры: итальянская живопись и&nbsp;русская икона XIV–XVI веков</h3><span class="more">О выставке</span></a>
-    <a class="xc rv t1" data-t="now" href="/tpost/7u05knksk1-yurii-ashikov-romanovi-kulturnoe-nasledi"><span class="im rm dn"><img src="https://static.tildacdn.com/tild3465-3334-4535-a265-363138663139/----2048x1986.jpeg" alt="" loading="lazy"></span><span class="mt">Выставка</span><h3>Юрий Ашиков. Романовы. Культурное наследие</h3><span class="more">О выставке</span></a>
     <a class="xc rv t2" data-t="now" href="/tpost/02ml27kep1-zolotoi-vek-russkogo-portreta-1760-1820"><span class="im rm dn"><img src="https://static.tildacdn.com/tild3762-6230-4563-b464-326635666235/1496afa886bb490c5852.png" alt="" loading="lazy"></span><span class="mt">Выставка</span><h3>Золотой век русского портрета. 1760–1820-е годы</h3><span class="more">О выставке</span></a>
     <a class="xc rv" data-t="now" href="/tpost/jeahpi8d31-russkii-modernizm-zhivopis-1890-h-1930-h"><span class="im rm dn"><img src="https://static.tildacdn.com/tild3031-6138-4466-b436-306430353638/-.jpeg" alt="" loading="lazy"></span><span class="mt">Выставка</span><h3>Русский модернизм. Живопись 1890-х – 1930-х годов из&nbsp;частных собраний</h3><span class="more">О выставке</span></a>
   </div>
