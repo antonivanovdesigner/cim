@@ -93,12 +93,11 @@ br.m{display:none}
 .tab:hover{color:var(--c2)}
 .tab.on{color:var(--cream)}.tab.on::after{transform:scaleX(1)}
 .ex-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:dense;align-items:start;gap:clamp(40px,4vw,72px) var(--gap)}
-.xc:nth-child(1){grid-column:span 7}.xc:nth-child(1) .im{aspect-ratio:6/5}.xc:nth-child(1) h3{font-size:clamp(26px,2.4vw,42px);max-width:22ch}
-.xc:nth-child(2){grid-column:span 5}.xc:nth-child(2) .im{aspect-ratio:1/1}
-.xc:nth-child(3){grid-column:span 6}.xc:nth-child(3) .im{aspect-ratio:4/5}
-.xc:nth-child(4){grid-column:span 6;margin-top:clamp(40px,5vw,90px)}.xc:nth-child(4) .im{aspect-ratio:4/5}
-.xc:nth-child(5){grid-column:5/13}.xc:nth-child(5) .im{aspect-ratio:16/9}
-.xc:nth-child(5) h3{font-size:clamp(24px,2vw,34px);max-width:26ch}
+.xc:nth-child(1){grid-column:span 6}.xc:nth-child(1) .im{aspect-ratio:5/4}.xc:nth-child(1) h3{font-size:clamp(24px,2vw,34px);max-width:22ch}
+.xc:nth-child(2){grid-column:span 3}.xc:nth-child(2) .im{aspect-ratio:3/4}
+.xc:nth-child(3){grid-column:span 3}.xc:nth-child(3) .im{aspect-ratio:3/4}
+.xc:nth-child(4){grid-column:span 5}.xc:nth-child(4) .im{aspect-ratio:4/3}
+.xc:nth-child(5){grid-column:span 7}.xc:nth-child(5) .im{aspect-ratio:16/9}
 .ex-g{counter-reset:xc}
 .xc .cap{position:absolute;z-index:2;left:0;right:0;bottom:0;display:block;padding:clamp(24px,2.8vw,48px)}
 .xc:nth-child(1) .im::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,9,8,.88),rgba(12,9,8,.3) 45%,rgba(12,9,8,0) 70%);pointer-events:none}
@@ -195,7 +194,7 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
  .fg{grid-template-columns:1fr 1fr 1fr}
  .ex-g{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px var(--gap)}
  .xc:nth-child(n){grid-column:auto;margin-top:0}.xc:nth-child(1){grid-column:1/-1}
- .xc:nth-child(1) .im{aspect-ratio:16/10}.xc:nth-child(5) .im{aspect-ratio:4/5}.xc:nth-child(5) h3{font-size:clamp(21px,1.6vw,27px)}
+ .xc:nth-child(n) .im{aspect-ratio:4/5}.xc:nth-child(1) .im{aspect-ratio:16/10}.xc:nth-child(5) h3{font-size:clamp(21px,1.6vw,27px)}
  .feat{grid-column:1/-1}.tall{grid-column:5/-1;margin-top:32px}
  .row .th{display:none}
  .ab-g .lead,.ab-g .txt{grid-column:1/-1}.ab-g .txt{grid-template-columns:1fr 1fr;padding-top:0}
