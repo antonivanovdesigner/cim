@@ -17,7 +17,7 @@
 .hero .acts{margin-top:clamp(22px,2.4vw,34px)}
 
 /* 2. направления: лента карточек с кнопками */
-.dir{padding-left:0;padding-right:0;overflow:hidden}
+.dir{padding-left:0;padding-right:0;padding-bottom:0;overflow:hidden}
 .dir .sec-h{padding:0 var(--pad)}
 .dir .sec-h .h2{max-width:18ch}
 .hl-track{display:flex;gap:var(--gap);padding:0 var(--pad);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:var(--pad);scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
@@ -80,6 +80,8 @@
 .rq-c{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;margin-top:clamp(32px,3.4vw,56px);padding-top:clamp(20px,2vw,28px);border-top:1px solid var(--line)}
 .rq-c .meta{display:block;margin-bottom:6px}
 .rq-c a{font-size:15px;color:var(--cream);transition:color .4s}.rq-c a:hover{color:var(--c2)}
+/* нижняя кнопка хедера прячется, пока на экране сама форма */
+html.rq-in .cimh-sticky{transform:translateY(100%)!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* исходная форма Тильды (попап «Заказать проект») не показывается: данные уходят через неё */
@@ -112,7 +114,7 @@
  .vid-t{bottom:28px}
  .vid-t .lead{font-size:clamp(32px,9.6vw,42px)}
  .lg-r img{height:28px;margin:0 26px}
- .rq{padding-left:0;padding-right:0}
+ .rq{padding-left:0;padding-right:0;padding-top:56px}
  .rq-g{display:flex;flex-direction:column;gap:36px;min-height:0}
  .rq-im{margin:0 var(--pad);aspect-ratio:6/5}
  .rq-p{padding:0 var(--pad)}

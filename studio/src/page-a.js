@@ -95,6 +95,9 @@ $$('.dc .more').forEach(function(a){a.addEventListener('click',function(){var v=
  });
 })();
 
+/* форма на экране: прячем нижнюю кнопку «Заказать проект» */
+(function(){var r=D.getElementById('request');if(!r)return;new IntersectionObserver(function(es){D.documentElement.classList.toggle('rq-in',es[0].isIntersecting)},{threshold:.15}).observe(r)})();
+
 /* параллакс */
 var pxs=$$('.px').map(function(p){return {el:p,img:p.querySelector('img'),z:1.12,on:false}});
 var pio=new IntersectionObserver(function(es){es.forEach(function(e){e.target._px.on=e.isIntersecting})},{rootMargin:'80px 0px'});
