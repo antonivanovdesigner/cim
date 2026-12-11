@@ -65,7 +65,7 @@
 /* 3. залы — лента */
 .hl .sec-h .h2{max-width:none}
 .hl .sec-h{position:relative;justify-content:flex-start;align-items:flex-start;gap:clamp(20px,2.4vw,40px)}
-.hl .num{font-weight:300;font-size:clamp(140px,19vw,330px);line-height:.72;margin-top:.02em;letter-spacing:-.06em;color:var(--cream);margin-left:-.06em}
+.hl .num{font-weight:300;font-size:clamp(140px,19vw,330px);line-height:.72;margin-top:-.1em;letter-spacing:-.06em;color:var(--cream);margin-left:-.06em}
 .hl .sec-h .h2{max-width:16ch;margin-top:-.08em}
 .hl .sec-h .bar{margin-left:auto;align-self:flex-end;margin-bottom:.6em}
 .hl{padding-left:0;padding-right:0;overflow:hidden;padding-top:clamp(40px,4vw,64px);padding-bottom:clamp(40px,4vw,64px)}
