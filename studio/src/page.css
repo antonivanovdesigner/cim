@@ -9,7 +9,7 @@
 .hero .ph{background:#151110}
 .hero .ph>img,.hero .ph>video{animation:kb 26s ease-in-out infinite alternate}
 @keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.1)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(14,11,10,.9) 0%,rgba(14,11,10,.42) 42%,rgba(14,11,10,.12) 70%,rgba(14,11,10,.5) 100%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0 0 -1px;background:linear-gradient(to top,var(--ink) 0%,rgba(28,23,21,.82) 14%,rgba(14,11,10,.42) 42%,rgba(14,11,10,.12) 70%,rgba(14,11,10,.5) 100%);pointer-events:none}
 .hero .cap{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(40px,7vh,84px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end}
 .hero .mk{grid-column:1/8;font-weight:300;font-size:clamp(64px,10.4vw,188px);line-height:.86;letter-spacing:-.045em;white-space:nowrap;margin-left:-.05em}
 .hero .side{grid-column:8/13;padding-bottom:.4em}
