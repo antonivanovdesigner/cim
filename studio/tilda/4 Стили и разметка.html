@@ -100,12 +100,9 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
 .tb:hover:not(:disabled){background:var(--cream);color:var(--ink);border-color:var(--cream)}
 .tb:disabled{opacity:.3;cursor:default}
 
-/* 3. нам доверяют: видео на всю ширину, логотипы поверх */
-.vid{padding:0;margin-top:var(--sec);position:relative;overflow:hidden}
-.vid-m{position:relative;height:min(100svh,56.25vw);min-height:560px;overflow:hidden}
-.vid-m::after{content:"";position:absolute;inset:-1px -1px -2px;z-index:1;background:linear-gradient(to top,var(--ink) 0%,rgba(28,23,21,.66) 34%,rgba(28,23,21,.12) 64%,var(--ink) 100%);pointer-events:none}
-.vid-t{position:absolute;z-index:2;left:0;right:0;bottom:clamp(40px,6vw,96px)}
-.vid-t .lead{padding:0 var(--pad);font-size:clamp(34px,4vw,68px);line-height:1;letter-spacing:-.03em;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+/* 3. нам доверяют: логотипы без фона */
+.tr{padding-left:0;padding-right:0;overflow:hidden}
+.tr-t .lead{padding:0 var(--pad);font-size:clamp(34px,4vw,68px);line-height:1;letter-spacing:-.03em}
 .lg{margin-top:clamp(28px,3.4vw,56px);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .lg-r{display:flex;align-items:center;width:max-content;animation:lg 38s linear infinite}
 .lg:hover .lg-r{animation-play-state:paused}
@@ -169,9 +166,7 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
  .dc{width:80vw;max-width:360px}
  .hl-track{scroll-snap-type:x mandatory;cursor:auto}
  .dc h3{font-size:26px}
- .vid-m{height:auto;min-height:0;aspect-ratio:3/4}
- .vid-t{bottom:28px}
- .vid-t .lead{font-size:clamp(32px,9.6vw,42px)}
+ .tr-t .lead{font-size:clamp(32px,9.6vw,42px)}
  .lg-r img{height:28px;margin:0 26px}
  .rq{padding-left:0;padding-right:0;padding-top:56px}
  .rq-g{display:flex;flex-direction:column;gap:36px;min-height:0}
@@ -194,7 +189,7 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
 </style>
 <main id="top" data-cim-page data-label="М-Студия" data-cta-text="Заказать проект" data-cta-href="#request">
 <section class="hero" id="hero">
-  <div class="ph" data-video="https://kinescope.io/x58MunY4hdgg5CTXL6g8Uc/720p"><img src="https://static.tildacdn.com/tild3166-3665-4334-a163-376338333538/007.jpg" fetchpriority="high" alt="Анфилада залов Центра Искусств Москва"></div>
+  <div class="ph" data-video="https://kinescope.io/iQxApoJN98abT1zhiujvAw/1080p" data-from="17" data-to="26"><img src="https://static.tildacdn.com/tild6432-6339-4732-a461-623030656266/__2026-09-25__200652.jpg" fetchpriority="high" alt="Картина в раме в виртуальном пространстве"></div>
   <div class="cap">
     <h1 class="mk sp" aria-label="М-Студия">М-Студия</h1>
     <div class="side">
@@ -219,9 +214,8 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
   </div>
 </section>
 
-<section class="vid" id="film" data-nav="Нам доверяют">
-  <div class="vid-m"><div class="ph" data-video="https://kinescope.io/iQxApoJN98abT1zhiujvAw/1080p" data-from="17" data-to="26"><img src="https://static.tildacdn.com/tild6432-6339-4732-a461-623030656266/__2026-09-25__200652.jpg" alt="" loading="lazy"></div></div>
-  <div class="vid-t">
+<section class="tr" id="trust" data-nav="Нам доверяют">
+  <div class="tr-t">
     <h2 class="lead sp">Нам доверяют</h2>
     <div class="lg rv t1" aria-label="Клиенты">
       <div class="lg-r">
