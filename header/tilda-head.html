@@ -27,15 +27,24 @@
       { t: 'Артефакты', h: '/shop' },
       { t: 'Нейрохаб', h: '/neurohub' }
     ],
+    // Подвал: общие колонки для всех страниц (у страниц с пунктами добавляется колонка «эта страница»)
+    footer: [
+      { t: 'Галерея', l: [['Экспозиция', '/gallery'], ['События', '/#afisha']] },
+      { t: 'Клиентам', l: [['Бизнесу', '/business'], ['Частным клиентам', '/gallery'], ['Коллекционерам', '/artconsalting'], ['Галереям', '/studio']] },
+      { t: 'Создаем', l: [['Аукционы', '/auction'], ['Нейрохаб', '/neurohub'], ['Магазин', '/shop']] },
+      { t: 'Проекты', l: [['Inspiro', 'https://experience.inspiro.rest/'], ['Алтайбиорезерв', 'https://altaybiorezerv.ru/']] }
+    ],
     contacts: { addr: 'Москва, ул. Волхонка, 15', phone: '+7 (495) 989-95-61', tel: '+74959899561', mail: 'info@artcentre.moscow' }
   };
 
   // Страницы сайта (адреса — как на artcentre.online)
   //   label  — название у логотипа;  meta — текст слева (если на странице нет своего);
   //   cta    — кнопка справа и внизу на телефоне;  anchors — пункты «На этой странице»
+  //   cover  — картинка в раскрытом меню (иначе берётся первое фото первого экрана)
   var PAGES = {
     '/': {
       sticky: false,
+      cover: 'https://static.tildacdn.com/tild3337-3663-4434-b266-656638316638/045-prostranstvo.jpg',
       cta: { t: 'Билеты', h: '/gallery' }
     },
     '/business': {
@@ -98,6 +107,11 @@
     // старые шапки страниц скрыты, пока их код не удалён
     'html.cimh-on #hdr,html.cimh-on #menu,html.cimh-on #sticky,html.cimh-on .uc-menu-header{display:none!important}',
     '.cimh,.cimh *{box-sizing:border-box}',
+    // общий подвал (колонки .fg)
+    'html.cimh-on footer .fg.cimh-fg{display:grid!important;grid-template-columns:1.2fr repeat(var(--cimh-n,4),1fr)!important;column-gap:24px}',
+    'html.cimh-on footer .fg.cimh-fg a[aria-current]{color:#f6f1ea}',
+    '@media (max-width:1000px){html.cimh-on footer .fg.cimh-fg{grid-template-columns:1fr 1fr 1fr!important;row-gap:36px}}',
+    '@media (max-width:820px){html.cimh-on footer .fg.cimh-fg{grid-template-columns:1fr 1fr!important}html.cimh-on footer .fg.cimh-fg>div:first-child{grid-column:auto}}',
     '.cimh{--ink:#1f1917;--ink2:#171211;--cream:#f6f1ea;--c2:rgba(246,241,234,.72);--c3:rgba(246,241,234,.5);--line:rgba(246,241,234,.12);--pad:clamp(20px,4.2vw,64px);--h:84px;--ease:cubic-bezier(.2,.7,.1,1);font-family:"Cygre","Helvetica Neue",Arial,sans-serif;font-weight:400;color:var(--cream);-webkit-font-smoothing:antialiased}',
     '.cimh :where(a){color:inherit;text-decoration:none}',
     '.cimh :where(ul){list-style:none;margin:0;padding:0}',
@@ -221,7 +235,7 @@
 
   function conf(path) {
     var key = ALIAS[path] || path; if (!PAGES[key] && !document.querySelector('[data-cim-page]')) key = '/'; var p = PAGES[key] || {};
-    var c = { key: key, label: p.label || null, meta: p.meta || null, cta: p.cta || null, sticky: p.sticky,
+    var c = { key: key, cover: p.cover || null, label: p.label || null, meta: p.meta || null, cta: p.cta || null, sticky: p.sticky,
       anchors: (p.anchors || []).map(function (a) { return { t: a[0], h: a[1] }; }) };
     var el = document.querySelector('[data-cim-page]');
     if (el) {
@@ -235,17 +249,18 @@
     return c;
   }
 
-  function coverSrc() {
+  function coverSrc(c) {
     var el = document.querySelector('[data-cim-cover]');
     if (el) return el.getAttribute('data-cim-cover');
-    var im = [].slice.call(document.querySelectorAll('#hero img, .hero img, header + section img, main section:first-of-type img')).filter(function (x) { return !/\.(png|svg)(\?|$)/i.test(x.currentSrc || x.src); })[0];
+    if (c && c.cover) return c.cover;
+    var im = [].slice.call(document.querySelectorAll('#hero img, .hero img, header + section img, main section:first-of-type img')).filter(function (x) { var u = x.currentSrc || x.src; return !/\.(png|svg)(\?|$)/i.test(u) && !/kinescopecdn\.net\/.*\/posters\//.test(u); })[0];
     if (im) return im.currentSrc || im.src;
     var v = document.querySelector('#hero video[poster], .hero video[poster]');
-    return v ? v.poster : null;
+    return v && !/kinescopecdn\.net\/.*\/posters\//.test(v.poster) ? v.poster : null;
   }
 
   function render(path) {
-    var c = conf(path), k = c.key, i = 0, C = SITE.contacts, isHome = k === '/', cover = coverSrc();
+    var c = conf(path), k = c.key, i = 0, C = SITE.contacts, isHome = k === '/', cover = coverSrc(c);
     var isAnchor = c.cta && c.cta.h.charAt(0) === '#';
     var ctaAttr = c.cta ? href(c.cta.h) + (isAnchor ? ' data-cimh-anchor' : '') : '';
 
@@ -290,8 +305,39 @@
     if (own) { left.innerHTML = ''; left.appendChild(own); }
 
     document.body.insertBefore(root, document.body.firstChild);
+    footer(c);
     document.documentElement.classList.add('cimh-on');
     requestAnimationFrame(function () { root.classList.add('is-ready'); });
+  }
+
+  // Подвал: колонки .fg во всех подвалах страниц приводятся к общему виду (контакты, эта страница, разделы сайта, проекты)
+  function footer(c) {
+    var fg = document.querySelector('footer#footer .fg');
+    if (!fg) return;
+    var C = SITE.contacts, k = c.key;
+    function fl(t, h) {
+      if (k === '/' && h.indexOf('/#') === 0) h = h.slice(1);
+      return '<a ' + href(h) + ac(h, k) + '>' + esc(t) + '</a>';
+    }
+    var cols = ['<div><span class="meta">Почта</span><a href="mailto:' + esc(C.mail) + '">' + esc(C.mail) + '</a>' +
+      '<span class="meta" style="margin-top:22px">Справочный центр</span><a href="tel:' + esc(C.tel) + '">' + esc(C.phone.replace(/-/g, ' ')) + '</a></div>'];
+    var own = c.anchors.slice(0, 5);
+    if (own.length && c.label) {
+      if (c.cta && !own.some(function (a) { return a.h === c.cta.h; })) own.push(c.cta);
+      cols.push('<div><span class="meta">' + esc(c.label) + '</span>' + own.map(function (a) {
+        return '<a ' + href(a.h) + (a.h.charAt(0) === '#' ? ' data-cimh-anchor' : '') + '>' + esc(a.t) + '</a>';
+      }).join('') + '</div>');
+    }
+    SITE.footer.forEach(function (g) { cols.push('<div><span class="meta">' + esc(g.t) + '</span>' + g.l.map(function (x) { return fl(x[0], x[1]); }).join('') + '</div>'); });
+    fg.innerHTML = cols.join('');
+    fg.classList.add('cimh-fg');
+    fg.style.setProperty('--cimh-n', cols.length - 1);
+    var f = fg.closest('footer');
+    f.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-cimh-anchor]'); if (!a) return;
+      var t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return;
+      e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
   }
 
   function bind() {
