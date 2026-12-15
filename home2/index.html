@@ -62,6 +62,9 @@ section{position:relative;padding:var(--sec) var(--pad)}
 .hero .cap{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(40px,7vh,84px);display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
 .hero h1{max-width:12ch;line-height:.94}
 .hero .acts{flex:none;justify-content:flex-end}
+.hero .acts:has(.closed){display:grid;grid-template-columns:auto auto}
+.hero .closed{grid-column:1/-1;contain:inline-size;display:flex;align-items:center;justify-content:center;gap:10px;margin:0;padding:13px 18px;border:1px solid rgba(243,237,228,.4);background:rgba(14,11,10,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font:500 12px/1.35 var(--f);letter-spacing:.08em;text-transform:uppercase;color:var(--cream);text-align:center;white-space:normal}
+.hero .closed::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#e0563c;box-shadow:0 0 0 3px rgba(224,86,60,.25)}
 
 /* 2. афиша — лента карточек, едет вместе со скроллом */
 .af{padding:clamp(48px,5vw,80px) 0 clamp(20px,2vw,32px);overflow:hidden}
@@ -200,7 +203,7 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
 }
 @media (max-width:820px){
  :root{--hdr:64px;--sec:64px}
- .hero .cap{flex-direction:column;align-items:stretch;gap:24px;bottom:max(28px,env(safe-area-inset-bottom))}.hero .acts{flex-direction:column;align-items:stretch;gap:8px}.hero .btn{width:100%;height:46px;padding:0 20px;font-size:10.5px;letter-spacing:.12em}
+ .hero .cap{flex-direction:column;align-items:stretch;gap:24px;bottom:max(28px,env(safe-area-inset-bottom))}.hero .acts,.hero .acts:has(.closed){display:flex;flex-direction:column;align-items:stretch;gap:8px}.hero .btn{width:100%;height:46px;padding:0 20px;font-size:10.5px;letter-spacing:.12em}.hero .closed{contain:none;margin-top:6px;padding:12px 14px;font-size:11px;letter-spacing:.06em}
  .hero .btn:not(.fill){border-color:rgba(243,237,228,.3);background:rgba(14,11,10,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
  .hero h1{max-width:9ch;line-height:.96}
  .sec-h{flex-direction:column;align-items:flex-start;gap:20px}
@@ -254,13 +257,13 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
   <div class="ph" data-video="https://kinescope.io/veTcZJVDLZNgbiop5bFdjy/1080p"><img src="https://edge-ams-1.kinescopecdn.net/37b91fc8-d683-49ee-9446-78c6f1a899bd/posters/6b27034a-80e2-42e1-b38b-1e9d5b946676/poster_lg/01a24e60-4418-7ee3-87da-6be1bbc92f62.jpg" fetchpriority="high" alt="Анфилада галереи Центра Искусств Москва"></div>
   <div class="cap">
     <h1 class="h1 sp">Исследуем отношения с&nbsp;искусством</h1>
-    <div class="acts rv t2"><a class="btn fill" href="/gallery">Билеты в галерею</a><a class="btn" href="/business">Заказать мероприятие</a></div>
+    <div class="acts rv t2"><a class="btn fill" href="/gallery">Билеты в галерею</a><a class="btn" href="/business">Заказать мероприятие</a><p class="closed" id="closedNote">19, 20, 26 и&nbsp;27&nbsp;декабря галерея будет закрыта</p><script>if(Date.now()>=Date.UTC(2026,11,27,21)){var n=document.getElementById('closedNote');n&&n.remove()}</script></div>
   </div>
 </section>
 
 <section class="af" id="afisha">
   <div class="af-h rv"><span class="meta">Сейчас в центре</span><div class="bar" aria-hidden="true"><i id="afBar"></i></div></div>
-  <div class="af-track" id="afTrack"><a class="af-card shade-b" style="--i:0" href="/dinner"><div class="ph"><img src="img/inspiro.jpg" alt="Еда как искусство" loading="eager" decoding="async"></div><div class="cap"><span class="up">ЦИМ × Inspiro</span><h3>Еда как искусство</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b" style="--i:1" href="/sad-serdtsa"><div class="ph" data-video="https://kinescope.io/9BptVc5prrnYrD5y867NG8/720p"><img src="img/opera.jpg" alt="Опера «Сад сердца»" loading="eager" decoding="async"></div><div class="cap"><span class="up">Private Viewing</span><h3>Опера «Сад сердца»</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b" style="--i:2" href="/ny"><div class="ph"><img src="img/tree.jpg" alt="Ёлка как искусство" loading="eager" decoding="async"></div><div class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Ёлка как искусство</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b" style="--i:3" href="/concerts"><div class="ph" data-video="https://kinescope.io/cLEseqWmrad9yAKKnA25QX/720p"><img src="img/stage.jpg" alt="Концертные программы" loading="eager" decoding="async" style="object-position:50% 45%"></div><div class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Концертные программы</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b" style="--i:4" href="/private-viewing"><div class="ph"><img src="img/salon.jpg" alt="Private Viewing" loading="eager" decoding="async"></div><div class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Private Viewing</h3><span class="more">Подробнее</span></div></a></div>
+  <div class="af-track" id="afTrack"><a class="af-card shade-b" style="--i:0" href="/dinner"><div class="ph"><img src="img/inspiro.jpg" alt="Еда как искусство" loading="eager" decoding="async"></div><div class="cap"><span class="up">ЦИМ × Inspiro</span><h3>Еда как искусство</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b" style="--i:1" href="/sad-serdtsa"><div class="ph" data-video="https://kinescope.io/9BptVc5prrnYrD5y867NG8/720p"><img src="img/opera.jpg" alt="Опера «Сад сердца»" loading="eager" decoding="async"></div><div class="cap"><span class="up">Private Viewing</span><h3>Опера «Сад сердца»</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b" style="--i:2" href="/ny"><div class="ph"><img src="img/tree.jpg" alt="Ёлка как искусство" loading="eager" decoding="async"></div><div class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Ёлка как искусство</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b" style="--i:3" href="/business"><div class="ph" data-video="https://kinescope.io/cLEseqWmrad9yAKKnA25QX/720p"><img src="img/stage.jpg" alt="Концертные программы" loading="eager" decoding="async" style="object-position:50% 45%"></div><div class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Концертные программы</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b" style="--i:4" href="/business"><div class="ph"><img src="img/salon.jpg" alt="Private Viewing" loading="eager" decoding="async"></div><div class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Private Viewing</h3><span class="more">Подробнее</span></div></a></div>
 </section>
 
 <section class="ab" id="about">
@@ -275,12 +278,12 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
   <div class="sec-h"><h2 class="h2 sp">Корпоративные и&nbsp;частные мероприятия <em>с&nbsp;акцентом на&nbsp;смысл, культуру и&nbsp;впечатления</em></h2></div>
   <div class="ev-top">
     <a class="ec feat rv" href="/business"><span class="im rm dn"><span class="ph" data-video="https://kinescope.io/7hejYXakbg8SgVwxwC1Rj7/720p" data-from="30" data-to="78"><img src="img/lectures.jpg" alt="Камерные лекции и дискуссии" loading="lazy"></span></span><span class="cap"><span><h3>Камерные лекции и&nbsp;дискуссии</h3><span class="more">Подробнее</span></span><span class="faces"><img src="img/expert1.png" alt="Спикер"><img src="img/expert2.png" alt="Спикер"><i aria-label="ещё 10"><b>10</b><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .5v9M.5 5h9" stroke="currentColor" stroke-width="1.3" fill="none"/></svg></i></span></span></a>
-    <a class="ec tall rv t2" href="/business"><span class="im rm dn"><img src="img/tours.jpg" alt="Приватные экскурсии" loading="lazy"></span><span class="kv"><b class="num" id="toursNum">20+</b><h3 id="toursH">Приватные<br>экскурсии</h3></span></a>
+    <a class="ec tall rv t2" href="/gallery"><span class="im rm dn"><img src="img/tours.jpg" alt="Приватные экскурсии" loading="lazy"></span><span class="kv"><b class="num" id="toursNum">20+</b><h3 id="toursH">Приватные<br>экскурсии</h3></span></a>
   </div>
   <div class="ev-list">
     <a class="row rv" href="/dinner"><span class="th"><img src="img/dinner.jpg" alt="" loading="lazy" style="object-position:50% 60%"></span><h3>Гастрономический ужин</h3><span class="mt">Еда как искусство</span></a>
     <a class="row rv" href="/business"><span class="th"><img src="img/rent.jpg" alt="" loading="lazy"></span><h3>Аренда галереи</h3><span class="mt">Ивент под ключ</span></a>
-    <a class="row rv" href="/concerts"><span class="th"><img src="img/concerts.jpg" alt="" loading="lazy"></span><h3>Концертные программы</h3><span class="mt">6+ программ</span></a>
+    <a class="row rv" href="/business"><span class="th"><img src="img/concerts.jpg" alt="" loading="lazy"></span><h3>Концертные программы</h3><span class="mt">6+ программ</span></a>
   </div>
 </section>
 
