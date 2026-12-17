@@ -104,6 +104,12 @@ $$('.ac-h').forEach(function(b){b.addEventListener('click',function(){var o=b.ge
 
 /* консультанты: раскрытие */
 $$('.pc-b').forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',o?'false':'true');b.nextElementSibling.classList.toggle('open',!o)})});
+
+/* консультанты: подсказка по значку «i» */
+$$('.pc-i-b').forEach(function(b){var t=D.getElementById(b.getAttribute('aria-controls'));
+ b.addEventListener('click',function(e){e.stopPropagation();var o=b.getAttribute('aria-expanded')==='true';$$('.pc-i-b[aria-expanded=true]').forEach(function(x){x.setAttribute('aria-expanded','false');D.getElementById(x.getAttribute('aria-controls')).classList.remove('open')});if(!o){b.setAttribute('aria-expanded','true');t.classList.add('open')}})});
+D.addEventListener('click',function(e){if(e.target.closest('.pc-tip'))return;$$('.pc-i-b[aria-expanded=true]').forEach(function(x){x.setAttribute('aria-expanded','false');D.getElementById(x.getAttribute('aria-controls')).classList.remove('open')})});
+D.addEventListener('keydown',function(e){if(e.key==='Escape')$$('.pc-tip.open').forEach(function(t){t.classList.remove('open')})});
 /* ===== Жидкость в футере (WebGL2) ===== */
 function Fluid(canvas,host,o){
  var gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false});
