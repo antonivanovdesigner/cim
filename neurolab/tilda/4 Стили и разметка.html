@@ -58,6 +58,9 @@ footer{position:relative;background:var(--ink2);color:var(--c2);display:flex;fle
 button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offset:6px}
 
 /* ===== Нейролаборатория ===== */
+/* читаемость: вторичный и мелкий текст плотнее, чем в базовых токенах */
+:root{--c2:rgba(243,237,228,.86);--c3:rgba(243,237,228,.68)}
+.meta{font-size:14px;font-weight:400}
 .sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:clamp(28px,3vw,48px)}
 .sec-h .h2{max-width:20ch}
 .sec-h .sub{margin-top:16px}
@@ -86,7 +89,7 @@ h3{font-weight:300;font-size:clamp(24px,1.9vw,32px);line-height:1.1;letter-spaci
 .hl-track.drag a{pointer-events:none}
 .dc{position:relative;flex:none;width:clamp(280px,27vw,440px);aspect-ratio:3/4;overflow:hidden;background:#2a2321;scroll-snap-align:start}
 .dc .ph img{transition:transform 1.8s var(--ease);-webkit-user-drag:none;user-select:none}
-.dc::after{content:"";position:absolute;inset:-1px;z-index:1;background:linear-gradient(to top,rgba(28,23,21,.95) 0%,rgba(28,23,21,.66) 36%,rgba(28,23,21,0) 66%);pointer-events:none}
+.dc::after{content:"";position:absolute;inset:-1px;z-index:1;background:linear-gradient(to top,rgba(28,23,21,.97) 0%,rgba(28,23,21,.82) 42%,rgba(28,23,21,0) 74%);pointer-events:none}
 .dc figcaption{position:absolute;z-index:2;left:clamp(20px,2vw,32px);right:clamp(20px,2vw,32px);bottom:clamp(20px,2vw,32px)}
 .dc .meta{display:block;margin-bottom:10px;color:var(--c2)}
 .dc h3{font-size:clamp(24px,2vw,34px);line-height:1.06;max-width:13ch;text-shadow:0 2px 20px rgba(0,0,0,.4)}
@@ -132,29 +135,14 @@ h3{font-weight:300;font-size:clamp(24px,1.9vw,32px);line-height:1.1;letter-spaci
 .fx dd{margin:0;color:var(--c2)}
 .fx.sm>div{grid-template-columns:110px 1fr;padding:10px 0;font-size:13.5px}
 
-/* раскрывающееся «Подробнее» */
-details>summary{list-style:none;cursor:pointer}
-details>summary::-webkit-details-marker{display:none}
-summary i{position:relative;flex:none;width:44px;height:44px;border:1px solid rgba(243,237,228,.3);border-radius:50%;transition:background .5s var(--ease),border-color .5s var(--ease)}
-summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1px;margin-left:-7px;background:currentColor;transition:transform .6s var(--ease)}
-summary i::after{transform:rotate(90deg)}
-details[open]>summary i::after{transform:rotate(0)}
-.dt{margin-top:clamp(36px,3.6vw,56px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.dt>summary{display:flex;align-items:center;gap:20px;padding:18px 0;font-size:clamp(17px,1.3vw,21px);font-weight:300}
-.dt>summary .meta{flex:1}
-.dt-b{padding:clamp(12px,1.4vw,20px) 0 clamp(36px,3.6vw,56px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,3vw,48px) var(--gap)}
-.dt-i{grid-column:1/6;display:flex;flex-direction:column;gap:14px}
-.st{grid-column:7/13}
-.st h3,.ns h3{font-size:clamp(19px,1.4vw,23px);line-height:1.2;margin-bottom:16px}
-.st li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px;padding:14px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.55}
-.st b{font-weight:400;color:var(--cream)}
-.st li span{color:var(--c2)}
-.lk{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
-.lk .im{aspect-ratio:4/3;background:#2a2321}
-.lk figcaption{margin-top:14px;font-size:14px;line-height:1.5;color:var(--c2);max-width:36ch}
-.lk .meta{display:block;margin-bottom:4px}
-.ns{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:var(--gap) clamp(32px,6vw,96px)}
-.ns .txt{max-width:520px}
+/* «Подробнее» открывает боковую шторку */
+.dt,.ab{display:flex;align-items:center;width:100%;gap:20px;background:none;border:0;border-top:1px solid var(--line);color:var(--cream);font:inherit;text-align:left;cursor:pointer}
+.dt i,.ab i{position:relative;flex:none;width:44px;height:44px;border:1px solid rgba(243,237,228,.4);border-radius:50%;transition:background .5s var(--ease),border-color .5s var(--ease),color .5s}
+.dt i::before,.dt i::after,.ab i::before,.ab i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1px;margin-left:-7px;background:currentColor}
+.dt i::after,.ab i::after{transform:rotate(90deg)}
+.dt{margin-top:clamp(36px,3.6vw,56px);border-bottom:1px solid var(--line);padding:18px 0;font-size:clamp(17px,1.3vw,21px);font-weight:300}
+.dt .meta{flex:1}
+.dt:focus-visible,.ab:focus-visible{outline:1px solid var(--cream);outline-offset:4px}
 
 /* 5. приборы */
 .eq-h{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);margin-bottom:clamp(36px,4vw,64px);align-items:end}
@@ -199,14 +187,63 @@ details[open]>summary i::after{transform:rotate(0)}
 .sci-h .h2{max-width:12ch}
 .sci-h .sub{margin-top:16px}
 .acc{grid-column:6/13;border-bottom:1px solid var(--line)}
-.acc details{border-top:1px solid var(--line)}
-.acc summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 20px;padding:22px 0}
-.acc summary h3{font-size:clamp(20px,1.6vw,27px);line-height:1.15}
-.acc summary .meta{grid-column:1;grid-row:2}
-.acc summary i{grid-column:2;grid-row:1/3}
-.acc-b{padding:4px 0 clamp(28px,3vw,44px);display:flex;flex-direction:column;gap:14px;max-width:640px}
-.acc-b .txt{max-width:none}
-.acc-b h4{margin:14px 0 0;font-weight:400;font-size:15px;color:var(--cream)}
+.ab{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 20px;padding:22px 0}
+.ab h3{font-size:clamp(20px,1.6vw,27px);line-height:1.15}
+.ab .meta{grid-column:1;grid-row:2}
+.ab i{grid-column:2;grid-row:1/3}
+
+/* шторка */
+.dr{position:fixed;inset:0;z-index:1200;visibility:hidden;pointer-events:none;transition:visibility 0s .8s}
+.dr.open{visibility:visible;pointer-events:auto;transition:none}
+.dr-bg{position:absolute;inset:0;background:rgba(10,8,7,.62);opacity:0;transition:opacity .6s var(--ease)}
+.dr.open .dr-bg{opacity:1}
+.dr-p{position:absolute;top:0;right:0;bottom:0;width:min(680px,100%);background:var(--ink2);overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);transition:transform .8s var(--io)}
+.dr.open .dr-p{transform:none}
+.dr-x{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:20px clamp(24px,3vw,44px);background:linear-gradient(var(--ink2) 60%,rgba(20,17,16,0))}
+.dr-x button{background:none;border:0;padding:6px 0;color:var(--c2);font:400 13px/1 var(--f);cursor:pointer;border-bottom:1px solid rgba(243,237,228,.4);transition:color .4s}
+.dr-x button:hover{color:var(--cream)}
+.dr-c{padding:0 clamp(24px,3vw,44px) clamp(40px,4vw,64px)}
+.dr-c>.meta{display:block;margin-bottom:12px}
+.dr-c h2{font-weight:300;font-size:clamp(28px,2.4vw,40px);line-height:1.08;letter-spacing:-.02em}
+.dr-c .lead2{margin-top:12px;font-size:16px;line-height:1.6;color:var(--c2)}
+.dr-c .dt-b,.dr-c .acc-b{margin-top:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:clamp(28px,3vw,40px)}
+.dr-c .dt-i{display:flex;flex-direction:column;gap:14px}
+.dr-c .txt{max-width:none}
+.dr-c .acc-b{gap:14px}
+.dr-c .acc-b h4{margin:18px 0 0;font-weight:400;font-size:16px;color:var(--cream)}
+.dr-c .st h3,.dr-c .ns h3{font-size:clamp(20px,1.5vw,24px);line-height:1.2;margin-bottom:12px}
+.dr-c .st li{display:grid;grid-template-columns:1fr;gap:4px;padding:14px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.55}
+.dr-c .st b{font-weight:400;color:var(--cream)}
+.dr-c .st li span{color:var(--c2)}
+.dr-c .lk{display:flex;flex-direction:column;gap:20px}
+.dr-c .lk .im{position:relative;aspect-ratio:3/2;overflow:hidden;background:#2a2321}
+.dr-c .lk figcaption{margin-top:12px;font-size:14px;line-height:1.5;color:var(--c2);max-width:none}
+.dr-c .ns{display:flex;flex-direction:column;gap:28px}
+.dr-c .src a{color:var(--cream);border-bottom:1px solid rgba(243,237,228,.4)}
+html.dr-lock,html.dr-lock body{overflow:hidden}
+
+/* 9. как добраться (вход в музей, как на главной и в галерее) */
+.vs{padding-top:clamp(24px,3vw,48px)}
+.vs-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);min-height:min(80svh,720px)}
+.vs-im{grid-column:1/7;position:relative;overflow:hidden;min-height:420px;background:#2a2321}
+.vs-im .ph>img{object-position:42% 50%}
+.vs-im::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,9,8,.82),rgba(12,9,8,0) 42%);pointer-events:none}
+.vs-im figcaption{position:absolute;z-index:2;left:clamp(20px,2.4vw,40px);right:clamp(20px,2.4vw,40px);bottom:clamp(20px,2.4vw,40px);font-size:14px;line-height:1.5;color:var(--cream)}
+.vs-im figcaption b{display:none}
+.vs-p{grid-column:8/13;position:relative;z-index:2;display:flex;flex-direction:column}
+.vs-p .h2{max-width:9ch;font-size:clamp(40px,4.6vw,80px);line-height:1;letter-spacing:-.03em}
+.vs-p .sub{margin-top:14px}
+.tk{margin-top:clamp(28px,3vw,48px);border-top:1px solid var(--line)}
+.tk li{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:clamp(14px,1.5vw,22px) 0;border-bottom:1px solid var(--line)}
+.tk span{font-size:clamp(16px,1.3vw,20px);color:var(--c2)}
+.tk b{font-weight:300;font-size:clamp(32px,3.4vw,56px);line-height:1;letter-spacing:-.025em;white-space:nowrap}
+.vs-l{margin-top:auto;padding-top:clamp(24px,2.6vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
+.vs-l .meta{display:block;margin-bottom:8px}
+.vs-l>div:first-child{grid-column:1/-1}
+.vs-l p,.vs-l a{font-size:14px;line-height:1.6;color:var(--cream)}
+.vs-l a{display:block;transition:color .4s}.vs-l a:hover{color:var(--c2)}
+.vs-l .note{font-size:13px;color:var(--c3);margin-top:4px}
+.vs-p .acts{margin-top:clamp(28px,3vw,44px)}
 .rt{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
 .rt th{text-align:left;font-weight:400;color:var(--c3);padding:0 16px 10px 0}
 .rt td{padding:12px 16px 12px 0;border-top:1px solid var(--line);color:var(--c2);vertical-align:top}
@@ -217,9 +254,8 @@ details[open]>summary i::after{transform:rotate(0)}
 .src a{border-bottom:1px solid rgba(243,237,228,.25);transition:color .4s,border-color .4s}
 
 /* 9. как договориться */
-.rq-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);min-height:min(80svh,720px)}
-.rq-im{grid-column:1/6;position:relative;overflow:hidden;min-height:420px;background:#2a2321}
-.rq-p{grid-column:7/13;display:flex;flex-direction:column;justify-content:center}
+.rq-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.rq-p{grid-column:1/10;display:flex;flex-direction:column}
 .rq-p .h2{max-width:17ch}
 .rq-p .sub{margin-top:18px;max-width:44ch}
 .rq-p .acts{margin-top:clamp(24px,2.6vw,38px)}
@@ -233,7 +269,7 @@ details[open]>summary i::after{transform:rotate(0)}
  .dc:hover .ph img,.pc:hover .im img{transform:scale(1.04)}
  .dc .more:hover::after,.more:hover::after{transform:scaleX(.4)}
  .tb:hover:not(:disabled){background:var(--cream);color:var(--ink);border-color:var(--cream)}
- summary:hover i{border-color:rgba(243,237,228,.6)}
+ .dt:hover i,.ab:hover i{background:var(--cream);color:var(--ink);border-color:var(--cream)}
  .src a:hover{color:var(--cream);border-color:currentColor}
  .rq-c a:hover{color:var(--cream)}
 }
@@ -248,12 +284,12 @@ details[open]>summary i::after{transform:rotate(0)}
  .fm-m,.fm-m.sq,.fm.rev .fm-m,.fm.rev .fm-m.sq,.fm-t,.fm.rev .fm-t{grid-column:1/-1;order:0}
  .fm-m.sq{aspect-ratio:4/3}
  .fm-t .h2{max-width:20ch}
- .dt-b{grid-template-columns:1fr}.dt-i,.st,.lk,.ns{grid-column:1/-1}
  .eq-h{grid-template-columns:1fr}.eq-h .h2,.eq-h .sub{grid-column:1/-1}
  .ld-g{grid-template-columns:1fr;gap:32px}.ld-im,.ld-t{grid-column:1/-1}
  .ld-p{grid-template-columns:1fr 1fr}
  .sci{grid-template-columns:1fr}.sci-h,.acc{grid-column:1/-1}.sci-h{position:static;margin-bottom:clamp(24px,3vw,40px)}
- .rq-g{grid-template-columns:1fr}.rq-im,.rq-p{grid-column:1/-1}.rq-im{min-height:0;aspect-ratio:16/10}
+ .rq-g{grid-template-columns:1fr}.rq-p{grid-column:1/-1}
+ .vs-g{grid-template-columns:1fr}.vs-im,.vs-p{grid-column:1/-1}.vs-im{min-height:0;aspect-ratio:16/10}
 }
 @media (max-width:820px){
  :root{--hdr:64px;--sec:64px}
@@ -279,13 +315,6 @@ details[open]>summary i::after{transform:rotate(0)}
  .ev-t .acts .btn{width:100%}
  .fm-m,.fm-m.sq{aspect-ratio:4/3;margin:0 calc(-1 * var(--pad))}
  .fx>div{grid-template-columns:104px 1fr;gap:12px}
- .dt>summary{gap:14px}
- .dt>summary .meta{font-size:13px}
- .st li{grid-template-columns:1fr;gap:4px}
- .lk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--pad));padding:0 var(--pad);scroll-padding-left:var(--pad);scrollbar-width:none}
- .lk::-webkit-scrollbar{display:none}
- .lk figure{flex:none;width:72vw;scroll-snap-align:start}
- .ns{grid-template-columns:1fr;gap:28px}
  .eq-g{grid-template-columns:1fr;gap:56px}
  .eq-c.lo{margin-top:0}
  .ld-p{grid-template-columns:1fr}
@@ -295,11 +324,17 @@ details[open]>summary i::after{transform:rotate(0)}
  .sc-g::-webkit-scrollbar{display:none}
  .pc{flex:none;width:72vw;max-width:320px;scroll-snap-align:start}
  .pj{grid-template-columns:1fr}.pj>*{grid-column:1/-1!important}
- .acc summary{padding:18px 0}
- .acc summary h3{font-size:20px}
+ .dt{gap:14px}
+ .dt .meta{font-size:13px}
+ .ab{padding:18px 0}
+ .ab h3{font-size:20px}
  .rt td:nth-child(2){white-space:normal}
  .rq-g{display:flex;flex-direction:column;gap:36px;min-height:0}
- .rq-im{aspect-ratio:6/5}
+ .vs-g{display:flex;flex-direction:column;gap:36px}.vs-im{aspect-ratio:6/5}
+ .vs-p .h2{font-size:44px}
+ .vs-p .acts{flex-direction:column;align-items:stretch}.vs-p .btn{width:100%}
+ .vs-l{grid-template-columns:1fr 1fr;gap:22px 16px}
+ .dr-p{top:auto;height:92svh;width:100%;transform:translateY(100%)}
  .rq-p .acts{flex-direction:column;align-items:stretch;gap:8px}
  .rq-p .btn{width:100%}
  .rq-c{grid-template-columns:1fr;gap:18px}
@@ -370,30 +405,7 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
       </dl>
     </div>
   </div>
-  <details class="dt rv">
-    <summary><span>Подробнее</span><span class="meta">шаги, кадры, как устроено</span><i aria-hidden="true"></i></summary>
-    <div class="dt-b">
-      <div class="dt-i">
-        <p class="txt">Сначала обруч минуту слушает ваш спокойный фон. Потом генеративная картина оживает: поворот головы ведёт кисть, пульс бьётся в&nbsp;узоре, а&nbsp;когда вы успокаиваетесь, частицы собираются в&nbsp;форму.</p>
-        <p class="txt">Сцену можно показать на&nbsp;телефоне, ноутбуке, телевизоре, через проектор или на&nbsp;голограмме в&nbsp;Центре искусств Москва.</p>
-      </div>
-      <div class="st"><h3>Как проходят эти пять минут</h3><ul>
-        <li><b>Надеваем обруч</b><span>Меньше минуты. Обруч держится на&nbsp;мягкой резинке, позолоченные электроды касаются кожи сквозь волосы</span></li>
-        <li><b>Минута тишины</b><span>Обруч записывает ваш фон. Дальше картина отвечает на&nbsp;то, как вы меняетесь относительно самого себя</span></li>
-        <li><b>Три–пять минут игры</b><span>Вы выбираете сцену: сферу из&nbsp;частиц, мандалу или композицию по&nbsp;мотивам Кандинского. Двигаете головой, дышите, сосредотачиваетесь и&nbsp;отпускаете внимание</span></li>
-        <li><b>Короткий разбор</b><span>Показываем, что чем управляло: где работали движение и&nbsp;пульс, а&nbsp;где ритмы мозга</span></li>
-      </ul></div>
-      <div class="lk">
-        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f1_session_img.jpg" alt="Гостья в обруче на светящейся платформе, рядом экран с её портретом" loading="lazy"></div></div><figcaption><span class="meta">Сессия</span>Гостья на&nbsp;платформе, экран рядом отвечает на&nbsp;её&nbsp;состояние</figcaption></figure>
-        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f1_gear.jpg" alt="Обруч Neiry: эластичная лента с сухими позолоченными электродами" loading="lazy"></div></div><figcaption><span class="meta">Оборудование</span>Обруч Neiry: четыре канала ЭЭГ, датчик пульса, гироскоп</figcaption></figure>
-        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f1_result.jpg" alt="Сцена по мотивам Кандинского и живые показатели гостя под ней" loading="lazy"></div></div><figcaption><span class="meta">Результат</span>Картина сессии: узор из&nbsp;нескольких минут ваших ритмов</figcaption></figure>
-      </div>
-      <div class="ns">
-        <div><h3>Что остаётся у&nbsp;вас</h3><p class="txt">Изображение сессии, которое мы&nbsp;пришлём вам в&nbsp;мессенджер, и&nbsp;короткий разбор: что в&nbsp;картине было от&nbsp;движения головы, что от&nbsp;пульса, а&nbsp;что от&nbsp;ритмов мозга.</p></div>
-        <div><h3>Как это устроено</h3><p class="txt">Затылочные электроды O1 и&nbsp;O2 хорошо слышат альфа-ритм. Он&nbsp;усиливается, когда вы спокойно бодрствуете, и&nbsp;слабеет, когда вы сосредоточенно вглядываетесь. Пульс идёт с&nbsp;оптического датчика, движение головы с&nbsp;гироскопа. Десять раз в&nbsp;секунду обруч передаёт сцене эти показатели, и&nbsp;она перерисовывает картину.</p></div>
-      </div>
-    </div>
-  </details>
+    <button type="button" class="dt rv" data-d="f1" aria-haspopup="dialog"><span>Подробнее</span><span class="meta">шаги, кадры, как устроено</span><i aria-hidden="true"></i></button>
 </section>
 
 <section class="fm rev" id="f2">
@@ -410,29 +422,7 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
       </dl>
     </div>
   </div>
-  <details class="dt rv">
-    <summary><span>Подробнее</span><span class="meta">шаги, кадры, как устроено</span><i aria-hidden="true"></i></summary>
-    <div class="dt-b">
-      <div class="dt-i"><p class="txt">Два часа в&nbsp;Центре с&nbsp;одним ведущим: экскурсия, короткое исследование в&nbsp;обруче Neiry и&nbsp;разбор записи.</p></div>
-      <div class="st"><h3>Два часа</h3><ul>
-        <li><b>Чай</b><span>знакомство и&nbsp;выбор акцента</span></li>
-        <li><b>Экскурсия</b><span>залы Центра и&nbsp;их&nbsp;мастера</span></li>
-        <li><b>Акцент</b><span>рояль, картина или наука</span></li>
-        <li><b>Обруч</b><span>10–15 минут, мандала на&nbsp;экране</span></li>
-        <li><b>Разбор</b><span>читаем запись вместе</span></li>
-        <li><b>Дальше</b><span>исследование, курс, опыты дома</span></li>
-      </ul></div>
-      <div class="lk">
-        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_pf_mh_ensemble_v3.jpg" alt="Импровизация на рояле" loading="lazy"></div></div><figcaption><span class="meta">Акцент</span>Импровизация на&nbsp;рояле</figcaption></figure>
-        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_pf_sphere_d1.jpg" alt="Сфера концентрации на экране" loading="lazy"></div></div><figcaption><span class="meta">Обруч</span>10–15 минут в&nbsp;обруче</figcaption></figure>
-        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_kp_19.jpg" alt="Разбор записи" loading="lazy"></div></div><figcaption><span class="meta">Разбор</span>Читаем запись вместе</figcaption></figure>
-      </div>
-      <div class="ns">
-        <div><h3>Что остаётся у&nbsp;вас</h3><p class="txt">Образ-якорь: картинку, которую сцена нарисовала из&nbsp;записи вашего состояния.</p></div>
-        <div><h3>Как это устроено</h3><p class="txt">Обруч видит расслабленное внимание по&nbsp;альфа-ритму. Что вы при этом переживаете, выясняется в&nbsp;разговоре.</p></div>
-      </div>
-    </div>
-  </details>
+    <button type="button" class="dt rv" data-d="f2" aria-haspopup="dialog"><span>Подробнее</span><span class="meta">шаги, кадры, как устроено</span><i aria-hidden="true"></i></button>
 </section>
 
 <section class="fm" id="f3">
@@ -450,31 +440,7 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
       </dl>
     </div>
   </div>
-  <details class="dt rv">
-    <summary><span>Подробнее</span><span class="meta">шаги, кадры, как устроено</span><i aria-hidden="true"></i></summary>
-    <div class="dt-b">
-      <div class="dt-i">
-        <p class="txt">Картина говорит цветом и&nbsp;образом, и&nbsp;тело откликается на&nbsp;неё раньше, чем мы находим слова. В&nbsp;первый день вам надевают научный комплект: энцефалограф, очки-айтрекер и&nbsp;датчики пульса и&nbsp;кожи.</p>
-        <p class="txt">На&nbsp;второй день мы соединяем то, что вы нашли в&nbsp;беседе, с&nbsp;данными приборов и&nbsp;ищем, что стоит за&nbsp;самым сильным откликом. Иногда опора находится в&nbsp;картине, которая не&nbsp;понравилась.</p>
-      </div>
-      <div class="st"><h3>Ход исследования</h3><ul>
-        <li><b>Знакомство</b><span>Рассказываем, как пройдёт исследование. Пока вы пьёте чай, специалист за&nbsp;30–40 минут надевает научный комплект</span></li>
-        <li><b>Три картины</b><span>Вы проходите по&nbsp;залу и&nbsp;выбираете свои три картины. У&nbsp;каждой стоите столько, сколько хочется</span></li>
-        <li><b>Беседа с&nbsp;психологом</b><span>Психолог говорит с&nbsp;вами о&nbsp;каждой из&nbsp;трёх картин: какие образы и&nbsp;воспоминания она вызвала. Это самостоятельная часть исследования: смыслы называете вы</span></li>
-        <li><b>Разбор записей</b><span>Исследователи лаборатории смотрят записи мозга, сердца и&nbsp;глаз: где отклик был сильнее и&nbsp;как он&nbsp;развивался. Беседу они не&nbsp;слышат, чтобы данные не&nbsp;подстраивались под рассказ. С&nbsp;методикой обработки помогают психологи Медиком</span></li>
-        <li><b>Второй день</b><span>Соединяем данные и&nbsp;смыслы: что стоит за&nbsp;самым сильным откликом и&nbsp;какой образ может стать опорой. Вы получаете отчёт и&nbsp;репродукцию этой картины</span></li>
-      </ul></div>
-      <div class="lk">
-        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f5_session.jpg" alt="Исследователи у картины в зале галереи, участник в научном комплекте" loading="lazy"></div></div><figcaption><span class="meta">Исследование</span>Гость в&nbsp;научном комплекте у&nbsp;картины</figcaption></figure>
-        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f5_gear.jpg" alt="Научный комплект на участнице: ЭЭГ-шапка, очки-айтрекер, браслет с датчиками" loading="lazy"></div></div><figcaption><span class="meta">Оборудование</span>Научный комплект: ЭЭГ-шапка, очки-айтрекер, датчики пульса и&nbsp;кожи</figcaption></figure>
-        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f5_result.jpg" alt="Репродукция картины в золочёной раме" loading="lazy"></div></div><figcaption><span class="meta">Результат</span>Репродукция картины с&nbsp;самым сильным откликом: якорь ресурсного состояния</figcaption></figure>
-      </div>
-      <div class="ns">
-        <div><h3>Что остаётся у&nbsp;вас</h3><p class="txt">То, к&nbsp;чему вы пришли в&nbsp;беседе с&nbsp;психологом. Иногда это новый взгляд на&nbsp;свою ситуацию или образ, на&nbsp;который можно опереться. Отчёт о&nbsp;том, как вы смотрели картины: куда шёл взгляд, как менялись пульс и&nbsp;ритмы мозга. И&nbsp;репродукция картины с&nbsp;самым сильным откликом: якорь ресурсного состояния.</p></div>
-        <div><h3>Как это устроено</h3><p class="txt">Приборы показывают силу и&nbsp;ход отклика: у&nbsp;сильной картины пульс в&nbsp;первые секунды замедляется, взгляд собирается и&nbsp;задерживается. Нравится картина или отталкивает и&nbsp;что за&nbsp;этим стоит, по&nbsp;телу не&nbsp;прочесть. Это выясняется в&nbsp;разговоре с&nbsp;психологом, поэтому у&nbsp;исследования две части: приборы и&nbsp;беседа.</p></div>
-      </div>
-    </div>
-  </details>
+    <button type="button" class="dt rv" data-d="f3" aria-haspopup="dialog"><span>Подробнее</span><span class="meta">шаги, кадры, как устроено</span><i aria-hidden="true"></i></button>
 </section>
 
 <section class="fm rev" id="f4">
@@ -493,31 +459,7 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
       </dl>
     </div>
   </div>
-  <details class="dt rv">
-    <summary><span>Подробнее</span><span class="meta">шаги, кадры, как устроено</span><i aria-hidden="true"></i></summary>
-    <div class="dt-b">
-      <div class="dt-i">
-        <p class="txt">Мы проектируем и&nbsp;собираем физический объект, которым управляет обруч: песочный сад, маятник, который рисует на&nbsp;бумаге по&nbsp;сигналам мозга, или стальную сферу, которая держится в&nbsp;воздухе, пока вы спокойны.</p>
-        <p class="txt">Гость проходит сеанс расслабления и&nbsp;видит, как машина отвечает на&nbsp;его состояние. Сотрудников площадки мы учим вести такие сеансы.</p>
-      </div>
-      <div class="st"><h3>Как появляется машина</h3><ul>
-        <li><b>Выбор машины</b><span>Смотрим каталог из&nbsp;двенадцати машин и&nbsp;место, где машина будет стоять</span></li>
-        <li><b>Проект</b><span>Подбираем материалы, свет и&nbsp;звук под интерьер, рассчитываем механику</span></li>
-        <li><b>Сборка</b><span>Собираем машину и&nbsp;связываем её&nbsp;с&nbsp;обручем</span></li>
-        <li><b>Сценарии сеансов</b><span>Готовим сеансы на&nbsp;10–20 минут: дыхание, расслабление, сосредоточение</span></li>
-        <li><b>Обучение</b><span>Учим сотрудников надевать обруч, вести сеанс и&nbsp;объяснять гостю, что происходит</span></li>
-      </ul></div>
-      <div class="lk">
-        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f4_session.jpg" alt="Гость отдыхает у дышащей стены" loading="lazy"></div></div><figcaption><span class="meta">Сеанс</span>Дышащая стена: гость дышит вместе с&nbsp;ней, шесть раз в&nbsp;минуту</figcaption></figure>
-        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f4_gear.jpg" alt="Маятник-гармонограф в бетонном атриуме" loading="lazy"></div></div><figcaption><span class="meta">Машина</span>Маятник-гармонограф, который гость раскачивает сосредоточенностью</figcaption></figure>
-        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f4_result.jpg" alt="Рисунок маятника на бумаге" loading="lazy"></div></div><figcaption><span class="meta">Результат</span>Рисунок, который маятник оставил за&nbsp;сеанс</figcaption></figure>
-      </div>
-      <div class="ns">
-        <div><h3>Что остаётся у&nbsp;вас</h3><p class="txt">Машину, вокруг которой строится комната, и&nbsp;команду, которая умеет с&nbsp;ней работать.</p></div>
-        <div><h3>Как это устроено</h3><p class="txt">Сеанс построен на&nbsp;биологической обратной связи: человек видит, как его состояние меняет предмет, и&nbsp;учится этим управлять. Для расслабления машина слушает затылочный альфа-ритм и&nbsp;пульс. При медленном дыхании, около шести вдохов в&nbsp;минуту, колебания пульса становятся крупнее и&nbsp;ровнее, и&nbsp;машина это тоже учитывает.</p></div>
-      </div>
-    </div>
-  </details>
+    <button type="button" class="dt rv" data-d="f4" aria-haspopup="dialog"><span>Подробнее</span><span class="meta">шаги, кадры, как устроено</span><i aria-hidden="true"></i></button>
 </section>
 
 <section class="fm" id="f5">
@@ -535,31 +477,7 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
       </dl>
     </div>
   </div>
-  <details class="dt rv">
-    <summary><span>Подробнее</span><span class="meta">шаги, кадры, как устроено</span><i aria-hidden="true"></i></summary>
-    <div class="dt-b">
-      <div class="dt-i">
-        <p class="txt">За&nbsp;три месяца вы разберётесь, как устроены нервная система и&nbsp;гормоны, откуда берутся спокойствие, сосредоточенность, тревога и&nbsp;усталость. Поймёте, что на&nbsp;самом деле означают альфа-, бета- и&nbsp;тета-ритмы, о&nbsp;которых сейчас столько говорят. На&nbsp;занятиях вы надеваете обруч и&nbsp;видите теорию на&nbsp;себе.</p>
-        <p class="txt">Программу собрали исследователи, которые разрабатывают методики психофизиологической подготовки для космонавтов, спортсменов и&nbsp;военных. Команда Центра искусств Москва собрала из&nbsp;их&nbsp;опыта курс, где каждая тема проверяется опытом на&nbsp;себе.</p>
-        <p class="txt">После курса можно взять домашнюю лабораторию: обруч Neiry, программу для опытов с&nbsp;ИИ-ассистентом и&nbsp;три месяца работы с&nbsp;кураторами.</p>
-      </div>
-      <div class="st"><h3>Как устроена неделя курса</h3><ul>
-        <li><b>Лекция</b><span>Исследователь объясняет тему на&nbsp;примерах из&nbsp;жизни и&nbsp;из&nbsp;лаборатории</span></li>
-        <li><b>Опыт</b><span>Вы надеваете обруч и&nbsp;видите тему на&nbsp;себе: как дыхание меняет пульс, как сосредоточенный взгляд гасит альфа-ритм</span></li>
-        <li><b>Практика на&nbsp;неделю</b><span>Короткое упражнение до&nbsp;следующей встречи: дыхание, внимание, сон</span></li>
-        <li><b>Разбор</b><span>Обсуждаем, что получилось, и&nbsp;отвечаем на&nbsp;вопросы</span></li>
-      </ul></div>
-      <div class="lk">
-        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f6_session_img.jpg" alt="Встреча за столом среди картин" loading="lazy"></div></div><figcaption><span class="meta">Занятие</span>Встреча среди картин: тема недели и&nbsp;вопросы к&nbsp;исследователю</figcaption></figure>
-        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f6_gear_img.jpg" alt="Ноутбук с живыми кривыми ЭЭГ" loading="lazy"></div></div><figcaption><span class="meta">Оборудование</span>Программа для опытов: живые кривые ЭЭГ на&nbsp;ноутбуке</figcaption></figure>
-        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f6_result_img.jpg" alt="Результаты опытов: ЭЭГ, топокарты мозга, карта взгляда" loading="lazy"></div></div><figcaption><span class="meta">Результат</span>Результаты опытов: ритмы мозга, топокарты, карта взгляда</figcaption></figure>
-      </div>
-      <div class="ns">
-        <div><h3>Что остаётся у&nbsp;вас</h3><p class="txt">Вы понимаете, как работают мозг и&nbsp;тело, и&nbsp;можете говорить об&nbsp;этом точными словами. Если берёте домашнюю лабораторию, впереди ещё три месяца своих исследований с&nbsp;кураторами.</p></div>
-        <div><h3>Как это устроено</h3><p class="txt">Темы курса опираются на&nbsp;опубликованные исследования: о&nbsp;стрессе и&nbsp;адаптации, о&nbsp;развитии мозга у&nbsp;детей и&nbsp;подростков, о&nbsp;сне и&nbsp;памяти, о&nbsp;факторах риска деменции, на&nbsp;которые можно повлиять. Список исследований собран ниже, в&nbsp;разделе о&nbsp;науке.</p></div>
-      </div>
-    </div>
-  </details>
+    <button type="button" class="dt rv" data-d="f5" aria-haspopup="dialog"><span>Подробнее</span><span class="meta">шаги, кадры, как устроено</span><i aria-hidden="true"></i></button>
 </section>
 
 <section class="eq" id="equipment" data-nav="Приборы">
@@ -644,9 +562,190 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
     <p class="sub rv t1">Для тех, кому интересно, как это устроено</p>
   </div>
   <div class="acc">
-    <details class="rv">
-      <summary><h3>Какие сигналы мы снимаем</h3><span class="meta">ЭЭГ, пульс, движение, взгляд, кожа</span><i aria-hidden="true"></i></summary>
-      <div class="acc-b">
+    <button type="button" class="ab rv" data-d="s1" aria-haspopup="dialog"><h3>Какие сигналы мы снимаем</h3><span class="meta">ЭЭГ, пульс, движение, взгляд, кожа</span><i aria-hidden="true"></i></button>
+    <button type="button" class="ab rv" data-d="s2" aria-haspopup="dialog"><h3>Как сигнал становится картиной</h3><span class="meta">фон, числа, паузы при плохом сигнале</span><i aria-hidden="true"></i></button>
+    <button type="button" class="ab rv" data-d="s3" aria-haspopup="dialog"><h3>Что видят приборы и&nbsp;что рассказывает человек</h3><span class="meta">два независимых канала</span><i aria-hidden="true"></i></button>
+    <button type="button" class="ab rv" data-d="s4" aria-haspopup="dialog"><h3>Искусство и&nbsp;самочувствие</h3><span class="meta">что известно науке</span><i aria-hidden="true"></i></button>
+    <button type="button" class="ab rv" data-d="s5" aria-haspopup="dialog"><h3>Все исследования, на&nbsp;которые мы опираемся</h3><span class="meta">статьи и&nbsp;обзоры</span><i aria-hidden="true"></i></button>
+  </div>
+</section>
+
+<section class="rq" id="contact" data-nav="Как договориться">
+  <div class="rq-g">
+    <div class="rq-p">
+      <h2 class="h2 sp">Как договориться</h2>
+      <p class="sub rv t1">Напишите, какой опыт вам интересен и&nbsp;к&nbsp;какому поводу: отдельная экскурсия или часть вашего мероприятия. Предложим дату и&nbsp;подготовим программу</p>
+      <div class="acts rv t2"><a class="btn fill" href="https://t.me/Unic_or_n" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a><a class="btn" href="tel:+79779059592">Позвонить</a></div>
+      <div class="rq-c rv t3">
+        <div><span class="meta">Куратор</span><span class="nm">Дарья Кузетенко</span><a href="tel:+79779059592">+7 977 905-95-92</a><a href="https://t.me/Unic_or_n" target="_blank" rel="noopener">Telegram @Unic_or_n</a></div>
+        <div><span class="meta">Адрес</span><span class="nm">Центр искусств Москва</span><span>Москва, Волхонка, 15</span></div>
+        <div><span class="meta">Разработка</span><span class="nm">Тим Болгов</span><a href="https://t.me/timbolgov" target="_blank" rel="noopener">Telegram @timbolgov</a></div>
+      </div>
+      <p class="fine rv">Опыты лаборатории не&nbsp;медицинская диагностика и&nbsp;не&nbsp;лечение</p>
+    </div>
+  </div>
+</section>
+<section class="vs" id="visit" data-nav="Как добраться">
+  <div class="vs-g">
+    <figure class="vs-im rm"><div class="ph px"><img src="https://static.tildacdn.com/tild3463-3966-4436-b965-353531633634/IMG_5505.jpg" alt="Вход в Центр Искусств Москва с Соймоновского проезда" loading="lazy"></div><figcaption><b>ул. Волхонка,&nbsp;15</b>Вход со&nbsp;стороны Соймоновского проезда</figcaption></figure>
+    <div class="vs-p">
+      <h2 class="h2 sp">Москва, Волхонка,&nbsp;15</h2>
+      <p class="sub rv t1">Территория искусства в&nbsp;5 минутах от&nbsp;Кремля</p>
+      <ul class="tk rv t2"><li><span>Взрослые</span><b>700 ₽</b></li><li><span>Школьники, студенты очной формы, пенсионеры</span><b>400 ₽</b></li></ul>
+      <div class="vs-l rv t3">
+        <div><span class="meta">Часы работы</span><p>Вторник, суббота и&nbsp;воскресенье, 12:00–18:00</p><p class="note">Касса закрывается в&nbsp;17:30</p></div>
+                <div><span class="meta">Справочный центр</span><a href="tel:+74959899561">+7 (495) 989 95 61</a></div>
+        <div><span class="meta">Почта</span><a href="mailto:info@artcentre.moscow">info@artcentre.moscow</a></div>
+      </div>
+      <div class="acts rv t3"><a class="btn fill" href="https://russpass.ru/event/65fc3380fd44c00f4dfc031f?date=2026-12-13" target="_blank" rel="noopener">Купить билет</a><a class="btn" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%92%D0%BE%D0%BB%D1%85%D0%BE%D0%BD%D0%BA%D0%B0%2C%2015" target="_blank" rel="noopener">Построить маршрут</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="dr" id="dr" aria-hidden="true"><div class="dr-bg" data-close></div><div class="dr-p" role="dialog" aria-modal="true" aria-labelledby="drT"><div class="dr-x"><button type="button" data-close>Закрыть</button></div><div class="dr-c" id="drC"></div></div></div>
+
+<template id="d-f1">
+  <span class="meta">5–10 минут</span>
+  <h2 id="drT">Пять минут в&nbsp;обруче</h2>
+  <p class="lead2">Интерактивный арт с&nbsp;биологической обратной связью</p>
+  <div class="dt-b">
+      <div class="dt-i">
+        <p class="txt">Сначала обруч минуту слушает ваш спокойный фон. Потом генеративная картина оживает: поворот головы ведёт кисть, пульс бьётся в&nbsp;узоре, а&nbsp;когда вы успокаиваетесь, частицы собираются в&nbsp;форму.</p>
+        <p class="txt">Сцену можно показать на&nbsp;телефоне, ноутбуке, телевизоре, через проектор или на&nbsp;голограмме в&nbsp;Центре искусств Москва.</p>
+      </div>
+      <div class="st"><h3>Как проходят эти пять минут</h3><ul>
+        <li><b>Надеваем обруч</b><span>Меньше минуты. Обруч держится на&nbsp;мягкой резинке, позолоченные электроды касаются кожи сквозь волосы</span></li>
+        <li><b>Минута тишины</b><span>Обруч записывает ваш фон. Дальше картина отвечает на&nbsp;то, как вы меняетесь относительно самого себя</span></li>
+        <li><b>Три–пять минут игры</b><span>Вы выбираете сцену: сферу из&nbsp;частиц, мандалу или композицию по&nbsp;мотивам Кандинского. Двигаете головой, дышите, сосредотачиваетесь и&nbsp;отпускаете внимание</span></li>
+        <li><b>Короткий разбор</b><span>Показываем, что чем управляло: где работали движение и&nbsp;пульс, а&nbsp;где ритмы мозга</span></li>
+      </ul></div>
+      <div class="lk">
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f1_session_img.jpg" alt="Гостья в обруче на светящейся платформе, рядом экран с её портретом" loading="lazy"></div></div><figcaption><span class="meta">Сессия</span>Гостья на&nbsp;платформе, экран рядом отвечает на&nbsp;её&nbsp;состояние</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f1_gear.jpg" alt="Обруч Neiry: эластичная лента с сухими позолоченными электродами" loading="lazy"></div></div><figcaption><span class="meta">Оборудование</span>Обруч Neiry: четыре канала ЭЭГ, датчик пульса, гироскоп</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f1_result.jpg" alt="Сцена по мотивам Кандинского и живые показатели гостя под ней" loading="lazy"></div></div><figcaption><span class="meta">Результат</span>Картина сессии: узор из&nbsp;нескольких минут ваших ритмов</figcaption></figure>
+      </div>
+      <div class="ns">
+        <div><h3>Что остаётся у&nbsp;вас</h3><p class="txt">Изображение сессии, которое мы&nbsp;пришлём вам в&nbsp;мессенджер, и&nbsp;короткий разбор: что в&nbsp;картине было от&nbsp;движения головы, что от&nbsp;пульса, а&nbsp;что от&nbsp;ритмов мозга.</p></div>
+        <div><h3>Как это устроено</h3><p class="txt">Затылочные электроды O1 и&nbsp;O2 хорошо слышат альфа-ритм. Он&nbsp;усиливается, когда вы спокойно бодрствуете, и&nbsp;слабеет, когда вы сосредоточенно вглядываетесь. Пульс идёт с&nbsp;оптического датчика, движение головы с&nbsp;гироскопа. Десять раз в&nbsp;секунду обруч передаёт сцене эти показатели, и&nbsp;она перерисовывает картину.</p></div>
+      </div>
+  </div>
+</template>
+
+<template id="d-f2">
+  <span class="meta">Около двух часов</span>
+  <h2 id="drT">В&nbsp;поисках вдохновения</h2>
+  <p class="lead2">Экскурсия в&nbsp;нейронауку с&nbsp;обручем Neiry</p>
+  <div class="dt-b">
+      <div class="dt-i"><p class="txt">Два часа в&nbsp;Центре с&nbsp;одним ведущим: экскурсия, короткое исследование в&nbsp;обруче Neiry и&nbsp;разбор записи.</p></div>
+      <div class="st"><h3>Два часа</h3><ul>
+        <li><b>Чай</b><span>знакомство и&nbsp;выбор акцента</span></li>
+        <li><b>Экскурсия</b><span>залы Центра и&nbsp;их&nbsp;мастера</span></li>
+        <li><b>Акцент</b><span>рояль, картина или наука</span></li>
+        <li><b>Обруч</b><span>10–15 минут, мандала на&nbsp;экране</span></li>
+        <li><b>Разбор</b><span>читаем запись вместе</span></li>
+        <li><b>Дальше</b><span>исследование, курс, опыты дома</span></li>
+      </ul></div>
+      <div class="lk">
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_pf_mh_ensemble_v3.jpg" alt="Импровизация на рояле" loading="lazy"></div></div><figcaption><span class="meta">Акцент</span>Импровизация на&nbsp;рояле</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_pf_sphere_d1.jpg" alt="Сфера концентрации на экране" loading="lazy"></div></div><figcaption><span class="meta">Обруч</span>10–15 минут в&nbsp;обруче</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_kp_19.jpg" alt="Разбор записи" loading="lazy"></div></div><figcaption><span class="meta">Разбор</span>Читаем запись вместе</figcaption></figure>
+      </div>
+      <div class="ns">
+        <div><h3>Что остаётся у&nbsp;вас</h3><p class="txt">Образ-якорь: картинку, которую сцена нарисовала из&nbsp;записи вашего состояния.</p></div>
+        <div><h3>Как это устроено</h3><p class="txt">Обруч видит расслабленное внимание по&nbsp;альфа-ритму. Что вы при этом переживаете, выясняется в&nbsp;разговоре.</p></div>
+      </div>
+  </div>
+</template>
+
+<template id="d-f3">
+  <span class="meta">Два дня</span>
+  <h2 id="drT">Искусство и&nbsp;мозг</h2>
+  <p class="lead2">Научное исследование за&nbsp;два дня</p>
+  <div class="dt-b">
+      <div class="dt-i">
+        <p class="txt">Картина говорит цветом и&nbsp;образом, и&nbsp;тело откликается на&nbsp;неё раньше, чем мы находим слова. В&nbsp;первый день вам надевают научный комплект: энцефалограф, очки-айтрекер и&nbsp;датчики пульса и&nbsp;кожи.</p>
+        <p class="txt">На&nbsp;второй день мы соединяем то, что вы нашли в&nbsp;беседе, с&nbsp;данными приборов и&nbsp;ищем, что стоит за&nbsp;самым сильным откликом. Иногда опора находится в&nbsp;картине, которая не&nbsp;понравилась.</p>
+      </div>
+      <div class="st"><h3>Ход исследования</h3><ul>
+        <li><b>Знакомство</b><span>Рассказываем, как пройдёт исследование. Пока вы пьёте чай, специалист за&nbsp;30–40 минут надевает научный комплект</span></li>
+        <li><b>Три картины</b><span>Вы проходите по&nbsp;залу и&nbsp;выбираете свои три картины. У&nbsp;каждой стоите столько, сколько хочется</span></li>
+        <li><b>Беседа с&nbsp;психологом</b><span>Психолог говорит с&nbsp;вами о&nbsp;каждой из&nbsp;трёх картин: какие образы и&nbsp;воспоминания она вызвала. Это самостоятельная часть исследования: смыслы называете вы</span></li>
+        <li><b>Разбор записей</b><span>Исследователи лаборатории смотрят записи мозга, сердца и&nbsp;глаз: где отклик был сильнее и&nbsp;как он&nbsp;развивался. Беседу они не&nbsp;слышат, чтобы данные не&nbsp;подстраивались под рассказ. С&nbsp;методикой обработки помогают психологи Медиком</span></li>
+        <li><b>Второй день</b><span>Соединяем данные и&nbsp;смыслы: что стоит за&nbsp;самым сильным откликом и&nbsp;какой образ может стать опорой. Вы получаете отчёт и&nbsp;репродукцию этой картины</span></li>
+      </ul></div>
+      <div class="lk">
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f5_session.jpg" alt="Исследователи у картины в зале галереи, участник в научном комплекте" loading="lazy"></div></div><figcaption><span class="meta">Исследование</span>Гость в&nbsp;научном комплекте у&nbsp;картины</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f5_gear.jpg" alt="Научный комплект на участнице: ЭЭГ-шапка, очки-айтрекер, браслет с датчиками" loading="lazy"></div></div><figcaption><span class="meta">Оборудование</span>Научный комплект: ЭЭГ-шапка, очки-айтрекер, датчики пульса и&nbsp;кожи</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f5_result.jpg" alt="Репродукция картины в золочёной раме" loading="lazy"></div></div><figcaption><span class="meta">Результат</span>Репродукция картины с&nbsp;самым сильным откликом: якорь ресурсного состояния</figcaption></figure>
+      </div>
+      <div class="ns">
+        <div><h3>Что остаётся у&nbsp;вас</h3><p class="txt">То, к&nbsp;чему вы пришли в&nbsp;беседе с&nbsp;психологом. Иногда это новый взгляд на&nbsp;свою ситуацию или образ, на&nbsp;который можно опереться. Отчёт о&nbsp;том, как вы смотрели картины: куда шёл взгляд, как менялись пульс и&nbsp;ритмы мозга. И&nbsp;репродукция картины с&nbsp;самым сильным откликом: якорь ресурсного состояния.</p></div>
+        <div><h3>Как это устроено</h3><p class="txt">Приборы показывают силу и&nbsp;ход отклика: у&nbsp;сильной картины пульс в&nbsp;первые секунды замедляется, взгляд собирается и&nbsp;задерживается. Нравится картина или отталкивает и&nbsp;что за&nbsp;этим стоит, по&nbsp;телу не&nbsp;прочесть. Это выясняется в&nbsp;разговоре с&nbsp;психологом, поэтому у&nbsp;исследования две части: приборы и&nbsp;беседа.</p></div>
+      </div>
+  </div>
+</template>
+
+<template id="d-f4">
+  <span class="meta">Инсталляция у&nbsp;вас</span>
+  <h2 id="drT">Тихая машина</h2>
+  <p class="lead2">Wellness-инсталляция для вашего пространства</p>
+  <div class="dt-b">
+      <div class="dt-i">
+        <p class="txt">Мы проектируем и&nbsp;собираем физический объект, которым управляет обруч: песочный сад, маятник, который рисует на&nbsp;бумаге по&nbsp;сигналам мозга, или стальную сферу, которая держится в&nbsp;воздухе, пока вы спокойны.</p>
+        <p class="txt">Гость проходит сеанс расслабления и&nbsp;видит, как машина отвечает на&nbsp;его состояние. Сотрудников площадки мы учим вести такие сеансы.</p>
+      </div>
+      <div class="st"><h3>Как появляется машина</h3><ul>
+        <li><b>Выбор машины</b><span>Смотрим каталог из&nbsp;двенадцати машин и&nbsp;место, где машина будет стоять</span></li>
+        <li><b>Проект</b><span>Подбираем материалы, свет и&nbsp;звук под интерьер, рассчитываем механику</span></li>
+        <li><b>Сборка</b><span>Собираем машину и&nbsp;связываем её&nbsp;с&nbsp;обручем</span></li>
+        <li><b>Сценарии сеансов</b><span>Готовим сеансы на&nbsp;10–20 минут: дыхание, расслабление, сосредоточение</span></li>
+        <li><b>Обучение</b><span>Учим сотрудников надевать обруч, вести сеанс и&nbsp;объяснять гостю, что происходит</span></li>
+      </ul></div>
+      <div class="lk">
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f4_session.jpg" alt="Гость отдыхает у дышащей стены" loading="lazy"></div></div><figcaption><span class="meta">Сеанс</span>Дышащая стена: гость дышит вместе с&nbsp;ней, шесть раз в&nbsp;минуту</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f4_gear.jpg" alt="Маятник-гармонограф в бетонном атриуме" loading="lazy"></div></div><figcaption><span class="meta">Машина</span>Маятник-гармонограф, который гость раскачивает сосредоточенностью</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f4_result.jpg" alt="Рисунок маятника на бумаге" loading="lazy"></div></div><figcaption><span class="meta">Результат</span>Рисунок, который маятник оставил за&nbsp;сеанс</figcaption></figure>
+      </div>
+      <div class="ns">
+        <div><h3>Что остаётся у&nbsp;вас</h3><p class="txt">Машину, вокруг которой строится комната, и&nbsp;команду, которая умеет с&nbsp;ней работать.</p></div>
+        <div><h3>Как это устроено</h3><p class="txt">Сеанс построен на&nbsp;биологической обратной связи: человек видит, как его состояние меняет предмет, и&nbsp;учится этим управлять. Для расслабления машина слушает затылочный альфа-ритм и&nbsp;пульс. При медленном дыхании, около шести вдохов в&nbsp;минуту, колебания пульса становятся крупнее и&nbsp;ровнее, и&nbsp;машина это тоже учитывает.</p></div>
+      </div>
+  </div>
+</template>
+
+<template id="d-f5">
+  <span class="meta">3 месяца курса и&nbsp;3&nbsp;месяца практики</span>
+  <h2 id="drT">Из&nbsp;чего складываются наши состояния</h2>
+  <p class="lead2">Курс нейронауки в&nbsp;Центре и&nbsp;онлайн</p>
+  <div class="dt-b">
+      <div class="dt-i">
+        <p class="txt">За&nbsp;три месяца вы разберётесь, как устроены нервная система и&nbsp;гормоны, откуда берутся спокойствие, сосредоточенность, тревога и&nbsp;усталость. Поймёте, что на&nbsp;самом деле означают альфа-, бета- и&nbsp;тета-ритмы, о&nbsp;которых сейчас столько говорят. На&nbsp;занятиях вы надеваете обруч и&nbsp;видите теорию на&nbsp;себе.</p>
+        <p class="txt">Программу собрали исследователи, которые разрабатывают методики психофизиологической подготовки для космонавтов, спортсменов и&nbsp;военных. Команда Центра искусств Москва собрала из&nbsp;их&nbsp;опыта курс, где каждая тема проверяется опытом на&nbsp;себе.</p>
+        <p class="txt">После курса можно взять домашнюю лабораторию: обруч Neiry, программу для опытов с&nbsp;ИИ-ассистентом и&nbsp;три месяца работы с&nbsp;кураторами.</p>
+      </div>
+      <div class="st"><h3>Как устроена неделя курса</h3><ul>
+        <li><b>Лекция</b><span>Исследователь объясняет тему на&nbsp;примерах из&nbsp;жизни и&nbsp;из&nbsp;лаборатории</span></li>
+        <li><b>Опыт</b><span>Вы надеваете обруч и&nbsp;видите тему на&nbsp;себе: как дыхание меняет пульс, как сосредоточенный взгляд гасит альфа-ритм</span></li>
+        <li><b>Практика на&nbsp;неделю</b><span>Короткое упражнение до&nbsp;следующей встречи: дыхание, внимание, сон</span></li>
+        <li><b>Разбор</b><span>Обсуждаем, что получилось, и&nbsp;отвечаем на&nbsp;вопросы</span></li>
+      </ul></div>
+      <div class="lk">
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f6_session_img.jpg" alt="Встреча за столом среди картин" loading="lazy"></div></div><figcaption><span class="meta">Занятие</span>Встреча среди картин: тема недели и&nbsp;вопросы к&nbsp;исследователю</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f6_gear_img.jpg" alt="Ноутбук с живыми кривыми ЭЭГ" loading="lazy"></div></div><figcaption><span class="meta">Оборудование</span>Программа для опытов: живые кривые ЭЭГ на&nbsp;ноутбуке</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f6_result_img.jpg" alt="Результаты опытов: ЭЭГ, топокарты мозга, карта взгляда" loading="lazy"></div></div><figcaption><span class="meta">Результат</span>Результаты опытов: ритмы мозга, топокарты, карта взгляда</figcaption></figure>
+      </div>
+      <div class="ns">
+        <div><h3>Что остаётся у&nbsp;вас</h3><p class="txt">Вы понимаете, как работают мозг и&nbsp;тело, и&nbsp;можете говорить об&nbsp;этом точными словами. Если берёте домашнюю лабораторию, впереди ещё три месяца своих исследований с&nbsp;кураторами.</p></div>
+        <div><h3>Как это устроено</h3><p class="txt">Темы курса опираются на&nbsp;опубликованные исследования: о&nbsp;стрессе и&nbsp;адаптации, о&nbsp;развитии мозга у&nbsp;детей и&nbsp;подростков, о&nbsp;сне и&nbsp;памяти, о&nbsp;факторах риска деменции, на&nbsp;которые можно повлиять. Список исследований собран ниже, в&nbsp;разделе о&nbsp;науке.</p></div>
+      </div>
+  </div>
+</template>
+
+<template id="d-s1">
+  <span class="meta">ЭЭГ, пульс, движение, взгляд, кожа</span>
+  <h2 id="drT">Какие сигналы мы снимаем</h2>
+  <div class="acc-b">
         <h4>Ритмы мозга</h4>
         <p class="txt">Электроэнцефалограмма записывает электрическую активность коры мозга с&nbsp;поверхности головы. Ритмы в&nbsp;ней различают по&nbsp;частоте колебаний.</p>
         <table class="rt"><thead><tr><th>Ритм</th><th>Частота</th><th>Когда он&nbsp;сильнее</th></tr></thead><tbody>
@@ -664,36 +763,39 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
           <li><span>Альфа- и&nbsp;тета-ритмы и&nbsp;работа внимания и&nbsp;памяти</span>Klimesch W., 1999. EEG alpha and theta oscillations reflect cognitive and memory performance. Brain Research Reviews 29:169–195. <a href="https://doi.org/10.1016/S0165-0173(98)00056-3" target="_blank" rel="noopener">doi:10.1016/S0165-0173(98)00056-3</a></li>
           <li><span>Что показывают разные меры вариабельности пульса</span>Shaffer F., Ginsberg J.P., 2017. An overview of heart rate variability metrics and norms. Frontiers in Public Health 5:258. <a href="https://doi.org/10.3389/fpubh.2017.00258" target="_blank" rel="noopener">doi:10.3389/fpubh.2017.00258</a></li>
           <li><span>Почему быстрые ритмы на&nbsp;висках&nbsp;— во&nbsp;многом работа мышц</span>Muthukumaraswamy S.D., 2013. High-frequency brain activity and muscle artifacts in MEG/EEG. Frontiers in Human Neuroscience 7:138. <a href="https://doi.org/10.3389/fnhum.2013.00138" target="_blank" rel="noopener">doi:10.3389/fnhum.2013.00138</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="rv">
-      <summary><h3>Как сигнал становится картиной</h3><span class="meta">фон, числа, паузы при плохом сигнале</span><i aria-hidden="true"></i></summary>
-      <div class="acc-b">
+        </ul></div>
+</template>
+
+<template id="d-s2">
+  <span class="meta">фон, числа, паузы при плохом сигнале</span>
+  <h2 id="drT">Как сигнал становится картиной</h2>
+  <div class="acc-b">
         <p class="txt">Десять раз в&nbsp;секунду обруч передаёт сцене несколько чисел: силу ритмов над затылком и&nbsp;висками, пульс, положение головы. Каждое число мы сравниваем с&nbsp;вашим фоном, записанным в&nbsp;первую минуту, и&nbsp;переводим в&nbsp;движение, цвет и&nbsp;форму.</p>
         <p class="txt">Правило одно: копится только настоящий сигнал. Если электроды плохо прилегают или вы резко повернули голову, сцена ставит изменения на&nbsp;паузу и&nbsp;пишет причину. Поэтому после сессии картину можно разобрать и&nbsp;показать, что в&nbsp;ней от&nbsp;чего.</p>
         <h4>Источники</h4>
         <ul class="src">
           <li><span>Частота альфа-ритма у&nbsp;каждого своя и&nbsp;меняется от&nbsp;задачи к&nbsp;задаче</span>Haegens S. и&nbsp;др., 2014. Inter- and intra-individual variability in alpha peak frequency. NeuroImage 92:46–55. <a href="https://doi.org/10.1016/j.neuroimage.2014.01.049" target="_blank" rel="noopener">doi:10.1016/j.neuroimage.2014.01.049</a></li>
           <li><span>Обзор: как устроено обучение саморегуляции по&nbsp;сигналу мозга (нейробиоуправление)</span>Sitaram R. и&nbsp;др., 2017. Closed-loop brain training: the science of neurofeedback. Nature Reviews Neuroscience 18:86–100. <a href="https://doi.org/10.1038/nrn.2016.164" target="_blank" rel="noopener">doi:10.1038/nrn.2016.164</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="rv">
-      <summary><h3>Что видят приборы и&nbsp;что рассказывает человек</h3><span class="meta">два независимых канала</span><i aria-hidden="true"></i></summary>
-      <div class="acc-b">
+        </ul></div>
+</template>
+
+<template id="d-s3">
+  <span class="meta">два независимых канала</span>
+  <h2 id="drT">Что видят приборы и&nbsp;что рассказывает человек</h2>
+  <div class="acc-b">
         <p class="txt">Приборы хорошо показывают силу отклика: как изменились ритмы, пульс, взгляд и&nbsp;зрачок, какая картина задела сильнее остальных. Нравится картина или отталкивает, по&nbsp;телу не&nbsp;прочесть: сильная реакция бывает и&nbsp;на&nbsp;любимую работу, и&nbsp;на&nbsp;неприятную. Это рассказывает сам человек.</p>
         <p class="txt">Поэтому в&nbsp;исследовании два независимых канала: данные приборов и&nbsp;беседа с&nbsp;психологом. Их&nbsp;сводят только на&nbsp;второй день и&nbsp;сверяют с&nbsp;ответами гостя.</p>
         <h4>Источники</h4>
         <ul class="src">
           <li><span>Нейроэстетика: восприятие искусства складывается из&nbsp;работы нескольких систем мозга</span>Chatterjee A., Vartanian O., 2014. Neuroaesthetics. Trends in Cognitive Sciences 18:370–375. <a href="https://doi.org/10.1016/j.tics.2014.03.003" target="_blank" rel="noopener">doi:10.1016/j.tics.2014.03.003</a></li>
           <li><span>Модель восприятия искусства: ожидания, контекст и&nbsp;опыт зрителя</span>Pelowski M. и&nbsp;др., 2017. Move me, astonish me… delight my eyes and brain: the Vienna Integrated Model of top-down and bottom-up processes in Art Perception (VIMAP). Physics of Life Reviews 21:80–125. <a href="https://doi.org/10.1016/j.plrev.2017.02.003" target="_blank" rel="noopener">doi:10.1016/j.plrev.2017.02.003</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="rv">
-      <summary><h3>Искусство и&nbsp;самочувствие</h3><span class="meta">что известно науке</span><i aria-hidden="true"></i></summary>
-      <div class="acc-b">
+        </ul></div>
+</template>
+
+<template id="d-s4">
+  <span class="meta">что известно науке</span>
+  <h2 id="drT">Искусство и&nbsp;самочувствие</h2>
+  <div class="acc-b">
         <p class="txt">Всемирная организация здравоохранения в&nbsp;2019 году собрала больше трёх тысяч исследований о&nbsp;том, как искусство связано со&nbsp;здоровьем и&nbsp;благополучием. Связь есть, и&nbsp;её&nbsp;изучают дальше.</p>
         <p class="txt">Лаборатория добавляет к&nbsp;этим исследованиям то, что умеет сама: смотрит, как тело и&nbsp;мозг конкретного человека отвечают конкретной картине, и&nbsp;делает это в&nbsp;зале, а&nbsp;не&nbsp;в&nbsp;лаборатории. Для восприятия искусства разница заметна: в&nbsp;музее картины рассматривают дольше и&nbsp;они нравятся больше.</p>
         <h4>Источники</h4>
@@ -701,12 +803,13 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
           <li><span>Обзор ВОЗ: более 3000 исследований о&nbsp;роли искусства в&nbsp;здоровье и&nbsp;благополучии</span>Fancourt D., Finn S., 2019. What is the evidence on the role of the arts in improving health and well-being? WHO Europe, Health Evidence Network synthesis report 67. <a href="https://www.who.int/europe/publications/i/item/9789289054553" target="_blank" rel="noopener">who.int</a></li>
           <li><span>В&nbsp;музее картины рассматривают дольше и&nbsp;они нравятся больше, чем в&nbsp;лаборатории</span>Brieber D. и&nbsp;др., 2014. Art in time and space: context modulates the relation between art experience and viewing time. PLoS ONE 9(6):e99019. <a href="https://doi.org/10.1371/journal.pone.0099019" target="_blank" rel="noopener">doi:10.1371/journal.pone.0099019</a></li>
           <li><span>Самые трогающие картины задействуют сеть мозга, связанную с&nbsp;мыслями о&nbsp;себе</span>Vessel E.A., Starr G.G., Rubin N., 2012. The brain on art: intense aesthetic experience activates the default mode network. Frontiers in Human Neuroscience 6:66. <a href="https://doi.org/10.3389/fnhum.2012.00066" target="_blank" rel="noopener">doi:10.3389/fnhum.2012.00066</a></li>
-        </ul>
-      </div>
-    </details>
-    <details class="rv">
-      <summary><h3>Все исследования, на&nbsp;которые мы опираемся</h3><span class="meta">статьи и&nbsp;обзоры</span><i aria-hidden="true"></i></summary>
-      <div class="acc-b">
+        </ul></div>
+</template>
+
+<template id="d-s5">
+  <span class="meta">статьи и&nbsp;обзоры</span>
+  <h2 id="drT">Все исследования, на&nbsp;которые мы опираемся</h2>
+  <div class="acc-b">
         <ul class="src">
           <li><span>Обзор: как устроено обучение саморегуляции по&nbsp;сигналу мозга (нейробиоуправление)</span>Sitaram R. и&nbsp;др., 2017. Closed-loop brain training: the science of neurofeedback. Nature Reviews Neuroscience 18:86–100. <a href="https://doi.org/10.1038/nrn.2016.164" target="_blank" rel="noopener">doi:10.1038/nrn.2016.164</a></li>
           <li><span>Классический опыт с&nbsp;обратной связью по&nbsp;альфа-ритму</span>Hardt J.V., Kamiya J., 1978. Anxiety change through EEG alpha feedback seen only in high anxiety subjects. Science 201:79–81. <a href="https://doi.org/10.1126/science.663641" target="_blank" rel="noopener">doi:10.1126/science.663641</a></li>
@@ -740,29 +843,9 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
           <li><span>Комиссия The Lancet: 14 факторов риска деменции, на&nbsp;которые можно повлиять</span>Livingston G. и&nbsp;др., 2024. Dementia prevention, intervention, and care: 2024 report of the Lancet standing Commission. The Lancet 404:572–628. <a href="https://doi.org/10.1016/S0140-6736(24)01296-0" target="_blank" rel="noopener">doi:10.1016/S0140-6736(24)01296-0</a></li>
           <li><span>У&nbsp;романтических пар дыхание и&nbsp;пульс партнёров связаны между собой</span>Helm J. L., Sbarra D., Ferrer E., 2012. Assessing cross-partner associations in physiological responses via coupled oscillator models. Emotion 12(4):748–762. <a href="https://doi.org/10.1037/a0025036" target="_blank" rel="noopener">doi:10.1037/a0025036</a></li>
           <li><span>Когда партнёры держатся за&nbsp;руки, ритмы их&nbsp;мозга сближаются, а&nbsp;боль слабее</span>Goldstein P., Weissman-Fogel I., Dumas G., Shamay-Tsoory S. G., 2018. Brain-to-brain coupling during handholding is associated with pain reduction. PNAS 115(11):E2528–E2537. <a href="https://doi.org/10.1073/pnas.1703643115" target="_blank" rel="noopener">doi:10.1073/pnas.1703643115</a></li>
-        </ul>
-      </div>
-    </details>
-  </div>
-</section>
+        </ul></div>
+</template>
 
-<section class="rq" id="contact" data-nav="Как договориться">
-  <div class="rq-g">
-    <div class="rq-im"><div class="ph px rm"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f5_session.jpg" alt="Гость в научном комплекте у картины в зале Центра" loading="lazy"></div></div>
-    <div class="rq-p">
-      <h2 class="h2 sp">Как договориться</h2>
-      <p class="sub rv t1">Напишите, какой опыт вам интересен и&nbsp;к&nbsp;какому поводу: отдельная экскурсия или часть вашего мероприятия. Предложим дату и&nbsp;подготовим программу</p>
-      <div class="acts rv t2"><a class="btn fill" href="https://t.me/Unic_or_n" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a><a class="btn" href="tel:+79779059592">Позвонить</a></div>
-      <div class="rq-c rv t3">
-        <div><span class="meta">Куратор</span><span class="nm">Дарья Кузетенко</span><a href="tel:+79779059592">+7 977 905-95-92</a><a href="https://t.me/Unic_or_n" target="_blank" rel="noopener">Telegram @Unic_or_n</a></div>
-        <div><span class="meta">Адрес</span><span class="nm">Центр искусств Москва</span><span>Москва, Волхонка, 15</span></div>
-        <div><span class="meta">Разработка</span><span class="nm">Тим Болгов</span><a href="https://t.me/timbolgov" target="_blank" rel="noopener">Telegram @timbolgov</a></div>
-      </div>
-      <p class="fine rv">Опыты лаборатории не&nbsp;медицинская диагностика и&nbsp;не&nbsp;лечение</p>
-    </div>
-  </div>
-</section>
-</main>
 
 <footer id="footer">
   <svg id="markLogo" class="sr" aria-hidden="true" viewBox="0 0 205 293"><path d="M288.0,288.7C287.6,288.4 287.5,272.2 287.4,147.2C287.4,49.5 287.4,5.8 287.7,5.3C288.2,4.4 290.2,4.4 290.7,5.3C290.9,5.8 291.0,49.8 290.9,147.2C290.8,272.2 290.8,288.4 290.3,288.7C289.7,289.1 288.6,289.1 288.0,288.7ZM37.3,283.6C37.3,283.4 37.7,282.2 38.2,280.9C39.7,276.7 39.2,274.2 35.1,265.1C28.2,249.5 26.3,242.8 26.2,233.3C26.2,228.3 26.3,227.5 27.1,224.3C28.4,219.6 30.1,216.2 33.6,211.5C36.8,207.2 41.8,202.7 43.2,202.7C44.5,202.7 45.0,203.6 50.0,215.5C54.8,226.8 56.5,233.1 56.8,240.2C57.0,244.5 56.9,245.3 56.0,249.7C54.6,257.2 51.8,263.9 47.1,271.8C42.6,279.2 37.3,285.6 37.3,283.6ZM71.0,283.5C71.0,283.3 71.3,282.4 71.7,281.6C73.2,278.0 72.9,274.4 70.3,268.6C63.9,254.2 62.2,249.7 60.8,243.0C60.0,239.8 59.9,238.3 59.9,233.3C59.8,228.2 59.9,227.1 60.6,224.5C61.9,219.6 63.6,216.3 67.3,211.5C69.8,208.3 72.5,205.5 74.8,203.8C77.7,201.6 77.7,201.5 82.5,212.8C85.5,219.7 86.7,222.9 86.7,223.9C86.7,224.9 85.8,225.5 81.7,227.5C79.1,228.7 78.2,229.1 77.8,228.8C77.5,228.6 76.6,226.6 75.8,224.3C73.3,217.4 71.3,212.2 70.8,211.7C70.3,211.2 70.2,211.3 69.5,212.2C68.1,213.8 67.3,217.1 67.3,220.7C67.3,225.1 67.9,227.6 75.5,250.5C77.3,256.2 79.2,262.0 79.5,263.3C79.8,264.7 80.2,266.0 80.4,266.2C81.2,267.0 82.8,263.3 83.4,259.4C83.8,256.4 83.3,250.1 82.4,245.8C82.0,244.1 81.9,242.9 82.1,242.4C82.4,241.8 88.9,238.3 89.8,238.3C90.5,238.3 90.6,239.1 90.5,243.4C90.1,250.7 88.1,257.9 83.8,266.3C80.9,272.0 75.8,279.7 72.7,283.1C71.8,284.1 71.0,284.3 71.0,283.5ZM5.1,282.3C4.8,282.0 4.7,251.3 4.7,146.1C4.7,12.2 4.7,10.4 5.3,10.0C5.7,9.8 8.6,9.7 12.3,9.7C17.7,9.7 18.6,9.7 19.0,10.2C19.4,10.7 19.5,15.3 19.7,35.8L19.8,60.8L22.3,62.2C27.8,65.1 32.6,69.1 35.9,73.3C38.2,76.4 39.9,79.3 41.2,82.5C41.8,84.0 42.4,85.2 42.7,85.2C42.9,85.2 43.7,83.8 44.5,82.1C46.2,78.2 47.3,76.4 49.6,73.5C53.4,68.8 57.6,65.3 62.9,62.4L65.8,60.8L65.9,35.7C66.0,12.5 66.0,10.5 66.6,10.1C67.3,9.6 79.4,9.5 80.4,10.0C81.0,10.4 81.0,11.8 81.0,103.5L81.0,196.7L80.2,197.0C79.7,197.2 76.5,197.3 73.0,197.2C67.8,197.2 66.6,197.1 66.3,196.7C66.1,196.4 66.0,171.2 66.0,130.4C66.0,71.0 65.9,64.6 65.5,64.4C64.7,64.1 60.7,67.0 58.2,69.7C55.6,72.4 53.3,76.8 52.3,80.8C50.5,88.3 50.5,87.6 50.3,144.2C50.2,173.0 50.0,196.7 49.9,196.9C49.5,197.3 38.0,197.4 36.6,197.1L35.5,196.8L35.3,144.5C35.1,98.0 35.0,91.7 34.5,87.8C33.4,78.7 31.3,73.6 26.9,69.1C24.8,66.9 20.9,64.2 20.2,64.5C19.7,64.6 19.7,77.5 19.7,173.1C19.7,271.3 19.6,281.7 19.1,282.1C18.7,282.6 17.6,282.7 12.0,282.7C7.4,282.7 5.4,282.6 5.1,282.3ZM96.9,282.4C96.8,282.3 96.7,248.7 96.7,207.6C96.7,134.8 96.7,133.0 97.3,132.7C97.7,132.5 105.4,132.4 118.9,132.4C136.8,132.4 139.9,132.4 140.6,132.9L141.3,133.3L141.3,144.8C141.3,151.0 141.2,156.4 141.0,156.6C140.8,157.0 139.6,157.1 135.8,157.2C126.8,157.4 120.8,159.3 116.7,163.2C114.1,165.6 113.1,167.3 112.3,170.8C110.3,178.6 113.8,186.1 121.1,189.7C122.6,190.4 124.8,191.2 126.0,191.5C128.8,192.1 134.3,192.7 137.8,192.7C139.5,192.7 140.7,192.8 140.9,193.1C141.5,193.6 141.5,281.7 140.9,282.3C140.6,282.6 135.3,282.7 118.8,282.7C106.9,282.7 97.0,282.6 96.9,282.4ZM156.0,282.0C155.8,281.6 155.7,246.4 155.7,168.8C155.8,69.2 155.9,56.3 156.3,56.0C156.6,55.8 158.3,55.7 160.0,55.7C169.8,55.7 175.9,53.9 180.3,49.8C182.7,47.6 184.1,45.3 184.8,42.2C185.6,39.0 185.6,14.8 184.9,14.1C184.4,13.6 183.8,13.6 179.6,14.1C174.4,14.8 170.7,15.8 167.5,17.4C165.0,18.8 162.0,21.5 162.0,22.5C162.0,22.8 163.3,25.0 164.9,27.2C168.5,32.1 170.6,35.4 170.9,36.9C171.2,38.5 170.5,40.0 168.3,43.0C165.9,46.2 163.9,48.1 163.2,47.8C162.3,47.4 155.7,38.4 154.2,35.4C153.2,33.4 153.1,32.2 153.8,28.9C154.7,25.0 156.4,21.9 159.5,18.8C162.6,15.8 165.2,14.1 169.8,12.4C175.1,10.4 178.3,10.0 189.4,9.8C199.1,9.6 199.3,9.6 200.0,10.3L200.7,11.0L200.7,146.0C200.7,280.6 200.7,281.0 200.0,281.7C199.4,282.3 198.9,282.3 192.9,282.3C187.4,282.3 186.3,282.3 185.9,281.8C185.4,281.3 185.3,276.0 185.3,225.3C185.3,194.4 185.3,169.2 185.2,169.1C184.8,168.7 183.9,169.5 182.5,171.7C175.8,181.9 172.3,194.0 171.0,210.6C170.8,213.2 170.7,229.2 170.7,248.5C170.7,274.0 170.6,282.0 170.3,282.3C170.0,282.6 167.9,282.7 163.1,282.7C156.8,282.7 156.3,282.6 156.0,282.0ZM125.7,278.7C126.3,278.3 126.3,277.5 126.3,237.2C126.3,198.5 126.3,196.1 125.8,195.6C125.4,195.3 124.1,194.6 122.7,194.1C119.6,192.8 116.3,190.8 114.3,189.0C111.4,186.5 111.7,182.0 111.7,233.1C111.7,269.2 111.8,278.6 112.1,278.8C112.9,279.1 125.0,279.0 125.7,278.7ZM47.6,265.9C47.8,265.7 48.3,264.7 48.7,263.7C50.7,258.6 50.1,250.2 47.1,239.5C45.3,233.1 39.7,217.1 37.7,212.8C36.3,209.5 33.7,214.5 33.7,220.7C33.7,222.2 33.9,224.5 34.1,225.7C34.7,228.2 37.5,237.6 40.3,246.0C44.0,257.2 45.4,261.5 45.9,263.7C46.5,266.5 46.8,266.9 47.6,265.9ZM172.7,178.2C176.7,173.2 178.2,171.4 181.6,167.8L185.3,163.6L185.4,107.9C185.4,77.2 185.4,51.9 185.4,51.5C185.3,50.2 185.3,50.2 182.1,52.8C180.1,54.4 174.9,57.2 172.6,58.0C171.9,58.2 171.2,58.7 171.0,59.0C170.6,59.7 170.5,179.1 170.9,179.4C171.3,179.9 171.6,179.7 172.7,178.2ZM113.2,161.7C113.3,161.5 114.3,160.7 115.4,159.8C117.7,158.0 120.8,156.4 123.6,155.3C124.6,154.9 125.7,154.4 125.9,154.1C126.2,153.7 126.3,151.4 126.3,145.3C126.3,137.1 126.3,137.0 125.6,136.5C125.0,136.1 123.7,136.0 118.9,136.0C115.4,136.0 112.7,136.1 112.3,136.3C111.7,136.7 111.7,137.2 111.7,149.3C111.7,161.6 111.7,162.0 112.3,162.0C112.7,162.0 113.0,161.9 113.2,161.7ZM97.1,124.6C96.5,124.0 96.5,10.6 97.1,10.1C97.4,9.8 99.3,9.7 103.9,9.7C109.9,9.7 110.4,9.7 111.0,10.3C111.6,11.0 111.7,11.4 111.7,28.2C111.7,42.5 111.7,45.3 112.1,45.3C112.4,45.3 113.5,44.6 114.5,43.8C117.2,41.8 119.7,40.3 122.7,39.0C126.7,37.2 126.3,38.8 126.3,23.8C126.3,12.3 126.4,10.6 126.9,10.2C127.6,9.4 140.0,9.4 140.8,10.2C141.3,10.7 141.3,12.5 141.3,25.1C141.3,36.3 141.2,39.7 140.9,39.9C140.7,40.1 138.3,40.3 135.7,40.5C130.1,40.7 127.9,41.0 124.1,42.2C114.7,45.1 110.1,53.2 112.2,62.8C113.4,68.3 117.6,72.5 124.2,74.6C127.4,75.7 132.5,76.3 137.7,76.3C139.5,76.3 140.7,76.5 140.9,76.7C141.5,77.3 141.5,123.4 141.0,124.4C140.7,125.0 140.2,125.0 133.9,125.0C129.1,125.0 127.0,124.9 126.7,124.6C126.4,124.3 126.3,118.8 126.3,101.8L126.3,79.4L125.6,78.9C125.2,78.7 124.1,78.2 123.1,77.9C120.7,77.1 116.7,74.9 114.6,73.4C111.4,71.0 111.7,68.5 111.6,98.2C111.5,121.0 111.4,124.4 111.0,124.7C110.2,125.2 97.6,125.1 97.1,124.6ZM41.3,57.7C40.5,57.2 37.3,52.2 36.2,49.6C35.3,47.3 35.3,47.3 35.8,45.5C36.4,43.6 39.6,39.1 42.1,36.7C44.0,34.9 44.3,35.0 46.7,38.7C48.9,42.2 50.0,44.7 50.0,46.7C50.0,48.1 49.7,48.7 48.0,51.2C46.1,54.0 42.6,58.0 42.1,58.0C41.9,58.0 41.6,57.8 41.3,57.7ZM40.8,30.6C39.9,29.6 37.9,26.4 36.7,24.1C35.8,22.2 35.5,21.1 35.6,19.3C35.7,18.2 38.1,14.6 40.9,11.4C43.8,8.2 44.2,8.2 46.4,11.6C49.8,16.9 50.6,19.6 49.6,22.1C48.4,24.8 43.1,31.3 42.0,31.3C41.7,31.3 41.1,31.0 40.8,30.6Z"/></svg>

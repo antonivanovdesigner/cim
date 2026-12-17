@@ -42,8 +42,15 @@ function track(tr,bar,home){
  tr.addEventListener('dragstart',function(e){e.preventDefault()})}
 track(D.getElementById('fmTrack'),D.getElementById('fmBar'),D.querySelector('#formats .sec-h'));
 
-/* «Подробнее»: при открытии фото внутри грузятся сразу */
-$$('details').forEach(function(d){d.addEventListener('toggle',function(){if(!d.open)return;$$('img[loading=lazy]',d).forEach(function(i){i.loading='eager'})})});
+/* «Подробнее» и «Как устроено»: боковая шторка (на телефоне снизу) */
+var dr=D.getElementById('dr'),drC=D.getElementById('drC'),drP=dr.querySelector('.dr-p'),lastB=null;
+function openDr(b){var tp=D.getElementById('d-'+b.getAttribute('data-d'));if(!tp)return;drC.innerHTML='';drC.appendChild(tp.content.cloneNode(true));
+ $$('img[loading=lazy]',drC).forEach(function(i){i.loading='eager'});
+ lastB=b;drP.scrollTop=0;dr.classList.add('open');dr.setAttribute('aria-hidden','false');D.documentElement.classList.add('dr-lock');setTimeout(function(){dr.querySelector('.dr-x button').focus({preventScroll:true})},50)}
+function closeDr(){dr.classList.remove('open');dr.setAttribute('aria-hidden','true');D.documentElement.classList.remove('dr-lock');if(lastB)lastB.focus({preventScroll:true})}
+$$('[data-d]').forEach(function(b){b.addEventListener('click',function(){openDr(b)})});
+$$('[data-close]',dr).forEach(function(b){b.addEventListener('click',closeDr)});
+D.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.contains('open'))closeDr()});
 
 /* якоря на карточках форматов: плавный переход с учётом шапки */
 $$('a[href^="#f"]').forEach(function(a){a.addEventListener('click',function(e){var t=D.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();var y=t.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(D.documentElement).getPropertyValue('--hdr'))||64);scrollTo({top:y,behavior:calm?'auto':'smooth'});history.replaceState(null,'',a.getAttribute('href'))})});
