@@ -502,3 +502,5 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
 }
 #contact{padding-top:var(--sec)}
 @media (max-width:820px){#contact{padding-top:var(--sec)}.rq-g{gap:64px}}
+/* Тильда: контейнер страницы с overflow:hidden ломает sticky-карточки */
+#allrecords.t-records{overflow:visible!important}

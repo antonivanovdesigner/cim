@@ -561,6 +561,8 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
 }
 #contact{padding-top:var(--sec)}
 @media (max-width:820px){#contact{padding-top:var(--sec)}.rq-g{gap:64px}}
+/* Тильда: контейнер страницы с overflow:hidden ломает sticky-карточки */
+#allrecords.t-records{overflow:visible!important}
 
 </style>
 <main id="top" data-cim-page data-label="Нейролаборатория" data-cta-text="Обсудить визит" data-cta-href="#contact">
@@ -599,7 +601,7 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
   </div>
 </section>
 
-<section class="ld" id="team" data-nav="Команда">
+<section class="ld" id="team" data-nav="Руководитель">
   <div class="ld-g">
     <div class="ld-im"><div class="ph px rm"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/leader.jpg" alt="Андриан Мельников, основатель Центра искусств Москва" loading="lazy"></div></div>
     <div class="ld-t">
@@ -617,7 +619,7 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
   </div>
 </section>
 
-<section class="sc" id="scientists" data-nav="Учёные">
+<section class="sc" id="scientists" data-nav="Консультанты">
   <div class="head">
     <h2 class="h2 sp">Консультанты<br>научных проектов Центра</h2>
   </div>
@@ -628,7 +630,7 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
   </div>
   <div class="ld-w"><div class="ph px rm big"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/leader_wide.jpg" alt="Андриан Мельников с командой научного проекта Центра" loading="lazy"></div></div>
 </section>
-<section class="sci" id="science" data-nav="Наука">
+<section class="sci" id="science" data-nav="Что измеряем">
   <div class="sci-h">
     <h2 class="h2 sp">Что мы измеряем <em>и&nbsp;как считаем</em></h2>
     <p class="sub rv t1">Для тех, кому интересно, как это устроено</p>
@@ -731,7 +733,7 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
   </div>
 </section>
 
-<section class="rq" id="contact" data-nav="Как договориться">
+<section class="rq" id="contact" data-nav="Расскажите про идею">
   <div class="rq-g">
     <figure class="rq-im rm"><div class="ph px"><img src="https://static.tildacdn.com/tild3463-3966-4436-b965-353531633634/IMG_5505.jpg" alt="Вход в Центр Искусств Москва со стороны Соймоновского проезда" loading="lazy"></div><figcaption><b>Москва, Волхонка,&nbsp;15</b><span>Вход со&nbsp;стороны Соймоновского проезда</span></figcaption></figure>
     <div class="rq-p">
