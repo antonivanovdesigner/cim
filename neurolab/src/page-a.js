@@ -54,23 +54,6 @@ D.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.conta
 /* якоря на карточках форматов: плавный переход с учётом шапки */
 $$('a[href^="#f"]').forEach(function(a){a.addEventListener('click',function(e){var t=D.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();var y=t.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(D.documentElement).getPropertyValue('--hdr'))||64);scrollTo({top:y,behavior:calm?'auto':'smooth'});history.replaceState(null,'',a.getAttribute('href'))})});
 
-/* «Что мы измеряем»: раскрытие вниз внутри блока */
-$$('.ac-h').forEach(function(h){h.addEventListener('click',function(){var it=h.parentNode,on=h.getAttribute('aria-expanded')==='true';h.setAttribute('aria-expanded',on?'false':'true');it.classList.toggle('open',!on);if(!on)$$('img[loading=lazy]',it).forEach(function(i){i.loading='eager'})})});
-
-/* форма: открывает Telegram с готовым сообщением */
-(function(){var f=D.getElementById('rqForm');if(!f)return;var kind='';
- $$('.chip').forEach(function(c){c.addEventListener('click',function(){var on=c.classList.contains('on');$$('.chip').forEach(function(x){x.classList.remove('on')});if(!on){c.classList.add('on');kind=c.getAttribute('data-v')}else kind=''})});
- f.addEventListener('submit',function(e){e.preventDefault();var n=f.elements.name.value.trim(),c=f.elements.contact.value.trim(),m=D.getElementById('rqMsg');
-  if(!n||!c){m.classList.add('err');m.textContent='Укажите имя и телефон или Telegram';return}
-  m.classList.remove('err');var tx='Здравствуйте! Меня зовут '+n+'. Интересует нейролаборатория'+(kind?': '+kind:'')+'. Связаться со мной можно так: '+c;
-  W.open('https://t.me/Unic_or_n?text='+encodeURIComponent(tx),'_blank','noopener');m.classList.add('ok');m.textContent='Спасибо. Сообщение открыто в Telegram, остаётся нажать «Отправить»'})})();
-
-/* наложение карточек форматов: верх выбираем так, чтобы низ карточки оставался на экране */
-(function(){var cards=$$('.fm');if(!cards.length)return;
- function fit(){var hdr=parseInt(getComputedStyle(D.documentElement).getPropertyValue('--hdr'))||64,vh=W.innerHeight;
-  cards.forEach(function(c){c.style.top='';var h=c.offsetHeight;c.style.top=Math.min(hdr,vh-h)+'px'})}
- fit();addEventListener('resize',fit);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(fit);addEventListener('load',fit)})();
-
 /* видео на первом экране */
 $$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('section'),v=D.createElement('video');
  v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.autoplay=true;v.preload='auto';
