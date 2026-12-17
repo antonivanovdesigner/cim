@@ -317,6 +317,7 @@ details[open]>summary i::after{transform:rotate(0)}
  .hero .ph>img{animation:kb 26s ease-in-out infinite alternate}
 }
 @keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.1)}}
+html.rq-in .cimh-sticky{transform:translateY(100%)!important}
 
 </style><script src="../header/cim-header.js" defer></script>
 </head><body>
@@ -840,6 +841,8 @@ var pxs=$$('.px').map(function(p){return {el:p,img:p.querySelector('img'),z:1.12
 var pio=new IntersectionObserver(function(es){es.forEach(function(e){e.target._px.on=e.isIntersecting})},{rootMargin:'80px 0px'});
 pxs.forEach(function(p){p.el._px=p;pio.observe(p.el)});
 function parFx(){if(calm)return;var vh=innerHeight;pxs.forEach(function(p){if(!p.on)return;var r=p.el.getBoundingClientRect(),c=(r.top+r.height/2-vh/2)/vh;p.img.style.transform='translate3d(0,'+(c*-5).toFixed(2)+'%,0) scale('+p.z+')'})}
+/* блок «Как договориться» на экране: прячем нижнюю кнопку шапки */
+(function(){var r=D.getElementById('contact');if(!r)return;new IntersectionObserver(function(es){D.documentElement.classList.toggle('rq-in',es[0].isIntersecting)},{threshold:.15}).observe(r)})();
 /* ===== Жидкость в футере (WebGL2) ===== */
 function Fluid(canvas,host,o){
  var gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false});
