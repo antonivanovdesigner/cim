@@ -22,8 +22,8 @@ lineDelay();if(D.fonts&&D.fonts.ready)D.fonts.ready.then(lineDelay);addEventList
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 $$('.rv,.sp').forEach(function(e){if(e.closest('#hero')){setTimeout(function(){e.classList.add('in')},150)}else io.observe(e)});
 // .rm скрыт clip-path, поэтому наблюдаем за родителем
-var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target._rm.forEach(function(x){x.classList.add('in')});rio.unobserve(e.target)}})},{threshold:.05});
-$$('.rm').forEach(function(e){var p=e.parentNode;(p._rm=p._rm||[]).push(e);rio.observe(p)});
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px 12% 0px'});
+$$('.rm').forEach(function(e){rio.observe(e)});
 
 function track(tr,bar,home){
  function fx(){var m=tr.scrollWidth-tr.clientWidth,w=tr.clientWidth/tr.scrollWidth;bar.style.width=(w*100).toFixed(1)+'%';bar.style.transform='translateX('+(m>0?(tr.scrollLeft/m)*(1/w-1)*100:0).toFixed(1)+'%)'}
@@ -61,10 +61,10 @@ $$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('sect
  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)v.play().catch(function(){});else v.pause()})},{rootMargin:'200px 0px'}).observe(sec)});
 
 /* параллакс */
-var pxs=$$('.px').map(function(p){return {el:p,img:p.querySelector('img'),z:p.classList.contains('big')?1.32:1.12,k:p.classList.contains('big')?-13:-5,mob:p.classList.contains('big')&&innerWidth<=820,on:false}});
+var pxs=$$('.px').map(function(p){return {el:p,img:p.querySelector('img'),z:p.classList.contains('big')?1.32:1.12,k:p.classList.contains('big')?-13:-5,on:false}});
 var pio=new IntersectionObserver(function(es){es.forEach(function(e){e.target._px.on=e.isIntersecting})},{rootMargin:'80px 0px'});
 pxs.forEach(function(p){p.el._px=p;pio.observe(p.el)});
-function parFx(){if(calm)return;var vh=innerHeight;pxs.forEach(function(p){if(!p.on)return;var r=p.el.getBoundingClientRect(),c=(r.top+r.height/2-vh/2)/vh;if(p.mob){var t=clamp(1-r.top/(vh*.9),0,1);p.img.style.transform='translate3d('+(-t*41).toFixed(2)+'%,0,0)';return}p.img.style.transform='translate3d(0,'+(c*p.k).toFixed(2)+'%,0) scale('+p.z+')'})}
+function parFx(){if(calm)return;var vh=innerHeight;pxs.forEach(function(p){if(!p.on)return;var r=p.el.getBoundingClientRect(),c=(r.top+r.height/2-vh/2)/vh;p.img.style.transform='translate3d(0,'+(c*p.k).toFixed(2)+'%,0) scale('+p.z+')'})}
 /* блок «Как договориться» на экране: прячем нижнюю кнопку шапки */
 (function(){var r=D.getElementById('contact');if(!r)return;new IntersectionObserver(function(es){D.documentElement.classList.toggle('rq-in',es[0].isIntersecting)},{threshold:.15}).observe(r)})();
 
