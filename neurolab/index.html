@@ -230,28 +230,6 @@ h3{font-weight:300;font-size:clamp(24px,1.9vw,32px);line-height:1.1;letter-spaci
 .dr-c .src a{color:var(--cream);border-bottom:1px solid rgba(243,237,228,.4)}
 html.dr-lock,html.dr-lock body{overflow:hidden}
 
-/* 9. как добраться (вход в музей, как на главной и в галерее) */
-.vs{padding-top:clamp(24px,3vw,48px)}
-.vs-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);min-height:min(80svh,720px)}
-.vs-im{grid-column:1/7;position:relative;overflow:hidden;min-height:420px;background:#2a2321}
-.vs-im .ph>img{object-position:42% 50%}
-.vs-im::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,9,8,.82),rgba(12,9,8,0) 42%);pointer-events:none}
-.vs-im figcaption{position:absolute;z-index:2;left:clamp(20px,2.4vw,40px);right:clamp(20px,2.4vw,40px);bottom:clamp(20px,2.4vw,40px);font-size:14px;line-height:1.5;color:var(--cream)}
-.vs-im figcaption b{display:none}
-.vs-p{grid-column:8/13;position:relative;z-index:2;display:flex;flex-direction:column}
-.vs-p .h2{max-width:9ch;font-size:clamp(40px,4.6vw,80px);line-height:1;letter-spacing:-.03em}
-.vs-p .sub{margin-top:14px}
-.tk{margin-top:clamp(28px,3vw,48px);border-top:1px solid var(--line)}
-.tk li{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:clamp(14px,1.5vw,22px) 0;border-bottom:1px solid var(--line)}
-.tk span{font-size:clamp(16px,1.3vw,20px);color:var(--c2)}
-.tk b{font-weight:300;font-size:clamp(32px,3.4vw,56px);line-height:1;letter-spacing:-.025em;white-space:nowrap}
-.vs-l{margin-top:auto;padding-top:clamp(24px,2.6vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
-.vs-l .meta{display:block;margin-bottom:8px}
-.vs-l>div:first-child{grid-column:1/-1}
-.vs-l p,.vs-l a{font-size:14px;line-height:1.6;color:var(--cream)}
-.vs-l a{display:block;transition:color .4s}.vs-l a:hover{color:var(--c2)}
-.vs-l .note{font-size:13px;color:var(--c3);margin-top:4px}
-.vs-p .acts{margin-top:clamp(28px,3vw,44px)}
 .rt{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
 .rt th{text-align:left;font-weight:400;color:var(--c3);padding:0 16px 10px 0}
 .rt td{padding:12px 16px 12px 0;border-top:1px solid var(--line);color:var(--c2);vertical-align:top}
@@ -263,7 +241,11 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 
 /* 9. как договориться */
 .rq-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
-.rq-p{grid-column:1/10;display:flex;flex-direction:column}
+.rq-p{grid-column:1/7;display:flex;flex-direction:column;justify-content:center}
+.rq-im{grid-column:8/13;position:relative;overflow:hidden;margin:0;min-height:520px;background:#2a2321}
+.rq-im::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,9,8,.82),rgba(12,9,8,0) 42%);pointer-events:none}
+.rq-im figcaption{position:absolute;z-index:2;left:clamp(20px,2vw,32px);right:clamp(20px,2vw,32px);bottom:clamp(20px,2vw,32px);font-size:14px;line-height:1.5;color:#f3ede4}
+.rq-im .ph>img{object-position:42% 50%}
 .rq-p .h2{max-width:17ch}
 .rq-p .sub{margin-top:18px;max-width:44ch}
 .rq-p .acts{margin-top:clamp(24px,2.6vw,38px)}
@@ -296,8 +278,7 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
  .ld-g{grid-template-columns:1fr;gap:32px}.ld-im,.ld-t{grid-column:1/-1}
  .ld-p{grid-template-columns:1fr 1fr}
  .sci{grid-template-columns:1fr}.sci-h,.acc{grid-column:1/-1}.sci-h{position:static;margin-bottom:clamp(24px,3vw,40px)}
- .rq-g{grid-template-columns:1fr}.rq-p{grid-column:1/-1}
- .vs-g{grid-template-columns:1fr}.vs-im,.vs-p{grid-column:1/-1}.vs-im{min-height:0;aspect-ratio:16/10}
+ .rq-g{grid-template-columns:1fr}.rq-p,.rq-im{grid-column:1/-1}.rq-im{min-height:0;aspect-ratio:16/10}
 }
 @media (max-width:820px){
  :root{--hdr:64px;--sec:64px}
@@ -338,10 +319,7 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
  .ab h3{font-size:20px}
  .rt td:nth-child(2){white-space:normal}
  .rq-g{display:flex;flex-direction:column;gap:36px;min-height:0}
- .vs-g{display:flex;flex-direction:column;gap:36px}.vs-im{aspect-ratio:6/5}
- .vs-p .h2{font-size:44px}
- .vs-p .acts{flex-direction:column;align-items:stretch}.vs-p .btn{width:100%}
- .vs-l{grid-template-columns:1fr 1fr;gap:22px 16px}
+ .rq-im{aspect-ratio:6/5}
  .dr-p{top:auto;height:92svh;width:100%;transform:translateY(100%)}
  .rq-p .acts{flex-direction:column;align-items:stretch;gap:8px}
  .rq-p .btn{width:100%}
@@ -354,11 +332,41 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 @keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.1)}}
 html.rq-in .cimh-sticky{transform:translateY(100%)!important}
 
+/* видео на первом экране */
+.hero .ph video{opacity:0;transition:opacity 1.6s}.hero.live .ph video{opacity:1}
+
+/* карточки форматов: ссылки внутрь страницы */
+.dc{cursor:pointer}
+.dc .more::before{content:"";position:absolute;left:-400px;right:-400px;top:-700px;bottom:-60px;z-index:3}
+.dc .no{display:block;margin-bottom:8px;font-weight:400;font-size:13px;letter-spacing:.14em;color:var(--cream)}
+.dc .more{color:var(--cream)}
+.hl-track.drag .more::before{display:none}
+
+/* номера форматов и возврат к списку */
+.no{display:block;margin-bottom:14px;font-size:13px;letter-spacing:.14em;color:var(--c2)}
+.no b{font-weight:500;color:var(--cream)}
+.up{display:inline-block;margin-top:clamp(20px,2vw,28px);padding-bottom:5px;font-size:13px;color:var(--c2);border-bottom:1px solid currentColor;transition:color .4s}
+.up:hover{color:var(--cream)}
+.fm{scroll-margin-top:var(--hdr);padding-top:var(--sec);padding-bottom:var(--sec)}
+.fm+.fm{border-top:0}
+
+/* светлые блоки: переопределяем токены, чтобы всё внутри перекрасилось само */
+.lt{background:#ece5da;color:#1c1715;--ink:#ece5da;--cream:#1c1715;--c2:rgba(28,23,21,.8);--c3:rgba(28,23,21,.62);--line:rgba(28,23,21,.16)}
+.lt .btn{border-color:rgba(28,23,21,.4)}
+.lt .btn:hover{background:#1c1715;color:#ece5da;border-color:#1c1715}
+.lt .btn.fill{background:#1c1715;color:#ece5da;border-color:#1c1715}
+.lt .btn.fill:hover{background:transparent;color:#1c1715}
+.lt .dt i,.lt .ab i{border-color:rgba(28,23,21,.4)}
+.pn{background:var(--panel)}
+
+/* проект «Путь к природе ума» внутри блока руководителя */
+.ld .pj{margin-top:clamp(48px,5vw,80px)}
+
 </style><script src="../header/cim-header.js" defer></script>
 </head><body>
 <main id="top" data-cim-page data-label="Нейролаборатория" data-cta-text="Обсудить визит" data-cta-href="#contact">
 <section class="hero" id="hero">
-  <div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/hero.jpg" fetchpriority="high" alt="Гостья в ЭЭГ-шапке смотрит на большую абстрактную картину"></div>
+  <div class="ph" data-video="https://kinescope.io/iQxApoJN98abT1zhiujvAw/1080p"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/hero.jpg" fetchpriority="high" alt="Гостья в ЭЭГ-шапке смотрит на большую абстрактную картину"></div>
   <div class="cap">
     <p class="meta rv">Научный проект Центра Искусств Москва</p>
     <h1 class="mk sp" aria-label="Нейролаборатория">Нейролаборатория</h1>
@@ -373,20 +381,20 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
   <div class="sec-h">
     <div>
       <h2 class="h2 sp">От пяти минут <em>до&nbsp;шести месяцев</em></h2>
-      <p class="sub rv t1">Пять форматов: от&nbsp;короткого демо до&nbsp;курса нейронауки</p>
+      <p class="sub rv t1">Пять форматов от&nbsp;короткого демо до&nbsp;курса нейронауки. Нажмите на&nbsp;карточку, и&nbsp;страница прокрутится к&nbsp;описанию ниже</p>
     </div>
     <div class="bar rv" aria-hidden="true"><i id="fmBar"></i></div>
   </div>
   <div class="hl-track" id="fmTrack">
-    <figure class="dc"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_f1_k1_v2.jpg" alt="" loading="lazy"></div><figcaption><span class="meta">5–10 минут</span><h3>Пять минут в&nbsp;обруче</h3><p>Интерактивный арт с&nbsp;биологической обратной связью</p><a class="more" href="#f1">Подробнее</a></figcaption></figure>
-    <figure class="dc"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_ai_27.jpg" alt="" loading="lazy"></div><figcaption><span class="meta">Около двух часов</span><h3>В&nbsp;поисках вдохновения</h3><p>Экскурсия в&nbsp;нейронауку с&nbsp;обручем Neiry</p><a class="more" href="#f2">Подробнее</a></figcaption></figure>
-    <figure class="dc"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f5_gear.jpg" alt="" loading="lazy"></div><figcaption><span class="meta">Два дня</span><h3>Искусство и&nbsp;мозг</h3><p>Научное исследование в&nbsp;залах галереи</p><a class="more" href="#f3">Подробнее</a></figcaption></figure>
-    <figure class="dc"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f4_cover.jpg" alt="" loading="lazy"></div><figcaption><span class="meta">Инсталляция у&nbsp;вас</span><h3>Тихая машина</h3><p>Wellness-инсталляция для спа, клуба или дома</p><a class="more" href="#f4">Подробнее</a></figcaption></figure>
-    <figure class="dc"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_kp_03.jpg" alt="" loading="lazy"></div><figcaption><span class="meta">3 месяца курса и&nbsp;3&nbsp;месяца практики</span><h3>Из&nbsp;чего складываются наши состояния</h3><p>Курс нейронауки</p><a class="more" href="#f5">Подробнее</a></figcaption></figure>
+    <figure class="dc"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_f1_k1_v2.jpg" alt="" loading="lazy"></div><figcaption><b class="no">01</b><span class="meta">5–10 минут</span><h3>Пять минут в&nbsp;обруче</h3><p>Интерактивный арт с&nbsp;биологической обратной связью</p><a class="more" href="#f1">Читать ниже<span aria-hidden="true"> ↓</span></a></figcaption></figure>
+    <figure class="dc"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_ai_27.jpg" alt="" loading="lazy"></div><figcaption><b class="no">02</b><span class="meta">Около двух часов</span><h3>В&nbsp;поисках вдохновения</h3><p>Экскурсия в&nbsp;нейронауку с&nbsp;обручем Neiry</p><a class="more" href="#f2">Читать ниже<span aria-hidden="true"> ↓</span></a></figcaption></figure>
+    <figure class="dc"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f5_gear.jpg" alt="" loading="lazy"></div><figcaption><b class="no">03</b><span class="meta">Два дня</span><h3>Искусство и&nbsp;мозг</h3><p>Научное исследование в&nbsp;залах галереи</p><a class="more" href="#f3">Читать ниже<span aria-hidden="true"> ↓</span></a></figcaption></figure>
+    <figure class="dc"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f4_cover.jpg" alt="" loading="lazy"></div><figcaption><b class="no">04</b><span class="meta">Инсталляция у&nbsp;вас</span><h3>Тихая машина</h3><p>Wellness-инсталляция для спа, клуба или дома</p><a class="more" href="#f4">Читать ниже<span aria-hidden="true"> ↓</span></a></figcaption></figure>
+    <figure class="dc"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_kp_03.jpg" alt="" loading="lazy"></div><figcaption><b class="no">05</b><span class="meta">3 месяца курса и&nbsp;3&nbsp;месяца практики</span><h3>Из&nbsp;чего складываются наши состояния</h3><p>Курс нейронауки</p><a class="more" href="#f5">Читать ниже<span aria-hidden="true"> ↓</span></a></figcaption></figure>
   </div>
 </section>
 
-<section class="ev" id="events" data-nav="Экскурсии">
+<section class="ev pn" id="events" data-nav="Экскурсии">
   <div class="ev-t">
     <h2 class="h2 sp">Экскурсия или часть <em>вашего мероприятия</em></h2>
     <p class="sub rv t1">Пятиминутное демо можно заказать как отдельную экскурсию или встроить в&nbsp;программу любого мероприятия в&nbsp;Центре искусств Москва</p>
@@ -399,10 +407,11 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
 </section>
 
 <!-- форматы -->
-<section class="fm" id="f1">
+<section class="fm lt" id="f1" data-no="1">
   <div class="fm-g">
     <div class="fm-m"><div class="ph px rm"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_f1_k1_v2.jpg" alt="Генеративная сцена, которую рисует обруч" loading="lazy"></div></div>
     <div class="fm-t">
+      <span class="no rv">Формат <b>01</b> из 5</span>
       <span class="meta rv">5–10 минут</span>
       <h2 class="h2 sp">Пять минут в&nbsp;обруче</h2>
       <p class="sub rv t1">Интерактивный арт с&nbsp;биологической обратной связью</p>
@@ -415,12 +424,14 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
     </div>
   </div>
     <button type="button" class="dt rv" data-d="f1" aria-haspopup="dialog"><span>Подробнее</span><span class="meta">шаги, кадры, как устроено</span><i aria-hidden="true"></i></button>
+  <a class="up rv" href="#formats">К&nbsp;списку форматов ↑</a>
 </section>
 
-<section class="fm rev" id="f2">
+<section class="fm rev" id="f2" data-no="2">
   <div class="fm-g">
     <div class="fm-m"><div class="ph px rm"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_ai_27.jpg" alt="Кадр промо-ролика нейролаборатории" loading="lazy"></div></div>
     <div class="fm-t">
+      <span class="no rv">Формат <b>02</b> из 5</span>
       <span class="meta rv">Около двух часов</span>
       <h2 class="h2 sp">В&nbsp;поисках вдохновения</h2>
       <p class="sub rv t1">Экскурсия в&nbsp;нейронауку с&nbsp;обручем Neiry</p>
@@ -432,12 +443,14 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
     </div>
   </div>
     <button type="button" class="dt rv" data-d="f2" aria-haspopup="dialog"><span>Подробнее</span><span class="meta">шаги, кадры, как устроено</span><i aria-hidden="true"></i></button>
+  <a class="up rv" href="#formats">К&nbsp;списку форматов ↑</a>
 </section>
 
-<section class="fm" id="f3">
+<section class="fm lt" id="f3" data-no="3">
   <div class="fm-g">
     <div class="fm-m"><div class="ph px rm"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_ai_08.jpg" alt="Кадр промо-ролика нейролаборатории" loading="lazy"></div></div>
     <div class="fm-t">
+      <span class="no rv">Формат <b>03</b> из 5</span>
       <span class="meta rv">Два дня</span>
       <h2 class="h2 sp">Искусство и&nbsp;мозг</h2>
       <p class="sub rv t1">Научное исследование за&nbsp;два дня</p>
@@ -450,12 +463,14 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
     </div>
   </div>
     <button type="button" class="dt rv" data-d="f3" aria-haspopup="dialog"><span>Подробнее</span><span class="meta">шаги, кадры, как устроено</span><i aria-hidden="true"></i></button>
+  <a class="up rv" href="#formats">К&nbsp;списку форматов ↑</a>
 </section>
 
-<section class="fm rev" id="f4">
+<section class="fm rev" id="f4" data-no="4">
   <div class="fm-g">
     <div class="fm-m sq"><div class="ph px rm"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f4_cover.jpg" alt="Песочный сад сверху: узор, который шар вывел на песке" loading="lazy"></div></div>
     <div class="fm-t">
+      <span class="no rv">Формат <b>04</b> из 5</span>
       <span class="meta rv">Инсталляция у&nbsp;вас</span>
       <h2 class="h2 sp">Тихая машина</h2>
       <p class="sub rv t1">Wellness-инсталляция для вашего пространства</p>
@@ -469,12 +484,14 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
     </div>
   </div>
     <button type="button" class="dt rv" data-d="f4" aria-haspopup="dialog"><span>Подробнее</span><span class="meta">шаги, кадры, как устроено</span><i aria-hidden="true"></i></button>
+  <a class="up rv" href="#formats">К&nbsp;списку форматов ↑</a>
 </section>
 
-<section class="fm" id="f5">
+<section class="fm lt" id="f5" data-no="5">
   <div class="fm-g">
     <div class="fm-m"><div class="ph px rm"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_kp_03.jpg" alt="Кадр ролика об исследовании" loading="lazy"></div></div>
     <div class="fm-t">
+      <span class="no rv">Формат <b>05</b> из 5</span>
       <span class="meta rv">3 месяца курса и&nbsp;3&nbsp;месяца практики</span>
       <h2 class="h2 sp">Из&nbsp;чего складываются наши состояния</h2>
       <p class="sub rv t1">Курс нейронауки в&nbsp;Центре и&nbsp;онлайн</p>
@@ -487,6 +504,7 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
     </div>
   </div>
     <button type="button" class="dt rv" data-d="f5" aria-haspopup="dialog"><span>Подробнее</span><span class="meta">шаги, кадры, как устроено</span><i aria-hidden="true"></i></button>
+  <a class="up rv" href="#formats">К&nbsp;списку форматов ↑</a>
 </section>
 
 <section class="eq" id="equipment" data-nav="Приборы">
@@ -529,7 +547,7 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
   </div>
 </section>
 
-<section class="ld" id="team" data-nav="Команда">
+<section class="ld lt" id="team" data-nav="Команда">
   <div class="ld-g">
     <div class="ld-im"><div class="ph px rm"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/leader.jpg" alt="Андриан Мельников, основатель Центра искусств Москва" loading="lazy"></div></div>
     <div class="ld-t">
@@ -545,6 +563,12 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
     </div>
   </div>
   <div class="ld-w"><div class="ph px rm"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/leader_wide.jpg" alt="Андриан Мельников с командой научного проекта Центра" loading="lazy"></div></div>
+  <div class="pj rv">
+    <span class="meta">Проект Андриана Мельникова</span>
+    <h3>«Путь к&nbsp;природе ума»</h3>
+    <p class="txt">Цикл документальных фильмов основателя Центра Андриана Мельникова. Учёные и&nbsp;наставники созерцательных традиций говорят в&nbsp;нём о&nbsp;природе сознания. Одна из&nbsp;частей цикла записана в&nbsp;Центре. Константин Анохин, Александр Каплан и&nbsp;Татьяна Черниговская участвовали в&nbsp;беседах цикла.</p>
+    <a class="more" href="https://nalanda.news/2024/04/21/path-to-the-nature-of-mind.html" target="_blank" rel="noopener">Смотреть цикл</a>
+  </div>
 </section>
 
 <section class="sc" id="scientists" data-nav="Учёные">
@@ -557,15 +581,9 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
     <article class="pc rv t1"><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/PH_anokhin.jpg" alt="Константин Анохин" loading="lazy"></div></div><h3>Константин Анохин</h3><p class="meta">Академик РАН, директор Института перспективных исследований мозга МГУ</p><p>Исследует, как мозг создаёт память и&nbsp;сознание. Автор теории когнитома: она описывает, как из&nbsp;работы нейронов складывается опыт человека</p><a class="more" href="https://nalanda.news/2024/07/24/osnova-put-k-prirode-uma-chast-ii.html" target="_blank" rel="noopener">«Основа», часть II</a><span class="fine">Фото: «Прямая речь»</span></article>
     <article class="pc rv t2"><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/PH_chernigovskaya.jpg" alt="Татьяна Черниговская" loading="lazy"></div></div><h3>Татьяна Черниговская</h3><p class="meta">Доктор биологических наук, профессор СПбГУ, директор Института когнитивных исследований СПбГУ</p><p>Исследует, как мозг работает с&nbsp;языком и&nbsp;как устроено сознание. Много лет рассказывает о&nbsp;науке о&nbsp;мозге широкой аудитории</p><a class="more" href="https://artesliberales.spbu.ru/contacts-ru/chernigovskaya" target="_blank" rel="noopener">Страница в&nbsp;СПбГУ</a></article>
   </div>
-  <div class="pj rv">
-    <span class="meta">Проект Центра</span>
-    <h3>«Путь к&nbsp;природе ума»</h3>
-    <p class="txt">Цикл документальных фильмов основателя Центра Андриана Мельникова. Учёные и&nbsp;наставники созерцательных традиций говорят в&nbsp;нём о&nbsp;природе сознания. Одна из&nbsp;частей цикла записана в&nbsp;Центре. Константин Анохин, Александр Каплан и&nbsp;Татьяна Черниговская участвовали в&nbsp;беседах цикла.</p>
-    <a class="more" href="https://nalanda.news/2024/04/21/path-to-the-nature-of-mind.html" target="_blank" rel="noopener">Смотреть цикл</a>
-  </div>
 </section>
 
-<section class="sci" id="science" data-nav="Наука">
+<section class="sci lt" id="science" data-nav="Наука">
   <div class="sci-h">
     <h2 class="h2 sp">Что мы измеряем <em>и&nbsp;как считаем</em></h2>
     <p class="sub rv t1">Для тех, кому интересно, как это устроено</p>
@@ -592,22 +610,7 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
       </div>
       <p class="fine rv">Опыты лаборатории не&nbsp;медицинская диагностика и&nbsp;не&nbsp;лечение</p>
     </div>
-  </div>
-</section>
-<section class="vs" id="visit" data-nav="Как добраться">
-  <div class="vs-g">
-    <figure class="vs-im rm"><div class="ph px"><img src="https://static.tildacdn.com/tild3463-3966-4436-b965-353531633634/IMG_5505.jpg" alt="Вход в Центр Искусств Москва с Соймоновского проезда" loading="lazy"></div><figcaption><b>ул. Волхонка,&nbsp;15</b>Вход со&nbsp;стороны Соймоновского проезда</figcaption></figure>
-    <div class="vs-p">
-      <h2 class="h2 sp">Москва, Волхонка,&nbsp;15</h2>
-      <p class="sub rv t1">Территория искусства в&nbsp;5 минутах от&nbsp;Кремля</p>
-      <ul class="tk rv t2"><li><span>Взрослые</span><b>700 ₽</b></li><li><span>Школьники, студенты очной формы, пенсионеры</span><b>400 ₽</b></li></ul>
-      <div class="vs-l rv t3">
-        <div><span class="meta">Часы работы</span><p>Вторник, суббота и&nbsp;воскресенье, 12:00–18:00</p><p class="note">Касса закрывается в&nbsp;17:30</p></div>
-                <div><span class="meta">Справочный центр</span><a href="tel:+74959899561">+7 (495) 989 95 61</a></div>
-        <div><span class="meta">Почта</span><a href="mailto:info@artcentre.moscow">info@artcentre.moscow</a></div>
-      </div>
-      <div class="acts rv t3"><a class="btn fill" href="https://russpass.ru/event/65fc3380fd44c00f4dfc031f?date=2026-12-13" target="_blank" rel="noopener">Купить билет</a><a class="btn" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%92%D0%BE%D0%BB%D1%85%D0%BE%D0%BD%D0%BA%D0%B0%2C%2015" target="_blank" rel="noopener">Построить маршрут</a></div>
-    </div>
+    <figure class="rq-im"><div class="ph px rm"><img src="https://static.tildacdn.com/tild3463-3966-4436-b965-353531633634/IMG_5505.jpg" alt="Вход в Центр Искусств Москва со стороны Соймоновского проезда" loading="lazy"></div><figcaption>Вход со&nbsp;стороны Соймоновского проезда</figcaption></figure>
   </div>
 </section>
 </main>
@@ -926,6 +929,12 @@ D.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.conta
 /* якоря на карточках форматов: плавный переход с учётом шапки */
 $$('a[href^="#f"]').forEach(function(a){a.addEventListener('click',function(e){var t=D.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();var y=t.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(D.documentElement).getPropertyValue('--hdr'))||64);scrollTo({top:y,behavior:calm?'auto':'smooth'});history.replaceState(null,'',a.getAttribute('href'))})});
 
+/* видео на первом экране */
+$$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('section'),v=D.createElement('video');
+ v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.autoplay=true;v.preload='auto';
+ v.addEventListener('playing',function(){sec.classList.add('live')});v.addEventListener('error',function(){v.remove()});v.src=p.getAttribute('data-video');p.appendChild(v);
+ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)v.play().catch(function(){});else v.pause()})},{rootMargin:'200px 0px'}).observe(sec)});
+
 /* параллакс */
 var pxs=$$('.px').map(function(p){return {el:p,img:p.querySelector('img'),z:1.12,on:false}});
 var pio=new IntersectionObserver(function(es){es.forEach(function(e){e.target._px.on=e.isIntersecting})},{rootMargin:'80px 0px'});
@@ -994,9 +1003,9 @@ function Fluid(canvas,host,o){
 (function(){var box=D.getElementById('mark'),c=D.getElementById('markC'),lp=D.querySelector('#markLogo path');if(!box||!lp)return;
  var P2=new Path2D(lp.getAttribute('d')),mc=D.createElement('canvas'),mx=mc.getContext('2d');
  function fit(){var f=D.getElementById('footer'),used=f.querySelector('.fg').offsetHeight+f.querySelector('.legal').offsetHeight+parseFloat(getComputedStyle(box).marginTop)+24;box.style.setProperty('--mh',Math.round(Math.max(120,Math.min(box.clientWidth*293/(TX+wordW())*1.06,innerHeight-used)))+'px')}
- var WORDS=['ЦЕНТР ИСКУССТВ','МОСКВА','НЕЙРОЛАБОРАТОРИЯ'],BL=[98,174,250],FS=76,TX=367;function wordW(){mx.setTransform(1,0,0,1,0,0);mx.font='400 '+FS+'px Cygre, Helvetica Neue, Arial, sans-serif';try{mx.letterSpacing=(FS*.07)+'px'}catch(e){}var m=0;WORDS.forEach(function(w){m=Math.max(m,mx.measureText(w).width)});return m}
+ var WORDS=['НЕЙРО-','ЛАБОРАТОРИЯ'],FS=118,TX=367;function wordW(){mx.setTransform(1,0,0,1,0,0);mx.font='400 '+FS+'px Cygre, Helvetica Neue, Arial, sans-serif';try{mx.letterSpacing=(FS*.07)+'px'}catch(e){}var m=0;WORDS.forEach(function(w){m=Math.max(m,mx.measureText(w).width)});return m}
  function drawMask(w,h){mc.width=w;mc.height=h;var LW=TX+wordW();mx.setTransform(1,0,0,1,0,0);mx.clearRect(0,0,w,h);var k=Math.min(w/LW,h*.95/293);mx.setTransform(k,0,0,k,(w-LW*k)/2,(h-293*k)/2);mx.fillStyle='#fff';mx.fill(P2,'evenodd');
-  mx.font='400 '+FS+'px Cygre, Helvetica Neue, Arial, sans-serif';try{mx.letterSpacing=(FS*.07)+'px'}catch(e){}mx.textBaseline='alphabetic';WORDS.forEach(function(w,i){mx.fillText(w,TX,BL[i])});return mc}
+  mx.font='400 '+FS+'px Cygre, Helvetica Neue, Arial, sans-serif';try{mx.letterSpacing=(FS*.07)+'px'}catch(e){}mx.textBaseline='alphabetic';mx.fillText(WORDS[0],TX,128);mx.fillText(WORDS[1],TX,250);return mc}
  fit();var fx=null;
  if(!calm){try{fx=Fluid(c,box,{drawMask:drawMask,bg:[20/255,17/255,16/255],sim:64,dye:256,radius:.55,force:4600,amt:.75,autoAmt:.5,dyeDis:.5,velDis:.45,curl:30})}catch(e){fx=null}}
  if(!fx){var c2=D.createElement('canvas');c.replaceWith(c2);c=c2;var x=c.getContext('2d');var st=function(){c.width=box.clientWidth*2;c.height=box.clientHeight*2;x.clearRect(0,0,c.width,c.height);x.globalAlpha=.2;x.drawImage(drawMask(c.width,c.height),0,0)};st();addEventListener('resize',function(){fit();st()})}

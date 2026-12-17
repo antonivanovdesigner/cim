@@ -55,6 +55,12 @@ D.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.conta
 /* якоря на карточках форматов: плавный переход с учётом шапки */
 $$('a[href^="#f"]').forEach(function(a){a.addEventListener('click',function(e){var t=D.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();var y=t.getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(D.documentElement).getPropertyValue('--hdr'))||64);scrollTo({top:y,behavior:calm?'auto':'smooth'});history.replaceState(null,'',a.getAttribute('href'))})});
 
+/* видео на первом экране */
+$$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('section'),v=D.createElement('video');
+ v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.autoplay=true;v.preload='auto';
+ v.addEventListener('playing',function(){sec.classList.add('live')});v.addEventListener('error',function(){v.remove()});v.src=p.getAttribute('data-video');p.appendChild(v);
+ new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)v.play().catch(function(){});else v.pause()})},{rootMargin:'200px 0px'}).observe(sec)});
+
 /* параллакс */
 var pxs=$$('.px').map(function(p){return {el:p,img:p.querySelector('img'),z:1.12,on:false}});
 var pio=new IntersectionObserver(function(es){es.forEach(function(e){e.target._px.on=e.isIntersecting})},{rootMargin:'80px 0px'});

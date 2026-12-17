@@ -21,12 +21,9 @@ footer = must(footer, '<span>2009 – 2026 © Центр Искусств Мос
 footer = must(footer, '<span>Политика конфиденциальности · Пользовательское соглашение</span>', '<span>Политика конфиденциальности</span><span>Пользовательское соглашение</span>')
 footer = must(footer, '<span class="sr">Центр Искусств Москва</span>', '<span class="sr">Центр Искусств Москва, Нейролаборатория</span>')
 assert 'href="#"' not in footer
-# логотип в футере: третья строка «Нейролаборатория»
+# логотип в футере: две строки «НЕЙРО-» и «ЛАБОРАТОРИЯ» вместо «ЦЕНТР ИСКУССТВ МОСКВА»
 fluid = L(351, 426)
-fluid = must(fluid, "var WORDS=['ЦЕНТР ИСКУССТВ','МОСКВА'],FS=118,TX=367;",
-             "var WORDS=['ЦЕНТР ИСКУССТВ','МОСКВА','НЕЙРОЛАБОРАТОРИЯ'],BL=[98,174,250],FS=76,TX=367;")
-fluid = must(fluid, "mx.fillText(WORDS[0],TX,128);mx.fillText(WORDS[1],TX,250);",
-             "WORDS.forEach(function(w,i){mx.fillText(w,TX,BL[i])});")
+fluid = must(fluid, "var WORDS=['ЦЕНТР ИСКУССТВ','МОСКВА'],", "var WORDS=['НЕЙРО-','ЛАБОРАТОРИЯ'],")
 css = base + '\n' + foot_css + '\n' + src('page.css')
 js = src('page-a.js') + fluid + '\n' + src('page-z.js')
 M = 'https://5.181.156.100.sslip.io/neuro/lab/media'
