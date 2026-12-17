@@ -102,7 +102,7 @@ details[open]>summary i::after{transform:rotate(0)}
 .eq-h .h2{grid-column:1/7;max-width:18ch}
 .eq-h .sub{grid-column:8/13;max-width:46ch}
 .eq-g{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap) clamp(24px,4vw,72px);align-items:start}
-.eq-c .im{aspect-ratio:16/9;background:#2a2321;margin-bottom:clamp(20px,2vw,28px)}
+.eq-c .im{aspect-ratio:720/315;background:#2a2321;margin-bottom:clamp(20px,2vw,28px)}
 .eq-c.lo{margin-top:clamp(60px,8vw,140px)}
 .eq-c .meta{display:block;margin-bottom:10px;max-width:46ch}
 .eq-c .txt{margin-top:16px;max-width:520px}
