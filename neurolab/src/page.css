@@ -491,3 +491,12 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
  .ld-w{aspect-ratio:4/3}
  .prow{padding:28px 0}
 }
+
+/* ===== правки: затемнение, отступ, фокус в списке вопросов ===== */
+#contact{padding-top:clamp(140px,13vw,220px)}
+.faq .ac{opacity:.42;transition:opacity .5s var(--ease)}
+.faq .ac.on,.faq .ac:has([aria-expanded=true]){opacity:1}
+@media (max-width:820px){
+ #contact{padding-top:120px}
+ .card::before{background:linear-gradient(to top,rgba(14,11,10,.94) 0%,rgba(14,11,10,.82) 42%,rgba(14,11,10,.35) 72%,rgba(14,11,10,.1) 100%)}
+}
