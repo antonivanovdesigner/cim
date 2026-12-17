@@ -67,3 +67,33 @@ pxs.forEach(function(p){p.el._px=p;pio.observe(p.el)});
 function parFx(){if(calm)return;var vh=innerHeight;pxs.forEach(function(p){if(!p.on)return;var r=p.el.getBoundingClientRect(),c=(r.top+r.height/2-vh/2)/vh;p.img.style.transform='translate3d(0,'+(c*-5).toFixed(2)+'%,0) scale('+p.z+')'})}
 /* блок «Как договориться» на экране: прячем нижнюю кнопку шапки */
 (function(){var r=D.getElementById('contact');if(!r)return;new IntersectionObserver(function(es){D.documentElement.classList.toggle('rq-in',es[0].isIntersecting)},{threshold:.15}).observe(r)})();
+
+/* стопка карточек форматов */
+var cards=$$('.card').map(function(el){return {el:el,img:el.querySelector('.ph img'),ct:el.querySelector('.ct'),bar:el.querySelector('.bar i'),sh:el.querySelector('.shade'),top:84,h:0}});
+function measure(){var hdr=parseFloat(getComputedStyle(D.documentElement).getPropertyValue('--hdr'))||84;if(innerWidth<=820)hdr=64;cards.forEach(function(c){c.top=hdr;c.h=c.el.offsetHeight})}
+var stackOn=false;
+function stackFx(){if(calm||!stackOn||!cards.length)return;var vh=innerHeight,tops=cards.map(function(c){return c.el.getBoundingClientRect().top});
+ cards.forEach(function(c,i){var e=clamp(1-(tops[i]-c.top)/(vh*.85),0,1);e=1-Math.pow(1-e,3);var k=i<cards.length-1?clamp((c.h-(tops[i+1]-tops[i]))/c.h,0,1):0;
+  c.img.style.transform='scale('+(1.2-0.14*e-0.04*k).toFixed(4)+')';
+  c.ct.style.opacity=clamp(e*1.6-.6-k,0,1).toFixed(3);c.ct.style.transform='translate3d(0,'+((1-e)*60).toFixed(1)+'px,0)';
+  c.bar.style.transform='scaleX('+e.toFixed(3)+')';c.sh.style.opacity=(k*.8).toFixed(3)})}
+if(D.querySelector('.stack')){new IntersectionObserver(function(es){stackOn=es[0].isIntersecting;if(stackOn)onScroll()},{rootMargin:'100px 0px'}).observe(D.querySelector('.stack'))}
+addEventListener('resize',measure);measure();
+
+/* курсор «Смотреть» */
+(function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches||calm)return;var cur=D.getElementById('cur'),x=0,y=0,tx=0,ty=0,raf=0,inside=false;if(!cur)return;
+ function loop(){x+=(tx-x)*.45;y+=(ty-y)*.45;cur.style.transform='translate3d('+x+'px,'+y+'px,0)';raf=(Math.abs(tx-x)+Math.abs(ty-y)>.3)?requestAnimationFrame(loop):0}
+ function set(e){tx=e.clientX;ty=e.clientY;if(!raf)raf=requestAnimationFrame(loop)}
+ $$('.lnk').forEach(function(a){
+  a.addEventListener('pointerenter',function(e){inside=true;x=tx=e.clientX;y=ty=e.clientY;cur.style.transform='translate3d('+x+'px,'+y+'px,0)';cur.classList.add('on')});
+  a.addEventListener('pointermove',set,{passive:true});
+  a.addEventListener('pointerleave',function(){inside=false;cur.classList.remove('on')})});
+ addEventListener('scroll',function(){if(!inside)return;var el=D.elementFromPoint(tx,ty);if(!el||!el.closest('.lnk')){inside=false;cur.classList.remove('on')}},{passive:true});
+})();
+
+/* вопросы и ответы: раскрываются на месте */
+$$('.ac-h').forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',o?'false':'true')})});
+
+/* форма: в прототипе только показывает благодарность */
+(function(){var f=D.getElementById('reqForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
+ var n=f.elements.name.value.trim(),p=D.getElementById('thx');if(n)p.textContent='Благодарим, '+n+'. Мы свяжемся с вами, чтобы обсудить вашу идею.';D.getElementById('formWrap').classList.add('done')})})();
