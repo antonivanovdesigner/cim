@@ -97,3 +97,6 @@ $$('.ac-h').forEach(function(b){b.addEventListener('click',function(){var o=b.ge
 /* форма: в прототипе только показывает благодарность */
 (function(){var f=D.getElementById('reqForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();
  var n=f.elements.name.value.trim(),p=D.getElementById('thx');if(n)p.textContent='Благодарим, '+n+'. Мы свяжемся с вами, чтобы обсудить вашу идею.';D.getElementById('formWrap').classList.add('done')})})();
+
+/* руководитель: читать полностью */
+(function(){var b=D.getElementById('ldb'),m=D.getElementById('ldm');if(!b)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.firstChild.textContent=o?'Свернуть':'Читать полностью'})})();
