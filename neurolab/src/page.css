@@ -17,8 +17,9 @@ h3{font-weight:300;font-size:clamp(24px,1.9vw,32px);line-height:1.1;letter-spaci
 .hero .cap{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(40px,7vh,84px);display:flex;flex-direction:column;align-items:flex-start}
 .hero .meta{color:var(--c2);margin-bottom:clamp(12px,1.2vw,20px)}
 .hero .mk{font-weight:300;font-size:clamp(56px,7.6vw,136px);line-height:.9;letter-spacing:-.045em;margin-left:-.05em;text-shadow:0 2px 30px rgba(0,0,0,.3)}
-.hero .side{max-width:600px;margin-top:clamp(20px,2vw,32px)}
-.hero .lead{font-size:clamp(19px,1.5vw,25px);line-height:1.3;letter-spacing:-.012em;color:var(--cream);text-shadow:0 2px 20px rgba(0,0,0,.45)}
+.hero .side{max-width:min(980px,72vw);margin-top:clamp(20px,2vw,32px)}
+.hero .mk .w{padding-bottom:.24em;margin-bottom:-.24em}
+.hero .lead{font-size:clamp(19px,1.7vw,28px);line-height:1.3;letter-spacing:-.012em;color:var(--cream);text-shadow:0 2px 20px rgba(0,0,0,.45)}
 .hero .acts{margin-top:clamp(22px,2.4vw,34px)}
 
 /* 2. форматы: лента карточек */
@@ -57,8 +58,7 @@ h3{font-weight:300;font-size:clamp(24px,1.9vw,32px);line-height:1.1;letter-spaci
 .ev-c p{margin-top:10px;font-size:14px;line-height:1.55;color:var(--c2);max-width:34ch}
 
 /* 4. форматы подробно */
-.fm{padding-top:calc(var(--sec) * .75);padding-bottom:calc(var(--sec) * .75)}
-.fm+.fm{border-top:1px solid var(--line)}
+.fm{padding-top:var(--sec);padding-bottom:var(--sec)}
 .fm-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:center}
 .fm-m{grid-column:1/8;position:relative;overflow:hidden;aspect-ratio:16/11;background:#2a2321}
 .fm-m.sq{grid-column:2/8;aspect-ratio:1/1}
@@ -68,8 +68,8 @@ h3{font-weight:300;font-size:clamp(24px,1.9vw,32px);line-height:1.1;letter-spaci
 .fm.rev .fm-t{grid-column:1/5;order:1}
 .fm-t .meta{display:block;margin-bottom:14px}
 .fm-t .h2{max-width:14ch}
-.fm-t .sub{margin-top:14px}
-.fm-t .txt{margin-top:clamp(18px,1.8vw,26px)}
+.fm-t .txt{margin-top:clamp(16px,1.6vw,24px)}
+.fm-t .h2{margin-bottom:0}
 .fx{margin:clamp(22px,2.2vw,32px) 0 0;max-width:460px}
 .fx>div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
 .fx dt{color:var(--c3)}
@@ -78,7 +78,7 @@ h3{font-weight:300;font-size:clamp(24px,1.9vw,32px);line-height:1.1;letter-spaci
 
 /* «Подробнее» открывает боковую шторку */
 .dt,.ab{display:flex;align-items:center;width:100%;gap:20px;background:none;border:0;border-top:1px solid var(--line);color:var(--cream);font:inherit;text-align:left;cursor:pointer}
-.dt i,.ab i{position:relative;flex:none;width:44px;height:44px;border:1px solid rgba(243,237,228,.4);border-radius:50%;transition:background .5s var(--ease),border-color .5s var(--ease),color .5s}
+.ab i{position:relative;flex:none;width:44px;height:44px;border:1px solid rgba(243,237,228,.4);border-radius:50%;transition:background .5s var(--ease),border-color .5s var(--ease),color .5s}
 .dt i::before,.dt i::after,.ab i::before,.ab i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1px;margin-left:-7px;background:currentColor}
 .dt i::after,.ab i::after{transform:rotate(90deg)}
 .dt{margin-top:clamp(36px,3.6vw,56px);border-bottom:1px solid var(--line);padding:18px 0;font-size:clamp(17px,1.3vw,21px);font-weight:300}
@@ -86,15 +86,18 @@ h3{font-weight:300;font-size:clamp(24px,1.9vw,32px);line-height:1.1;letter-spaci
 .dt:focus-visible,.ab:focus-visible{outline:1px solid var(--cream);outline-offset:4px}
 
 /* 5. приборы */
-.eq-h{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);margin-bottom:clamp(36px,4vw,64px);align-items:end}
+.eq-h{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);margin-bottom:clamp(36px,4vw,64px);align-items:start}
 .eq-h .h2{grid-column:1/7;max-width:18ch}
-.eq-h .sub{grid-column:8/13;max-width:46ch}
-.eq-g{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap) clamp(24px,4vw,72px);align-items:start}
-.eq-c .im{aspect-ratio:720/315;background:#2a2321;margin-bottom:clamp(20px,2vw,28px)}
-.eq-c.lo{margin-top:clamp(60px,8vw,140px)}
-.eq-c .meta{display:block;margin-bottom:10px;max-width:46ch}
-.eq-c .txt{margin-top:16px;max-width:520px}
-.eq-c .more{margin-top:22px}
+.eq-h .sub{grid-column:8/13;max-width:46ch;margin-top:.6em}
+.eq-g{display:flex;flex-direction:column;gap:clamp(40px,5vw,80px)}
+.eq-c{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:center}
+.eq-c .im{grid-column:1/7;aspect-ratio:720/315;background:#2a2321}
+.eq-t{grid-column:8/13}
+.eq-c:nth-child(even) .im{grid-column:7/13;order:2}
+.eq-c:nth-child(even) .eq-t{grid-column:1/6;order:1}
+.eq-t .meta{display:block;margin-bottom:10px;max-width:46ch}
+.eq-t .txt{margin-top:14px;max-width:46ch}
+.eq-t .dtb{margin-top:clamp(20px,2vw,28px)}
 
 /* 6. руководитель */
 .ld-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:center}
@@ -128,10 +131,12 @@ h3{font-weight:300;font-size:clamp(24px,1.9vw,32px);line-height:1.1;letter-spaci
 .sci-h .h2{max-width:12ch}
 .sci-h .sub{margin-top:16px}
 .acc{grid-column:6/13;border-bottom:1px solid var(--line)}
-.ab{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 20px;padding:22px 0}
+.ab{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 20px;padding:24px 0;transition:padding .6s var(--ease)}
 .ab h3{font-size:clamp(20px,1.6vw,27px);line-height:1.15}
 .ab .meta{grid-column:1;grid-row:2}
-.ab i{grid-column:2;grid-row:1/3}
+.ab i{grid-column:2;grid-row:1/3;display:grid;place-items:center}
+.ab i::before,.ab i::after,.btn.dtb svg{transition:transform .6s var(--ease)}
+.ab i::before,.ab i::after{content:none}
 
 /* шторка */
 .dr{position:fixed;inset:0;z-index:1200;visibility:hidden;pointer-events:none;transition:visibility 0s .8s}
@@ -174,15 +179,15 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 
 /* 9. как договориться */
 .rq-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
-.rq-p{grid-column:1/7;display:flex;flex-direction:column;justify-content:center}
-.rq-im{grid-column:8/13;position:relative;overflow:hidden;margin:0;min-height:520px;background:#2a2321}
+.rq-p{grid-column:8/13;display:flex;flex-direction:column;justify-content:center}
+.rq-im{grid-column:1/7;position:relative;overflow:hidden;margin:0;min-height:min(78svh,700px);background:#2a2321}
 .rq-im::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,9,8,.82),rgba(12,9,8,0) 42%);pointer-events:none}
 .rq-im figcaption{position:absolute;z-index:2;left:clamp(20px,2vw,32px);right:clamp(20px,2vw,32px);bottom:clamp(20px,2vw,32px);font-size:14px;line-height:1.5;color:#f3ede4}
 .rq-im .ph>img{object-position:42% 50%}
 .rq-p .h2{max-width:17ch}
 .rq-p .sub{margin-top:18px;max-width:44ch}
 .rq-p .acts{margin-top:clamp(24px,2.6vw,38px)}
-.rq-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin-top:clamp(32px,3.4vw,56px);padding-top:clamp(20px,2vw,28px);border-top:1px solid var(--line)}
+.rq-c{margin-top:clamp(28px,3vw,44px);font-size:14px;color:var(--c2)}
 .rq-c .meta{display:block;margin-bottom:6px}
 .rq-c .nm{display:block;color:var(--cream);margin-bottom:2px}
 .rq-c a,.rq-c span:not(.meta):not(.nm){display:block;font-size:14px;color:var(--c2);transition:color .4s}
@@ -280,8 +285,7 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
 .no b{font-weight:500;color:var(--cream)}
 .up{display:inline-block;margin-top:clamp(20px,2vw,28px);padding-bottom:5px;font-size:13px;color:var(--c2);border-bottom:1px solid currentColor;transition:color .4s}
 .up:hover{color:var(--cream)}
-.fm{scroll-margin-top:var(--hdr);padding-top:var(--sec);padding-bottom:var(--sec)}
-.fm+.fm{border-top:0}
+.fm{scroll-margin-top:var(--hdr)}
 
 /* светлые блоки: переопределяем токены, чтобы всё внутри перекрасилось само */
 .lt{background:#ece5da;color:#1c1715;--ink:#ece5da;--cream:#1c1715;--c2:rgba(28,23,21,.8);--c3:rgba(28,23,21,.62);--line:rgba(28,23,21,.16)}
@@ -293,4 +297,46 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
 .pn{background:var(--panel)}
 
 /* проект «Путь к природе ума» внутри блока руководителя */
-.ld .pj{margin-top:clamp(48px,5vw,80px)}
+
+/* кнопка открытия шторки */
+.btn.dtb{gap:14px;height:48px;padding:0 24px 0 28px}
+.btn.dtb svg{flex:none}
+@media (hover:hover){.btn.dtb:hover svg,.ab:hover i svg{transform:translateX(4px)}}
+
+/* вводный заголовок форматов по центру экрана */
+.fh{min-height:64svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.fh .h2{max-width:16ch}
+.fh .sub{margin-top:20px;max-width:34ch}
+
+/* руководитель: ссылка на цикл в тексте */
+.ld .ld-a{display:inline-block;margin-top:clamp(20px,2vw,28px)}
+.ld-g{align-items:start}
+
+/* как договориться: фото слева, контент справа, адрес на фото */
+.rq-g{align-items:stretch}
+.rq-im figcaption b{display:block;font-weight:300;font-size:clamp(30px,3.2vw,54px);line-height:1.05;letter-spacing:-.025em;color:#f3ede4}
+.rq-im figcaption span{display:block;margin-top:12px;font-size:13px;color:rgba(243,237,228,.55)}
+.rq-c a{display:inline;color:var(--cream)}
+.rq-p .fine{margin-top:clamp(20px,2vw,28px)}
+
+/* шторка: плавное появление содержимого */
+.dr.open .dr-c>*{animation:drin .9s var(--ease) both}
+.dr.open .dr-c>*:nth-child(2){animation-delay:.08s}.dr.open .dr-c>*:nth-child(3){animation-delay:.16s}.dr.open .dr-c>*:nth-child(4){animation-delay:.24s}.dr.open .dr-c>*:nth-child(n+5){animation-delay:.3s}
+@keyframes drin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.dr-c .lead2{font-size:17px;line-height:1.55;color:var(--c2);font-weight:300}
+.dr-c .dt-b{gap:clamp(36px,4vw,52px)}
+.dr-c .dt-i .txt{font-size:15px}
+.dr-c .st ul{counter-reset:st;margin-top:4px}
+.dr-c .st li{counter-increment:st;position:relative;padding:16px 0 16px 44px;border-top:1px solid var(--line)}
+.dr-c .st li::before{content:counter(st);position:absolute;left:0;top:14px;font-weight:300;font-size:22px;line-height:1.1;color:var(--c3)}
+.dr-c .st li b{display:block;margin-bottom:4px;font-size:16px}
+.dr-c .lk{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:clamp(24px,3vw,44px);gap:12px;margin:0 calc(-1 * clamp(24px,3vw,44px));padding:0 clamp(24px,3vw,44px);scrollbar-width:none}
+.dr-c .lk::-webkit-scrollbar{display:none}
+.dr-c .lk figure{flex:none;width:78%;scroll-snap-align:start}
+.dr-c .lk figcaption{font-size:13px;color:var(--c3)}
+.dr-c .lk .meta{display:none}
+.dr-c .ns h3{font-size:clamp(19px,1.4vw,22px)}
+.dr-c .fx{margin-top:clamp(24px,2.6vw,36px)}
+.dr-c .fx>div{grid-template-columns:110px 1fr;font-size:14px}
+.dr-c .more{margin-top:24px;display:inline-block}
+.fm-t .dtb{margin-top:clamp(28px,2.8vw,40px)}
