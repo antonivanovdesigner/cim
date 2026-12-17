@@ -339,3 +339,39 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
 .rq-im::after{display:block;background:linear-gradient(to top,rgba(10,8,7,.78),rgba(10,8,7,0) 48%)}
 @media (max-width:1000px){.sci-h .h2{white-space:normal}.ld-im{position:relative;top:0;grid-column:1/-1}.ld-t{grid-column:1/-1}.rq-im{position:relative;top:0;height:auto;aspect-ratio:16/10}}
 @media (max-width:820px){.rq-im{aspect-ratio:6/5}.ld-w{aspect-ratio:4/3}.dx-b{padding-top:88px}.dr-x button{width:48px;height:48px}}
+
+/* ===== седьмая порция ===== */
+.hero .acts{margin-top:clamp(40px,4.2vw,64px)}
+.card{top:0;height:100svh;margin-bottom:0;scroll-margin-top:0}
+.eq .head .h2{font-size:clamp(26px,2.6vw,44px);max-width:34ch;line-height:1.15}
+/* команда: единая сетка */
+.ld-im{grid-column:1/6}
+.ld-t{grid-column:7/13}
+.ld-im img,.pc .im img,.ld-w img{filter:grayscale(1)}
+.ld{padding-bottom:var(--sec)}
+.sc{padding-top:0}
+.sc .head{margin-bottom:clamp(32px,3.4vw,52px)}
+.sc-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);max-width:none;align-items:start}
+.pc .im{aspect-ratio:4/5;margin-bottom:0}
+.pc h3{margin-top:18px;font-size:clamp(24px,2vw,32px)}
+.pc .meta{margin-top:8px;font-size:13px;line-height:1.5;color:var(--c3)}
+.pc-b{margin-top:18px;min-width:150px}
+.pc-m{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--io)}
+.pc-m.open{grid-template-rows:1fr}
+.pc-m>div{overflow:hidden}
+.pc-i{padding-top:18px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.pc-i p{font-size:14px;line-height:1.6;color:var(--c2);margin:0}
+.pc-i .more{margin:4px 0 0}
+.sc .ld-w{margin-top:clamp(64px,7vw,120px)}
+.ld-w::after{background:rgba(14,11,10,.55)}
+/* вопросы: узкий ответ */
+.ac-c{margin-left:33.333%;padding-right:48px}
+/* тёмные блоки в конце */
+#science,#contact{background:#0f0b0a}
+#contact .fld input,#contact .fld textarea{color:#f3ede4}
+#reqForm .btn{justify-self:start;height:52px;padding:0 36px;margin-top:10px}
+@media (max-width:820px){
+ .sc-g{display:flex}
+ .ac-c{margin-left:0;padding-right:0}
+ .card{height:100svh}
+}

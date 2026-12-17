@@ -72,7 +72,7 @@ function parFx(){if(calm)return;var vh=innerHeight;pxs.forEach(function(p){if(!p
 
 /* стопка карточек форматов */
 var cards=$$('.card').map(function(el){return {el:el,img:el.querySelector('.ph img'),ct:el.querySelector('.ct'),bar:el.querySelector('.bar i'),sh:el.querySelector('.shade'),top:84,h:0}});
-function measure(){var hdr=parseFloat(getComputedStyle(D.documentElement).getPropertyValue('--hdr'))||84;if(innerWidth<=820)hdr=64;cards.forEach(function(c){c.top=hdr;c.h=c.el.offsetHeight})}
+function measure(){var hdr=parseFloat(getComputedStyle(D.documentElement).getPropertyValue('--hdr'))||84;hdr=0;cards.forEach(function(c){c.top=hdr;c.h=c.el.offsetHeight})}
 var stackOn=false;
 function stackFx(){if(calm||!stackOn||!cards.length)return;var vh=innerHeight,tops=cards.map(function(c){return c.el.getBoundingClientRect().top});
  cards.forEach(function(c,i){var e=clamp(1-(tops[i]-c.top)/(vh*.85),0,1);e=1-Math.pow(1-e,3);var k=i<cards.length-1?clamp((c.h-(tops[i+1]-tops[i]))/c.h,0,1):0;
@@ -101,6 +101,9 @@ $$('.ac-h').forEach(function(b){b.addEventListener('click',function(){var o=b.ge
  var n=f.elements.name.value.trim(),p=D.getElementById('thx');if(n)p.textContent='Благодарим, '+n+'. Мы свяжемся с вами, чтобы обсудить вашу идею.';D.getElementById('formWrap').classList.add('done')})})();
 
 (function(){var b=D.getElementById('ldb'),m=D.getElementById('ldm');if(!b)return;b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');b.firstChild.textContent=o?'Свернуть':'Читать полностью'})})();
+
+/* консультанты: раскрытие */
+$$('.pc-b').forEach(function(b){b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',o?'false':'true');b.nextElementSibling.classList.toggle('open',!o)})});
 /* ===== Жидкость в футере (WebGL2) ===== */
 function Fluid(canvas,host,o){
  var gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false});
