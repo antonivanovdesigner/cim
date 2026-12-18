@@ -572,6 +572,18 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
 .prow .th{grid-column:11/13}
 @media (max-width:820px){.prow p{grid-column:1/-1}.hero .acts .btn{width:100%}}
 
+/* ===== подсказка «листайте» у консультантов (мобильная) ===== */
+.sc-h{display:none}
+@media (max-width:820px){
+ .sc-h{display:flex;align-items:center;gap:16px;margin-top:26px;padding:0 var(--pad)}
+ .sc-t{flex:1;height:2px;background:rgba(243,237,228,.18);position:relative;overflow:hidden}
+ .sc-t i{position:absolute;left:0;top:0;height:100%;width:34%;background:var(--cream);transform:translateX(0)}
+ .sc-w{flex:none;font-size:13px;color:var(--c3);animation:scw 1.8s ease-in-out infinite}
+ .sc-w::after{content:" \2192"}
+ .sc-h.used .sc-w{animation:none;opacity:.5}
+}
+@keyframes scw{0%,100%{transform:none}50%{transform:translateX(6px)}}
+
 </style>
 <main id="top" data-cim-page data-label="Нейролаборатория" data-cta-text="Обсудить визит" data-cta-href="#contact">
 <section class="hero" id="hero">
@@ -632,10 +644,11 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
     <h2 class="h2 sp">Консультанты<br>научных проектов Центра</h2>
   </div>
   <div class="sc-g">
+    <article class="pc rv"><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/PH_chernigovskaya.jpg" alt="Татьяна Черниговская" loading="lazy"></div></div><div class="pc-r"><h3>Татьяна Черниговская</h3><button type="button" class="pc-i-b" aria-label="О Татьяна Черниговская" aria-expanded="false" aria-controls="pc3">i</button></div><p class="meta">Доктор биологических наук, профессор СПбГУ, директор Института когнитивных исследований СПбГУ</p><div class="pc-tip" id="pc3" role="tooltip"><p>Исследует, как мозг работает с&nbsp;языком и&nbsp;как устроено сознание. Много лет рассказывает о&nbsp;науке о&nbsp;мозге широкой аудитории</p><a class="more" href="https://artesliberales.spbu.ru/contacts-ru/chernigovskaya" target="_blank" rel="noopener">Страница в&nbsp;СПбГУ</a></div></article>
     <article class="pc rv"><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/PH_kaplan.jpg" alt="Александр Каплан" loading="lazy"></div></div><div class="pc-r"><h3>Александр Каплан</h3><button type="button" class="pc-i-b" aria-label="О Александр Каплан" aria-expanded="false" aria-controls="pc1">i</button></div><p class="meta">Доктор биологических наук, профессор, заведующий лабораторией нейрофизиологии и&nbsp;нейрокомпьютерных интерфейсов биологического факультета МГУ</p><div class="pc-tip" id="pc1" role="tooltip"><p>Много лет занимается нейрокомпьютерными интерфейсами. Его лаборатория участвовала в&nbsp;создании «НейроЧата»&nbsp;— системы, которая помогает общаться людям с&nbsp;тяжёлыми нарушениями движения и&nbsp;речи</p><a class="more" href="https://letopis.msu.ru/peoples/9050" target="_blank" rel="noopener">Летопись Московского университета</a></div></article>
     <article class="pc rv"><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/PH_anokhin.jpg" alt="Константин Анохин" loading="lazy"></div></div><div class="pc-r"><h3>Константин Анохин</h3><button type="button" class="pc-i-b" aria-label="О Константин Анохин" aria-expanded="false" aria-controls="pc2">i</button></div><p class="meta">Академик РАН, директор Института перспективных исследований мозга МГУ</p><div class="pc-tip" id="pc2" role="tooltip"><p>Исследует, как мозг создаёт память и&nbsp;сознание. Автор теории когнитома: она описывает, как из&nbsp;работы нейронов складывается опыт человека</p><a class="more" href="https://nalanda.news/2024/07/24/osnova-put-k-prirode-uma-chast-ii.html" target="_blank" rel="noopener">«Основа», часть II</a><span class="fine">Фото: «Прямая речь»</span></div></article>
-    <article class="pc rv"><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/PH_chernigovskaya.jpg" alt="Татьяна Черниговская" loading="lazy"></div></div><div class="pc-r"><h3>Татьяна Черниговская</h3><button type="button" class="pc-i-b" aria-label="О Татьяна Черниговская" aria-expanded="false" aria-controls="pc3">i</button></div><p class="meta">Доктор биологических наук, профессор СПбГУ, директор Института когнитивных исследований СПбГУ</p><div class="pc-tip" id="pc3" role="tooltip"><p>Исследует, как мозг работает с&nbsp;языком и&nbsp;как устроено сознание. Много лет рассказывает о&nbsp;науке о&nbsp;мозге широкой аудитории</p><a class="more" href="https://artesliberales.spbu.ru/contacts-ru/chernigovskaya" target="_blank" rel="noopener">Страница в&nbsp;СПбГУ</a></div></article>
   </div>
+  <div class="sc-h" aria-hidden="true"><span class="sc-t"><i></i></span><span class="sc-w">Листайте вбок</span></div>
   <div class="ld-w"><div class="ph px rm big"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/leader_wide.jpg" alt="Андриан Мельников с командой научного проекта Центра" loading="lazy"></div></div>
 </section>
 <section class="sci" id="science" data-nav="Что измеряем">

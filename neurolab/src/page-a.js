@@ -108,3 +108,10 @@ $$('.pc-i-b').forEach(function(b){var t=D.getElementById(b.getAttribute('aria-co
  b.addEventListener('click',function(e){e.stopPropagation();var o=b.getAttribute('aria-expanded')==='true';$$('.pc-i-b[aria-expanded=true]').forEach(function(x){x.setAttribute('aria-expanded','false');D.getElementById(x.getAttribute('aria-controls')).classList.remove('open')});if(!o){b.setAttribute('aria-expanded','true');t.classList.add('open')}})});
 D.addEventListener('click',function(e){if(e.target.closest('.pc-tip'))return;$$('.pc-i-b[aria-expanded=true]').forEach(function(x){x.setAttribute('aria-expanded','false');D.getElementById(x.getAttribute('aria-controls')).classList.remove('open')})});
 D.addEventListener('keydown',function(e){if(e.key==='Escape')$$('.pc-tip.open').forEach(function(t){t.classList.remove('open')})});
+
+/* консультанты: полоса прогресса и подсказка «листайте» */
+(function(){var g=$$('.sc-g')[0],h=$$('.sc-h')[0];if(!g||!h)return;var th=h.querySelector('.sc-t i');
+ function u(){var m=g.scrollWidth-g.clientWidth;if(m<=0)return;var r=g.scrollLeft/m;th.style.transform='translateX('+(r*(100/0.34-100))+'%)';if(g.scrollLeft>10)h.classList.add('used')}
+ g.addEventListener('scroll',u,{passive:true});u();
+ if('IntersectionObserver' in window){var done=0,io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!done&&innerWidth<=820&&g.scrollLeft<5){done=1;setTimeout(function(){g.style.scrollSnapType='none';g.scrollTo({left:70,behavior:'smooth'});setTimeout(function(){g.scrollTo({left:0,behavior:'smooth'});setTimeout(function(){g.style.scrollSnapType=''},500)},700)},500);io.disconnect()}})},{threshold:.6});io.observe(g)}
+})();

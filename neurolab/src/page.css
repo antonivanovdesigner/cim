@@ -512,3 +512,15 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
 .prow p{grid-column:5/9;max-width:none}
 .prow .th{grid-column:11/13}
 @media (max-width:820px){.prow p{grid-column:1/-1}.hero .acts .btn{width:100%}}
+
+/* ===== подсказка «листайте» у консультантов (мобильная) ===== */
+.sc-h{display:none}
+@media (max-width:820px){
+ .sc-h{display:flex;align-items:center;gap:16px;margin-top:26px;padding:0 var(--pad)}
+ .sc-t{flex:1;height:2px;background:rgba(243,237,228,.18);position:relative;overflow:hidden}
+ .sc-t i{position:absolute;left:0;top:0;height:100%;width:34%;background:var(--cream);transform:translateX(0)}
+ .sc-w{flex:none;font-size:13px;color:var(--c3);animation:scw 1.8s ease-in-out infinite}
+ .sc-w::after{content:" \2192"}
+ .sc-h.used .sc-w{animation:none;opacity:.5}
+}
+@keyframes scw{0%,100%{transform:none}50%{transform:translateX(6px)}}
