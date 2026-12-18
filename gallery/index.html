@@ -398,6 +398,42 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 .dr-bar{position:sticky;bottom:0;z-index:2;display:flex;gap:8px;margin:28px calc(-1 * clamp(24px,3vw,44px)) 0;padding:14px clamp(24px,3vw,44px) calc(14px + env(safe-area-inset-bottom));background:var(--ink2);border-top:1px solid var(--line)}
 .dr-bar .btn{flex:1;justify-content:center}
 
+/* большие карточки на всю ширину и высоту экрана */
+.sk{height:calc(100svh - var(--hdr));min-height:520px;max-height:980px;margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));width:calc(100% + 2 * var(--pad));margin-bottom:6vh}
+.sk .cap{left:var(--pad);right:var(--pad);bottom:clamp(32px,5vw,80px);max-width:none}
+.sk h3{font-size:clamp(34px,5.4vw,96px);max-width:16ch}
+.sk .im::after{transition:background .6s var(--ease)}
+.sk:hover .im::after{background:rgba(12,9,8,.3)}
+.sk:hover .im .ph>img,.sk:hover .im .ph>video{transform:scale(1.03)}
+.sk .im .ph>video{transition:transform 1.8s var(--ease)}
+.sk .more{display:none}
+.sk .ds{max-width:34ch}
+/* курсор */
+.cur{position:fixed;left:0;top:0;z-index:1500;width:0;height:0;pointer-events:none;will-change:transform;transform:translate3d(-300px,-300px,0)}
+.cur i{position:absolute;left:-52px;top:-52px;width:104px;height:104px;border-radius:50%;background:var(--cream);color:#1c1715;display:flex;align-items:center;justify-content:center;font:500 11px/1 var(--f);font-style:normal;letter-spacing:.06em;text-transform:uppercase;transform:scale(0);transition:transform .45s cubic-bezier(.25,1,.5,1)}
+.cur.on i{transform:scale(1)}
+@media (hover:hover) and (pointer:fine){.lnk,.lnk *{cursor:none}}
+/* светлая шторка */
+.dr-p{--ink2:#ece5da;--cream:#1c1715;--c2:rgba(28,23,21,.82);--c3:rgba(28,23,21,.62);--line:rgba(28,23,21,.16);width:min(720px,100%);background:#ece5da;color:#1c1715}
+.dr-bg{background:rgba(10,8,7,.62)}
+.dr-x{position:sticky;top:0;z-index:5;height:0;padding:0;background:none;display:block}
+.dr-x button{position:absolute;top:18px;right:clamp(18px,2.4vw,32px);display:grid;place-items:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:#1c1715;color:#f3ede4;transition:transform .5s var(--ease)}
+.dr-x button:hover{transform:rotate(90deg);color:#f3ede4}
+.dr-c{padding-top:clamp(84px,7vw,104px)}
+.dr-c,.dr-c *{font-weight:400}
+.dr-c h2,.dr-c h4{font-weight:300}
+.dr-c .im{background:#d9d0c2}
+.dr-c .ct a{border-bottom-color:rgba(28,23,21,.35)}
+.dr-p .btn{border-color:rgba(28,23,21,.45);color:#1c1715;background:none}
+.dr-p .btn.fill{background:#1c1715;border-color:#1c1715;color:#ece5da}
+.dr-p .btn:hover{background:#1c1715;color:#ece5da;border-color:#1c1715}
+.dr-p .btn.fill:hover{background:#000}
+@media (max-width:820px){
+ .sk{height:calc(100svh - var(--hdr));min-height:460px;max-height:none;margin-bottom:4vh}
+ .sk h3{font-size:34px}
+ .dr-x button{width:48px;height:48px}
+}
+
 </style><script src="../header/cim-header.js" defer></script>
 </head><body>
 <main id="top" data-cim-page data-label="Галерея" data-cta-text="Купить билет" data-cta-href="https://russpass.ru/event/65fc3380fd44c00f4dfc031f?date=2026-12-13">
@@ -417,10 +453,10 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
     <h2 class="h2 sp">Создаём новый опыт отношений с&nbsp;искусством <em>через призму технологий</em></h2>
   </div>
   <div class="sk-g" id="pgG">
-    <button class="pc sk" style="--i:0" data-d="microscope"><span class="im"><span class="ph" data-video="https://kinescope.io/qxXZq8P4NvQvPam1jGcnbP/720p"><img src="https://static.tildacdn.com/tild3161-3663-4962-a462-373437366164/128.jpg" alt="" loading="lazy"></span></span><span class="cap"><span class="mt">90 мин · от 14 лет</span><h3>Искусство под&nbsp;микроскопом</h3><span class="ds">Мастер-класс по&nbsp;экспертизе живописи</span><span class="more">Подробнее</span></span></button>
-    <button class="pc sk" style="--i:1" data-d="excursion"><span class="im"><span class="ph" data-video="https://kinescope.io/tyut2icmyT8qhF7FRZiCqS/720p"><img src="https://static.tildacdn.com/tild3539-3631-4531-a331-393238343561/014-prostranstvo.jpg" alt="" loading="lazy"></span></span><span class="cap"><span class="mt">50–90 мин · до 20 человек</span><h3>Индивидуальные экскурсии</h3><span class="ds">В&nbsp;рабочее и&nbsp;нерабочее время галереи</span><span class="more">Подробнее</span></span></button>
-    <button class="pc sk" style="--i:2" data-d="school"><span class="im"><span class="ph" data-video="https://kinescope.io/oNxGsUWTUyx6M1nfjY5dCw/720p"><img src="https://static.tildacdn.com/tild6161-3961-4632-a366-373065386632/131.jpg" alt="" loading="lazy"></span></span><span class="cap"><span class="mt">90 мин · от 10 лет</span><h3>Школа юного эксперта</h3><span class="ds">Семейный мастер-класс по&nbsp;экспертизе живописи</span><span class="more">Подробнее</span></span></button>
-    <button class="pc sk" style="--i:3" data-d="landscape"><span class="im"><span class="ph" data-video="https://kinescope.io/qT1uKLtw6R5H2VCmWoG2ZE/720p"><img src="https://static.tildacdn.com/tild3434-3962-4534-a464-376636306136/034-prostranstvo.jpg" alt="" loading="lazy"></span></span><span class="cap"><span class="mt">90 мин · от 14 лет</span><h3>От&nbsp;Айвазовского до&nbsp;Левитана</h3><span class="ds">Лекция-практикум и&nbsp;экскурсия</span><span class="more">Подробнее</span></span></button>
+    <button class="pc sk lnk" style="--i:0" data-d="microscope"><span class="im"><span class="ph" data-video="https://kinescope.io/qxXZq8P4NvQvPam1jGcnbP/720p"><img src="https://static.tildacdn.com/tild3161-3663-4962-a462-373437366164/128.jpg" alt="" loading="lazy"></span></span><span class="cap"><span class="mt">90 мин · от 14 лет</span><h3>Искусство под&nbsp;микроскопом</h3><span class="ds">Мастер-класс по&nbsp;экспертизе живописи</span><span class="more">Подробнее</span></span></button>
+    <button class="pc sk lnk" style="--i:1" data-d="excursion"><span class="im"><span class="ph" data-video="https://kinescope.io/tyut2icmyT8qhF7FRZiCqS/720p"><img src="https://static.tildacdn.com/tild3539-3631-4531-a331-393238343561/014-prostranstvo.jpg" alt="" loading="lazy"></span></span><span class="cap"><span class="mt">50–90 мин · до 20 человек</span><h3>Индивидуальные экскурсии</h3><span class="ds">В&nbsp;рабочее и&nbsp;нерабочее время галереи</span><span class="more">Подробнее</span></span></button>
+    <button class="pc sk lnk" style="--i:2" data-d="school"><span class="im"><span class="ph" data-video="https://kinescope.io/oNxGsUWTUyx6M1nfjY5dCw/720p"><img src="https://static.tildacdn.com/tild6161-3961-4632-a366-373065386632/131.jpg" alt="" loading="lazy"></span></span><span class="cap"><span class="mt">90 мин · от 10 лет</span><h3>Школа юного эксперта</h3><span class="ds">Семейный мастер-класс по&nbsp;экспертизе живописи</span><span class="more">Подробнее</span></span></button>
+    <button class="pc sk lnk" style="--i:3" data-d="landscape"><span class="im"><span class="ph" data-video="https://kinescope.io/qT1uKLtw6R5H2VCmWoG2ZE/720p"><img src="https://static.tildacdn.com/tild3434-3962-4534-a464-376636306136/034-prostranstvo.jpg" alt="" loading="lazy"></span></span><span class="cap"><span class="mt">90 мин · от 14 лет</span><h3>От&nbsp;Айвазовского до&nbsp;Левитана</h3><span class="ds">Лекция-практикум и&nbsp;экскурсия</span><span class="more">Подробнее</span></span></button>
   </div>
   <div class="nc-h rv"><span class="meta">Сейчас в центре</span></div>
   <div class="nc-g" id="ncG"><a class="nc rv t0" href="/dinner"><span class="im"><img src="img/inspiro.jpg" alt="Еда как искусство" loading="lazy"></span><span class="cap"><span class="up">ЦИМ × Inspiro</span><h3>Еда как искусство</h3><span class="more">Подробнее</span></span></a><a class="nc rv t1" href="/opera"><span class="im"><img src="img/opera.jpg" alt="Опера «Сад сердца»" loading="lazy"></span><span class="cap"><span class="up">Private Viewing</span><h3>Опера «Сад сердца»</h3><span class="more">Подробнее</span></span></a><a class="nc rv t2" href="/ny"><span class="im"><img src="img/tree.jpg" alt="Ёлка как искусство" loading="lazy"></span><span class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Ёлка как искусство</h3><span class="more">Подробнее</span></span></a><a class="nc rv t3" href="/concerts"><span class="im"><img src="img/stage.jpg" alt="Концертные программы" loading="lazy" style="object-position:50% 45%"></span><span class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Концертные программы</h3><span class="more">Подробнее</span></span></a></div>
@@ -496,7 +532,8 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 </section>
 </main>
 
-<div class="dr" id="dr" aria-hidden="true"><div class="dr-bg" data-close></div><div class="dr-p" role="dialog" aria-modal="true" aria-labelledby="drT"><div class="dr-x"><button type="button" data-close>Закрыть</button></div><div class="dr-c" id="drC"></div></div></div>
+<div class="cur" id="cur" aria-hidden="true"><i>Смотреть</i></div>
+<div class="dr" id="dr" aria-hidden="true"><div class="dr-bg" data-close></div><div class="dr-p" role="dialog" aria-modal="true" aria-labelledby="drT"><div class="dr-x"><button type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div><div class="dr-c" id="drC"></div></div></div>
 
 <template id="d-excursion">
   <div class="im"><img src="https://static.tildacdn.com/tild3166-3665-4334-a163-376338333538/007.jpg" alt=""></div>
@@ -656,6 +693,18 @@ function closeDr(){dr.classList.remove('open');dr.setAttribute('aria-hidden','tr
 pcs.forEach(function(c){c.addEventListener('click',function(){if(c._drag)return;openDr(c)})});
 $$('[data-close]',dr).forEach(function(b){b.addEventListener('click',closeDr)});
 D.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.contains('open'))closeDr()});
+
+/* курсор «Смотреть» над карточками программ (как в нейролабе) */
+(function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches||calm)return;var cur=D.getElementById('cur'),x=0,y=0,tx=0,ty=0,raf=0,inside=false;if(!cur)return;
+ function loop(){x+=(tx-x)*.45;y+=(ty-y)*.45;cur.style.transform='translate3d('+x+'px,'+y+'px,0)';raf=(Math.abs(tx-x)+Math.abs(ty-y)>.3)?requestAnimationFrame(loop):0}
+ function set(e){tx=e.clientX;ty=e.clientY;if(!raf)raf=requestAnimationFrame(loop)}
+ $$('.lnk').forEach(function(a){
+  a.addEventListener('pointerenter',function(e){inside=true;x=tx=e.clientX;y=ty=e.clientY;cur.style.transform='translate3d('+x+'px,'+y+'px,0)';cur.classList.add('on')});
+  a.addEventListener('pointermove',set,{passive:true});
+  a.addEventListener('pointerleave',function(){inside=false;cur.classList.remove('on')})});
+ addEventListener('scroll',function(){if(!inside)return;var el=D.elementFromPoint(tx,ty);if(!el||!el.closest('.lnk')){inside=false;cur.classList.remove('on')}},{passive:true});
+ D.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.lnk')){cur.classList.remove('on');inside=false}});
+})();
 
 /* лента залов: колесо/тачпад, палец, перетаскивание мышью */
 function track(tr,bar,home){
