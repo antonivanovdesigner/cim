@@ -6,7 +6,7 @@ var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function $$(s,r){return [].slice.call((r||D).querySelectorAll(s))}
 // в прототипе ссылки ведут на живой сайт
-if(!/artcentre|tilda\.ws/.test(location.hostname)){$$('main a[href^="/"],footer a[href^="/"]').forEach(function(a){a.href='https://artcentre.online'+a.getAttribute('href');a.target='_blank';a.rel='noopener'})}
+if(!/artcentre|tilda\.ws/.test(location.hostname)){$$('main a[href^="/"],footer a[href^="/"]').forEach(function(a){a.href='https://artcentre.moscow'+a.getAttribute('href');a.target='_blank';a.rel='noopener'})}
 
 /* неразрывные пробелы */
 (function(){var w=D.createTreeWalker(D.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentNode.closest('script,style,svg,template')?2:1}}),n,re=/(^|[\s («])(в|во|на|с|со|и|к|ко|о|об|у|для|от|до|по|за|из|без|а|но|не|ни|что|как|мы|при|под|над)\s/gi;
