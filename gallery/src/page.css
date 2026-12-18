@@ -407,3 +407,9 @@ html.stk-in .cimh-sticky{transform:translateY(100%)!important}
  .sk h3{font-size:34px;line-height:1.05}
  .sk .mt{font-size:14px;margin-bottom:10px}
 }
+/* 2.0: подпись выше от низа экрана, чтобы следующая карточка не перекрывала её сразу при прокрутке */
+.sk .cap{bottom:clamp(88px,15vh,170px)}
+@media (max-width:820px){
+ .sk .cap{bottom:clamp(130px,22svh,210px)}
+ .sk .ds{margin-top:18px}
+}
