@@ -388,3 +388,22 @@ html.stk-in .cimh-sticky{transform:translateY(100%)!important}
  .nc:nth-child(even){align-self:flex-end}
  .nc h3{font-size:26px}.nc .up{font-size:12px}.nc .cap{left:18px;right:18px;bottom:18px}
 }
+
+/* 2.0: подпись карточек как в нейролабе: черта слева сверху, иконка длительности, заголовок слева, описание справа */
+.pg{padding-top:clamp(120px,12vw,200px)}
+.sk .bar{position:absolute;z-index:2;left:var(--pad);top:clamp(28px,3.4vw,48px);width:120px;height:1px;background:rgba(243,237,228,.25)}
+.sk .bar i{position:absolute;inset:0;background:var(--cream);transform-origin:0 50%;transform:scaleX(0)}
+.sk .cap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:end;text-shadow:none}
+.sk .ttl{display:block;grid-column:1/8}
+.sk .ds{display:block;grid-column:9/13;margin-top:0;font-size:15px;line-height:1.55;color:var(--c2);max-width:36ch}
+.sk .mt{display:flex;align-items:center;margin-bottom:14px;font-size:15px;line-height:1.2;color:var(--cream)}
+.sk .mt .ck{flex:none;margin-right:8px;color:var(--cream)}
+.sk h3{margin-top:0;font-size:clamp(34px,3.8vw,62px);line-height:1.03;letter-spacing:-.02em;max-width:16ch}
+@media (max-width:820px){
+ .pg{padding-top:clamp(96px,26vw,120px)}
+ .sk .cap{display:block}
+ .sk .ttl{display:block}
+ .sk .ds{margin-top:14px;max-width:none}
+ .sk h3{font-size:34px;line-height:1.05}
+ .sk .mt{font-size:14px;margin-bottom:10px}
+}

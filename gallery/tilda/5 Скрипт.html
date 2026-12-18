@@ -98,14 +98,14 @@ track(D.getElementById('hlTrack'),D.getElementById('hlBar'),D.querySelector('#ha
 track(D.getElementById('stripTrack'),D.getElementById('stripBar'));
 
 /* стопка карточек программ: как в нейролабе, стык в стык, 100% высоты экрана */
-var sks=$$('.sk').map(function(el){return {el:el,ph:el.querySelector('.ph'),ct:el.querySelector('.cap'),sh:el.querySelector('.shade'),h:0}});
+var sks=$$('.sk').map(function(el){return {el:el,ph:el.querySelector('.ph'),ct:el.querySelector('.cap'),sh:el.querySelector('.shade'),bar:el.querySelector('.bar i'),h:0}});
 function skMeasure(){sks.forEach(function(c){c.h=c.el.offsetHeight||innerHeight})}
 var skOn=false;
 function stackFx(){if(calm||!skOn||!sks.length)return;var vh=innerHeight,tops=sks.map(function(c){return c.el.getBoundingClientRect().top});
  sks.forEach(function(c,i){var e=clamp(1-tops[i]/(vh*.85),0,1);e=1-Math.pow(1-e,3);var k=i<sks.length-1?clamp((c.h-(tops[i+1]-tops[i]))/c.h,0,1):0;
   c.ph.style.transform='scale('+(1.14-0.1*e-0.04*k).toFixed(4)+')';
   c.ct.style.opacity=clamp(e*1.6-.6-k,0,1).toFixed(3);c.ct.style.transform='translate3d(0,'+((1-e)*60).toFixed(1)+'px,0)';
-  c.sh.style.opacity=(k*.8).toFixed(3)})}
+  c.bar.style.transform='scaleX('+e.toFixed(3)+')';c.sh.style.opacity=(k*.8).toFixed(3)})}
 if(sks.length){skMeasure();addEventListener('resize',skMeasure);
  /* пока на экране стопка, нижнюю кнопку «Купить билет» прячем: она перекрывала текст карточек */
  new IntersectionObserver(function(es){skOn=es[0].isIntersecting;D.documentElement.classList.toggle('stk-in',skOn);if(skOn)onScroll()},{rootMargin:'100px 0px'}).observe(D.getElementById('pgG'))}
