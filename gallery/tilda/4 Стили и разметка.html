@@ -472,6 +472,13 @@ html.stk-in .cimh-sticky{transform:translateY(100%)!important}
  .sk .cap{bottom:clamp(130px,22svh,210px)}
  .sk .ds{margin-top:18px}
 }
+/* 2.0: на десктопе подзаголовок под заголовком; на телефоне подпись ниже, чем была */
+.sk .cap{display:block;max-width:760px}
+.sk .ds{margin-top:clamp(22px,2vw,32px);max-width:44ch;font-size:clamp(15px,1.2vw,18px)}
+@media (max-width:820px){
+ .sk .cap{bottom:clamp(96px,14svh,130px);max-width:none}
+ .sk .ds{margin-top:16px;font-size:15px}
+}
 
 </style>
 <main id="top" data-cim-page data-label="Галерея" data-cta-text="Купить билет" data-cta-href="https://russpass.ru/event/65fc3380fd44c00f4dfc031f?date=2026-12-13">
