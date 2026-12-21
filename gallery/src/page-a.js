@@ -48,7 +48,7 @@ function openDr(card){var k=card.getAttribute('data-d'),tp=D.getElementById('d-'
  if(tp.id==='d-short'){drC.querySelector('[data-k=img]').src=card.querySelector('img').src;drC.querySelector('[data-k=title]').textContent=card.querySelector('h3').textContent;drC.querySelector('[data-k=mt]').textContent=card.querySelector('.mt').textContent}
  lastF=card;drP.scrollTop=0;dr.classList.add('open');dr.setAttribute('aria-hidden','false');D.documentElement.classList.add('dr-lock');setTimeout(function(){dr.querySelector('.dr-x button').focus({preventScroll:true})},50)}
 function closeDr(){dr.classList.remove('open');dr.setAttribute('aria-hidden','true');D.documentElement.classList.remove('dr-lock');if(lastF)lastF.focus({preventScroll:true})}
-pcs.forEach(function(c){c.addEventListener('click',function(){if(c._drag)return;openDr(c)})});
+pcs.forEach(function(c){c.addEventListener('click',function(){if(c._drag||c.parentNode._mv)return;openDr(c)})});
 $$('[data-close]',dr).forEach(function(b){b.addEventListener('click',closeDr)});
 D.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.contains('open'))closeDr()});
 
@@ -71,14 +71,14 @@ function track(tr,bar,home){
  var ar='<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
  var pb=D.createElement('button'),nb=D.createElement('button');pb.type=nb.type='button';pb.className='tb';nb.className='tb nx';pb.innerHTML=nb.innerHTML=ar;pb.setAttribute('aria-label','Назад');nb.setAttribute('aria-label','Вперёд');nav.appendChild(pb);nav.appendChild(nb);
  if(home){var mq=matchMedia('(max-width:820px)');function place(){if(mq.matches)tr.parentNode.insertBefore(nav,tr.nextSibling);else home.appendChild(nav)}place();mq.addEventListener('change',place)}
- function step(d){var f=tr.querySelector('figure'),w=f?f.getBoundingClientRect().width+12:tr.clientWidth*.8;tr.scrollBy({left:d*Math.max(w,tr.clientWidth*.6),behavior:'smooth'})}
+ function step(d){var f=tr.querySelector('.rc,.nc,figure'),w=f?f.getBoundingClientRect().width+12:tr.clientWidth*.8;tr.scrollBy({left:d*Math.max(w,tr.clientWidth*.6),behavior:'smooth'})}
  pb.addEventListener('click',function(){step(-1)});nb.addEventListener('click',function(){step(1)});
  function ends(){var m=tr.scrollWidth-tr.clientWidth;pb.disabled=tr.scrollLeft<4;nb.disabled=tr.scrollLeft>m-4}
  tr.addEventListener('scroll',function(){fx();ends()},{passive:true});addEventListener('resize',function(){fx();ends()});fx();ends();
  var down=false,sx=0,sl=0,moved=false;
  tr.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=tr.scrollLeft});
  addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4&&!moved){moved=true;tr.classList.add('drag')}if(moved)tr.scrollLeft=sl-dx});
- addEventListener('pointerup',function(){if(!down)return;down=false;setTimeout(function(){tr.classList.remove('drag')},0)});
+ addEventListener('pointerup',function(){if(!down)return;down=false;tr._mv=moved;setTimeout(function(){tr.classList.remove('drag');tr._mv=false},0)});
  tr.addEventListener('dragstart',function(e){e.preventDefault()})}
 track(D.getElementById('hlTrack'),D.getElementById('hlBar'),D.querySelector('#halls .sec-h'));
 /* «12» по высоте четырёх строк заголовка (мобильная) */
@@ -95,18 +95,7 @@ track(D.getElementById('hlTrack'),D.getElementById('hlBar'),D.querySelector('#ha
 
 track(D.getElementById('stripTrack'),D.getElementById('stripBar'));
 
-/* стопка карточек программ: как в нейролабе, стык в стык, 100% высоты экрана */
-var sks=$$('.sk').map(function(el){return {el:el,ph:el.querySelector('.ph'),ct:el.querySelector('.cap'),sh:el.querySelector('.shade'),bar:el.querySelector('.bar i'),h:0}});
-function skMeasure(){sks.forEach(function(c){c.h=c.el.offsetHeight||innerHeight})}
-var skOn=false;
-function stackFx(){if(calm||!skOn||!sks.length)return;var vh=innerHeight,tops=sks.map(function(c){return c.el.getBoundingClientRect().top});
- sks.forEach(function(c,i){var e=clamp(1-tops[i]/(vh*.85),0,1);e=1-Math.pow(1-e,3);var k=i<sks.length-1?clamp((c.h-(tops[i+1]-tops[i]))/c.h,0,1):0;
-  c.ph.style.transform='scale('+(1.14-0.1*e-0.04*k).toFixed(4)+')';
-  c.ct.style.opacity=clamp(e*1.6-.6-k,0,1).toFixed(3);c.ct.style.transform='translate3d(0,'+((1-e)*60).toFixed(1)+'px,0)';
-  c.bar.style.transform='scaleX('+e.toFixed(3)+')';c.sh.style.opacity=(k*.8).toFixed(3)})}
-if(sks.length){skMeasure();addEventListener('resize',skMeasure);
- /* пока на экране стопка, нижнюю кнопку «Купить билет» прячем: она перекрывала текст карточек */
- new IntersectionObserver(function(es){skOn=es[0].isIntersecting;D.documentElement.classList.toggle('stk-in',skOn);if(skOn)onScroll()},{rootMargin:'100px 0px'}).observe(D.getElementById('pgG'))}
+track(D.getElementById('pgG'),D.getElementById('pgBar'));track(D.getElementById('ncG'),D.getElementById('ncBar'));
 
 /* параллакс */
 var pxs=$$('.px').map(function(p){return {el:p,img:p.querySelector('img'),z:1.12,on:false}});
