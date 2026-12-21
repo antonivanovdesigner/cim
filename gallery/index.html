@@ -460,6 +460,13 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 
 .rail .nc:nth-child(n){align-self:auto}
 
+/* читаемость текста поверх фото: плавное затемнение понизу, без резких стыков */
+.vs-im::after{background:linear-gradient(to top,rgba(12,9,8,.9) 0,rgba(12,9,8,.78) 28%,rgba(12,9,8,.45) 58%,rgba(12,9,8,0) 100%)}
+.vs-im figcaption{color:rgba(243,237,228,.95);text-shadow:0 1px 2px rgba(0,0,0,.5),0 2px 18px rgba(0,0,0,.55)}
+.vs-im figcaption b{color:#f3ede4}
+.nc .im::after{background:linear-gradient(to top,rgba(12,9,8,.85) 0,rgba(12,9,8,.5) 35%,rgba(12,9,8,.15) 70%,rgba(12,9,8,.1) 100%)}
+@media (max-width:820px){.vs-im figcaption{bottom:18px}}
+
 </style><script src="../header/cim-header.js" defer></script>
 </head><body>
 <main id="top" data-cim-page data-label="Галерея" data-cta-text="Купить билет" data-cta-href="https://russpass.ru/event/65fc3380fd44c00f4dfc031f?date=2026-12-13">
