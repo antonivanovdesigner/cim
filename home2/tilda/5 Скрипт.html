@@ -31,7 +31,7 @@ $$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('sect
  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v)make();v.play().catch(function(){})}else if(v)v.pause()})},{rootMargin:'200px 0px'}).observe(sec)});
 
 /* афиша: обычная лента — листается пальцем, колесом/тачпадом или перетаскиванием; карточки выезжают справа при появлении */
-var af=D.getElementById('afisha'),tr=D.getElementById('afTrack'),bar=D.getElementById('afBar');
+var af=D.getElementById('concerts'),tr=D.getElementById('afTrack'),bar=D.getElementById('afBar');
 new IntersectionObserver(function(es,o){if(es[0].isIntersecting){af.classList.add('in');o.disconnect()}},{threshold:.25}).observe(af);
 function afBarFx(){var m=tr.scrollWidth-tr.clientWidth,w=tr.clientWidth/tr.scrollWidth;bar.style.width=(w*100).toFixed(1)+'%';bar.style.transform='translateX('+(m>0?(tr.scrollLeft/m)*(1/w-1)*100:0).toFixed(1)+'%)'}
 tr.addEventListener('scroll',afBarFx,{passive:true});addEventListener('resize',afBarFx);afBarFx();
@@ -52,7 +52,6 @@ function parFx(){if(calm)return;var vh=innerHeight;pxs.forEach(function(p){if(!p
 var vs=D.getElementById('film');
 function vidFx(){if(calm)return;var r=vs.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;var p=clamp((vh-r.top)/(vh+r.height),0,1);vs.querySelector('.ph').style.transform='scale('+(1.12-0.12*p).toFixed(4)+')'}
 
-(function(){var s=D.getElementById('abSwap');if(!s)return;for(var a=s.parentNode;a&&a!==D.documentElement;a=a.parentNode){var c=getComputedStyle(a);if(/(hidden|auto|scroll)/.test(c.overflowX+c.overflowY))a.style.overflow='clip'}})();
 /* телефон: смена фото в «о центре» при прокрутке и затемнение прошлых карточек направлений */
 var swap=D.getElementById('abSwap'),swImgs=swap?[].slice.call(swap.children):[],swLast=-1,bcs=$$('.bc');
 function swapFx(){if(innerWidth>820||!swap)return;var w=swap.parentNode.getBoundingClientRect(),span=w.height-swap.offsetHeight-40;if(span<=0)return;
@@ -139,5 +138,16 @@ function Fluid(canvas,host,o){
 var tk=false;
 function onScroll(){if(tk)return;tk=true;requestAnimationFrame(function(){parFx();vidFx();swapFx();dimFx();tk=false})}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+
+/* поп-апы карточек */
+(function(){var POP={"rent": ["Событие под ключ", "Аренда галереи", "Презентации брендов, модные показы, Private Viewing и закрытые встречи в залах частных собраний. Маршрут и программу события согласуем под ваших гостей.", "https://cim-eight.vercel.app/home2/img/rent.jpg", "/business", "Заказать мероприятие"], "tours": ["", "Приватные экскурсии", "Закрытые экскурсии по залам коллекции: для вашей команды, клиентов или близкого круга. Время и формат согласуем заранее.", "https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@cf21fdc3ef02374cf765671d7d7545d8c8b86314/home2/img/private-tours.jpg", "/gallery", "Перейти в галерею"], "dinner": ["ЦИМ × Inspiro", "Еда как искусство", "Ужин, выстроенный как последовательность подач, среди произведений из частных собраний. Авторская растительная кухня и ферментация.", "https://cim-eight.vercel.app/home2/img/dinner.jpg", "https://artcenter.inspiroprojects.ru", "Перейти на сайт ужина"], "lectures": ["Камерные программы", "Камерные лекции и дискуссии", "Завтраки, лекции и дискуссии в закрытом кругу. Внутри может быть экспертиза живописи: как исследуют подлинность картины.", "https://cim-eight.vercel.app/home2/img/lectures.jpg", "/business", "Заказать мероприятие"], "opera": ["Иммерсивная опера", "Опера «Сад сердца»", "Камерная опера по духовному дневнику императрицы Александры Фёдоровны. Солисты, хор и оркестр создают действие вокруг гостей.", "https://cim-eight.vercel.app/home2/img/opera.jpg", "/sad-serdtsa", "Перейти на сайт программы"], "tree": ["ЦИМ для бизнеса", "Ёлка как искусство", "Иммерсивный спектакль-квест в залах настоящей картинной галереи: голограммы, спецэффекты, робопёс-проводник и встреча с Дедом Морозом.", "https://cim-eight.vercel.app/home2/img/tree.jpg", "/ny", "Перейти на сайт программы"], "holo": ["Голограмма и живой оркестр", "Голограммы с оркестром", "Голографическая балерина: семь балетных партий в объёмном изображении и живой оркестр в зале.", "https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@cf21fdc3ef02374cf765671d7d7545d8c8b86314/home2/img/holo.jpg", "/business", "Заказать программу"], "dark": ["Живая импровизация", "Концерт в темноте", "Свет гаснет, остаётся музыка. Живая импровизация для вашего события.", "https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@cf21fdc3ef02374cf765671d7d7545d8c8b86314/home2/img/dark.jpg", "/concert_in_the_dark", "Перейти на сайт программы"]},pop=D.getElementById('pop');if(!pop)return;var last=null,live=/artcentre|tilda\.ws/.test(location.hostname);
+ function go(h){return(!live&&h.charAt(0)==='/')?'https://artcentre.online'+h:h}
+ function open(k,from){var d=POP[k];if(!d)return;last=from;D.getElementById('popS').textContent=d[0];D.getElementById('popT').textContent=d[1];D.getElementById('popP').textContent=d[2];
+  var i=D.getElementById('popI');i.src=d[3];i.alt=d[1];var a=D.getElementById('popA');a.href=go(d[4]);a.textContent=d[5];if(/^https?:/.test(d[4])){a.target='_blank';a.rel='noopener'}else{a.removeAttribute('target');a.removeAttribute('rel')}
+  pop.classList.add('on');pop.setAttribute('aria-hidden','false');D.body.classList.add('pop-open');setTimeout(function(){pop.querySelector('.pop-x').focus()},50)}
+ function close(){pop.classList.remove('on');pop.setAttribute('aria-hidden','true');D.body.classList.remove('pop-open');if(last)last.focus()}
+ $$('[data-pop]').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open(a.getAttribute('data-pop'),a)})});
+ pop.addEventListener('click',function(e){if(e.target.closest('[data-x]'))close()});
+ D.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop.classList.contains('on'))close()})})();
 })();
 </script>
