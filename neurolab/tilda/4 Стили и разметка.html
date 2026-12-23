@@ -1,0 +1,1001 @@
+<!-- Блок 4 из 5: стили и вся разметка страницы «Нейролаборатория» (вставить в T123) -->
+<style>
+:root{--ink:#1c1715;--ink2:#141110;--panel:#221c1a;--cream:#f3ede4;--c2:rgba(243,237,228,.7);--c3:rgba(243,237,228,.45);--line:rgba(243,237,228,.12);
+--pad:clamp(20px,4.4vw,72px);--hdr:84px;--gap:clamp(10px,1vw,16px);
+--f:"Cygre","Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.22,1,.36,1);--io:cubic-bezier(.76,0,.24,1);--sec:clamp(64px,6.4vw,110px)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--cream);font-family:var(--f);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}h1,h2,h3,p,ul,figure{margin:0;padding:0}ul{list-style:none}img{display:block;max-width:100%}em{font-style:normal}
+::selection{background:var(--cream);color:var(--ink)}
+h1,h2,h3,.lead{text-wrap:balance}p{text-wrap:pretty}
+
+.meta{font-size:14px;line-height:20px;color:var(--c3)}
+.h1{font-weight:300;font-size:clamp(42px,5vw,86px);line-height:1.02;letter-spacing:-.025em}
+.h2{font-weight:300;font-size:clamp(30px,2.9vw,50px);line-height:1.1;letter-spacing:-.02em}
+.lead{font-weight:300;font-size:clamp(24px,2.25vw,38px);line-height:1.16;letter-spacing:-.02em}
+.h2 em{color:var(--c3)}
+.sub{font-weight:300;font-size:clamp(15px,1.1vw,18px);line-height:1.5;color:var(--c2);max-width:36ch}
+.txt{font-size:15px;color:var(--c2);max-width:420px}
+
+/* кнопки: короткие, без стрелок */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 32px;border:1px solid rgba(243,237,228,.38);font:500 11px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:var(--cream);background:transparent;cursor:pointer;transition:background .6s var(--ease),color .6s var(--ease),border-color .6s var(--ease);white-space:nowrap}
+.btn:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.btn.fill{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.btn.fill:hover{background:transparent;color:var(--cream)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.more{position:relative;display:inline-block;padding-bottom:5px;font-size:13px;color:var(--c2)}
+.more::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;opacity:.5;transform-origin:0 50%;transition:transform .8s var(--io)}
+
+/* медиа */
+.ph{position:absolute;inset:0;overflow:hidden;background:#2a2321}
+.ph>img,.ph>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.px>img{transform:scale(var(--z,1.12));will-change:transform}
+.c-gal{--z:1.5}.c-gal .ph img{object-position:42% 62%}
+.shade-b::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(12,9,8,.95) 0%,rgba(12,9,8,.78) 26%,rgba(12,9,8,.34) 52%,rgba(12,9,8,0) 74%);pointer-events:none}
+.tx-sh{text-shadow:0 1px 2px rgba(0,0,0,.35),0 2px 22px rgba(0,0,0,.45)}
+
+/* появление */
+@media (prefers-reduced-motion:no-preference){
+ .js .rv{opacity:0;transform:translateY(28px);transition:opacity 1.6s var(--ease),transform 1.6s var(--ease)}
+ .js .rv.in{opacity:1;transform:none}
+ .js .rv.t1{transition-delay:.12s}.js .rv.t2{transition-delay:.24s}.js .rv.t3{transition-delay:.36s}
+ .js .sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .02em .1em;margin:-.12em -.02em -.1em}
+ .js .sp .w>span{display:inline-block;transform:translateY(110%);transition:transform 1.5s var(--ease);transition-delay:calc(var(--d) * 40ms)}
+ .js .sp.in .w>span{transform:none}
+ .js .rm{clip-path:inset(100% 0 0 0);transition:clip-path 1.8s var(--io)}.js .rm.in{clip-path:inset(0)}
+}
+section{position:relative;padding:var(--sec) var(--pad)}
+
+/* футер */
+footer{position:relative;background:var(--ink2);color:var(--c2);display:flex;flex-direction:column}
+.fg{display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:24px;padding:clamp(56px,6vw,88px) var(--pad) 0;font-size:14px}
+.fg .meta{display:block;margin-bottom:16px}
+.fg a,.fg span{display:block;margin-bottom:7px;transition:color .4s}.fg a:hover{color:var(--cream)}
+.mark{position:relative;margin:clamp(32px,3vw,48px) var(--pad) 0;height:var(--mh,300px);touch-action:pan-y}
+.mark canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.legal{margin-top:clamp(40px,4vw,64px);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:22px var(--pad) 26px;font-size:12px;color:var(--c3)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offset:6px}
+
+/* ===== Нейролаборатория ===== */
+/* читаемость: вторичный и мелкий текст плотнее, чем в базовых токенах */
+:root{--c2:rgba(243,237,228,.86);--c3:rgba(243,237,228,.68)}
+.meta{font-size:14px;font-weight:400}
+.im{position:relative;overflow:hidden}
+h3{font-weight:300;font-size:clamp(24px,1.9vw,32px);line-height:1.1;letter-spacing:-.02em}
+.fine{font-size:13px;line-height:1.6;color:var(--c3)}
+
+/* 1. первый экран: фото на всю ширину, текст поверх */
+.hero{height:100svh;min-height:640px;padding:0;overflow:hidden}
+.hero .ph{background:#151110}
+.hero .ph>img{object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0 0 -1px;background:linear-gradient(to right,rgba(14,11,10,.55),rgba(14,11,10,0) 62%),linear-gradient(to top,var(--ink) 0%,rgba(28,23,21,.84) 16%,rgba(14,11,10,.42) 44%,rgba(14,11,10,.12) 70%,rgba(14,11,10,.5) 100%);pointer-events:none}
+.hero .cap{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(40px,7vh,84px);display:flex;flex-direction:column;align-items:flex-start}
+.hero .meta{color:var(--c2);margin-bottom:clamp(12px,1.2vw,20px)}
+.hero .mk{font-weight:300;font-size:clamp(56px,7.6vw,136px);line-height:.9;letter-spacing:-.045em;margin-left:-.05em;text-shadow:0 2px 30px rgba(0,0,0,.3)}
+.hero .side{max-width:min(1100px,80vw);margin-top:clamp(20px,2vw,32px)}
+.hero .mk .w{padding-bottom:.24em;margin-bottom:-.24em}
+.hero .lead{font-size:clamp(16px,1.2vw,20px);line-height:1.45;letter-spacing:-.012em;color:var(--cream);text-shadow:0 2px 20px rgba(0,0,0,.45)}
+.hero .acts{margin-top:clamp(22px,2.4vw,34px)}
+
+
+/* ===== акцент и общие элементы (ориентир: страница бизнеса) ===== */
+:root{--ac:#f3ede4}
+.head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:start;margin-bottom:clamp(36px,4vw,64px)}
+.head .h2{grid-column:1/7}
+.head .sub{grid-column:8/13;margin-top:.7em;max-width:50ch}
+.pr .head{margin-bottom:0}
+.meta .ck{vertical-align:-2px;margin-right:8px;color:var(--ac);flex:none}
+.im{position:relative;overflow:hidden;background:#2a2321}
+
+/* кнопка-ссылка: подчёркнутая, мелкая */
+.lk{position:relative;display:inline-flex;justify-content:space-between;align-items:center;gap:28px;padding:0 0 10px;font:500 11px/1.2 var(--f);letter-spacing:.06em;text-transform:uppercase;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+.lk::before,.lk::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor}
+.lk::before{opacity:.3}
+.lk::after{transform-origin:0 50%;transition:transform .9s var(--io)}
+.lk:hover::after{animation:lkline .9s var(--io)}
+@keyframes lkline{0%{transform-origin:100% 50%;transform:scaleX(1)}49%{transform-origin:100% 50%;transform:scaleX(0)}50%{transform-origin:0 50%;transform:scaleX(0)}100%{transform-origin:0 50%;transform:scaleX(1)}}
+.lk .ar{position:relative;width:26px;height:9px;flex:none;overflow:hidden}
+.lk .ar::before,.lk .ar::after{content:"";position:absolute;top:0;left:0;width:26px;height:9px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 9'%3E%3Cpath d='M0 4.5h25M21 1l4 3.5-4 3.5' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") no-repeat center/26px 9px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 9'%3E%3Cpath d='M0 4.5h25M21 1l4 3.5-4 3.5' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E") no-repeat center/26px 9px;transition:transform .9s var(--io)}
+.lk .ar::after{transform:translateX(-110%)}
+.lk:hover .ar::before{transform:translateX(110%)}.lk:hover .ar::after{transform:none}
+.lk:focus-visible{outline:1px solid currentColor;outline-offset:6px}
+
+/* ===== форматы: стопка карточек на весь экран ===== */
+.pr{padding-bottom:0}
+.stack{margin:clamp(56px,6vw,96px) calc(-1 * var(--pad)) 0}
+.card{position:sticky;top:var(--hdr);display:block;width:100%;height:calc(100svh - var(--hdr));min-height:520px;overflow:hidden;margin:0 0 8vh;padding:0;border:0;background:#2a2220;color:var(--cream);font:inherit;text-align:left;scroll-margin-top:var(--hdr)}
+.card:last-child{margin-bottom:0}
+.card::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(23,18,17,.82),rgba(23,18,17,0) 58%)}
+.card .ph img{transform:scale(1.06);will-change:transform}
+.card .shade{position:absolute;inset:0;z-index:3;background:var(--ink);opacity:0;pointer-events:none;will-change:opacity}
+.card .bar{position:absolute;z-index:2;left:var(--pad);top:clamp(28px,3.4vw,48px);width:120px;height:1px;background:rgba(243,237,228,.25)}
+.card .bar i{position:absolute;inset:0;background:var(--ac);transform-origin:0 50%}
+.card .ct{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(32px,6vh,72px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:end;will-change:transform,opacity}
+.card .ttl{grid-column:1/8}
+.card .ds{grid-column:9/13}
+.card .meta{display:flex;align-items:center;margin-bottom:14px;color:var(--cream)}
+.card .meta .ck{margin-right:8px;color:var(--ac)}
+.card h3{font-size:clamp(34px,3.8vw,62px);line-height:1.03;letter-spacing:-.02em;max-width:16ch}
+.card .ds p{font-size:15px;line-height:1.55;color:var(--c2);max-width:36ch}
+.cur{position:fixed;left:0;top:0;z-index:1500;width:0;height:0;pointer-events:none;will-change:transform;transform:translate3d(-300px,-300px,0)}
+.cur i{position:absolute;left:-52px;top:-52px;width:104px;height:104px;border-radius:50%;background:var(--cream);color:#1c1715;display:flex;align-items:center;justify-content:center;font:500 11px/1 var(--f);letter-spacing:.06em;text-transform:uppercase;transform:scale(0);transition:transform .45s cubic-bezier(.25,1,.5,1)}
+.cur.on i{transform:scale(1)}
+@media (hover:hover) and (pointer:fine){.lnk,.lnk *{cursor:none}}
+
+/* ===== приборы: две большие карточки ===== */
+.eq-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap) clamp(24px,3vw,48px);align-items:start}
+.eq-c .im{aspect-ratio:16/10}
+.eq-c .meta{display:block;margin-top:22px;max-width:48ch}
+.eq-c h3{margin-top:10px;font-size:clamp(28px,2.6vw,42px)}
+.eq-c .txt{margin-top:14px;max-width:52ch;font-size:15px;line-height:1.6}
+.eq-c .lk{margin-top:clamp(20px,2vw,28px);min-width:200px}
+
+/* ===== руководитель ===== */
+.ld{padding-bottom:0}
+.ld-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:start}
+.ld-im{grid-column:1/6;position:relative;overflow:hidden;aspect-ratio:576/510;background:#2a2321}
+.ld-t{grid-column:7/13}
+.ld-t .meta{display:block;margin-bottom:14px}
+.ld-t .sub{margin-top:12px}
+.ld-p{margin-top:clamp(22px,2.2vw,32px);display:flex;flex-direction:column;gap:16px;max-width:56ch}
+.ld-p .txt{font-size:15px;line-height:1.65}
+.ld-t .lk{margin-top:clamp(24px,2.4vw,36px)}
+.ld-w{position:relative;overflow:hidden;margin:clamp(56px,6vw,104px) calc(-1 * var(--pad)) 0;aspect-ratio:1920/760;background:#2a2321}
+
+/* ===== консультанты ===== */
+.sc-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap) clamp(16px,2vw,32px)}
+.pc .im{aspect-ratio:4/5;margin-bottom:20px}
+.pc .im img{filter:grayscale(.15);transition:transform 1.8s var(--ease)}
+.pc .meta{margin-top:10px;font-size:13px;line-height:1.5;max-width:40ch}
+.pc>p:not(.meta){margin-top:12px;font-size:14px;line-height:1.55;color:var(--c2);max-width:40ch}
+.pc .fine{display:block;margin-top:10px;font-size:12px}
+
+/* ===== наука: вопросы и ответы ===== */
+.sci{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:start}
+.sci-h{grid-column:1/5;position:sticky;top:calc(var(--hdr) + 40px)}
+.sci-h .h2{max-width:12ch}
+.sci-h .sub{margin-top:16px;max-width:30ch}
+.sci-h .lk{margin-top:clamp(24px,2.6vw,36px)}
+.faq{grid-column:6/13;border-top:1px solid var(--line)}
+.ac{border-bottom:1px solid var(--line)}
+.ac-h{position:relative;display:block;width:100%;padding:24px 48px 24px 0;background:none;border:0;color:var(--cream);font:inherit;text-align:left;cursor:pointer;transition:opacity .4s}
+.ac-h:hover{opacity:.7}
+.ac-h h3{font-size:clamp(20px,1.7vw,27px);line-height:1.2}
+.ac-h .meta{display:block;margin-top:6px;font-size:13px}
+.ac-h i{position:absolute;right:4px;top:50%;width:13px;height:13px;margin-top:-7px}
+.ac-h i::before,.ac-h i::after{content:"";position:absolute;left:0;top:6px;width:13px;height:1px;background:currentColor;transition:transform .7s var(--io)}
+.ac-h i::before{transform:rotate(90deg)}
+.ac-h[aria-expanded=true] i::before{transform:rotate(0)}
+.ac-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--io)}
+.ac-h[aria-expanded=true]+.ac-b{grid-template-rows:1fr}
+.ac-i{overflow:hidden}
+.ac-c{padding:0 48px 28px 0;display:flex;flex-direction:column;gap:14px}
+.ac-c .txt{max-width:62ch;font-size:15px}
+.ac-c h4{margin:14px 0 0;font-weight:400;font-size:16px;color:var(--cream)}
+.ac-c .src a{color:var(--cream)}
+.ac-h:focus-visible{outline:1px solid var(--cream);outline-offset:-1px}
+
+.rt{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}
+.rt th{text-align:left;font-weight:400;color:var(--c3);padding:0 16px 10px 0}
+.rt td{padding:12px 16px 12px 0;border-top:1px solid var(--line);color:var(--c2);vertical-align:top}
+.rt td:first-child{color:var(--cream);white-space:nowrap}
+.rt td:nth-child(2){white-space:nowrap}
+.src li{padding:12px 0;border-top:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--c3);overflow-wrap:anywhere}
+.src li>span{display:block;margin-bottom:4px;font-size:14px;color:var(--c2);overflow-wrap:normal}
+.src a{border-bottom:1px solid rgba(243,237,228,.25);transition:color .4s,border-color .4s}
+
+
+/* ===== как договориться ===== */
+.rq-g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:stretch}
+.rq-im{grid-column:1/7;position:relative;overflow:hidden;margin:0;min-height:min(86svh,780px);background:#2a2321}
+.rq-im::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,9,8,.82),rgba(12,9,8,0) 42%);pointer-events:none}
+.rq-im .ph>img{object-position:42% 50%}
+.rq-im figcaption{position:absolute;z-index:2;left:clamp(20px,2vw,32px);right:clamp(20px,2vw,32px);bottom:clamp(20px,2vw,32px);font-size:14px;line-height:1.5;color:#f3ede4}
+.rq-im figcaption b{display:block;font-weight:300;font-size:clamp(30px,3.2vw,54px);line-height:1.05;letter-spacing:-.025em}
+.rq-im figcaption span{display:block;margin-top:12px;font-size:13px;color:rgba(243,237,228,.55)}
+.rq-p{grid-column:8/13;display:flex;flex-direction:column;justify-content:center}
+.rq-p .h2{max-width:14ch}
+.rq-p .sub{margin-top:18px;max-width:44ch}
+.rq-w{margin-top:clamp(20px,2vw,28px);font-size:15px;line-height:1.55;color:var(--c2);max-width:44ch}
+.rq-w a{color:var(--cream);border-bottom:1px solid rgba(243,237,228,.4)}
+#formWrap{margin-top:clamp(28px,3vw,44px)}
+#reqForm{display:grid;gap:20px}
+.fld{position:relative}
+.fld input,.fld textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--cream);font:inherit;font-size:17px;padding:26px 0 10px;border-radius:0;transition:border-color .5s;resize:none}
+.fld textarea{min-height:76px}
+.fld label{position:absolute;left:0;top:26px;font-size:15px;color:var(--c3);pointer-events:none;transition:top .6s var(--io),font-size .6s var(--io)}
+.fld input:focus,.fld textarea:focus{outline:none;border-bottom-color:var(--ac)}
+.fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:focus+label,.fld textarea:not(:placeholder-shown)+label{top:2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--c3);margin-top:4px}
+.consent input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--ac);flex:none}
+#reqForm .lk{margin-top:10px;justify-self:start;min-width:240px}
+.thanks{display:none}
+.done #reqForm{display:none}.done .thanks{display:block}
+.thanks p{font-weight:300;font-size:clamp(26px,2.4vw,38px);line-height:1.18;letter-spacing:-.01em}
+.rq-c{margin-top:clamp(28px,3vw,44px);font-size:14px;line-height:1.6;color:var(--c2)}
+.rq-c a{color:var(--cream);transition:color .4s}
+.rq-p .fine{margin-top:clamp(20px,2vw,28px)}
+
+/* ===== шторка: светлая ===== */
+.dr{position:fixed;inset:0;z-index:1200;visibility:hidden;pointer-events:none;transition:visibility 0s .8s}
+.dr.open{visibility:visible;pointer-events:auto;transition:none}
+.dr-bg{position:absolute;inset:0;background:rgba(10,8,7,.62);opacity:0;transition:opacity .6s var(--ease)}
+.dr.open .dr-bg{opacity:1}
+.dr-p{--ink:#ece5da;--ink2:#ece5da;--cream:#1c1715;--c2:rgba(28,23,21,.82);--c3:rgba(28,23,21,.62);--line:rgba(28,23,21,.16);--ac:#1c1715;
+ position:absolute;top:0;right:0;bottom:0;width:min(720px,100%);background:#ece5da;color:#1c1715;overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);transition:transform .8s var(--io)}
+.dr.open .dr-p{transform:none}
+.dr-x{position:sticky;top:0;z-index:5;height:0}
+.dr-x button{position:absolute;top:18px;right:clamp(18px,2.4vw,32px);padding:10px 16px;border:0;border-radius:999px;background:rgba(236,229,218,.92);color:#1c1715;font:500 11px/1 var(--f);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.dr-c{padding:0 0 clamp(40px,4vw,64px)}
+.dx-im{position:relative;aspect-ratio:16/10;overflow:hidden;background:#d8cfc1}
+.dx-im img{width:100%;height:100%;object-fit:cover;display:block}
+.dx-b{padding:clamp(24px,2.6vw,36px) clamp(24px,3vw,44px) 0;display:flex;flex-direction:column;gap:clamp(26px,2.8vw,38px)}
+.dx-b>.meta{display:flex;align-items:center;margin:0;color:var(--c2)}
+.dx-b>.meta .ck{color:var(--ac);margin-right:8px}
+.dx-b h2{margin:-14px 0 0;font-weight:300;font-size:clamp(30px,2.6vw,44px);line-height:1.06;letter-spacing:-.02em}
+.dx-b .lead2{margin:-10px 0 0;font-size:17px;line-height:1.55;font-weight:300;color:var(--c2)}
+.dx-f>div,.fx>div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.5}
+.dx-f,.fx{margin:0;border-bottom:1px solid var(--line)}
+.dx-f dt,.fx dt{color:var(--c3)}
+.dx-f dd,.fx dd{margin:0;color:var(--c2)}
+.dx-i{display:flex;flex-direction:column;gap:12px}
+.dx-i .txt,.dx-n .txt{font-size:15px;line-height:1.6;max-width:none;color:var(--c2)}
+.dx-s h3,.dx-n h3{font-size:clamp(20px,1.5vw,24px);line-height:1.2;margin-bottom:10px}
+.stp{list-style:none;margin:0;padding:0;counter-reset:st}
+.stp li{counter-increment:st;position:relative;display:grid;gap:4px;padding:14px 0 14px 40px;border-top:1px solid var(--line);font-size:14px;line-height:1.55}
+.stp li::before{content:counter(st);position:absolute;left:0;top:12px;font-weight:300;font-size:22px;line-height:1.1;color:var(--ac)}
+.stp b{font-weight:500;color:var(--cream)}
+.stp span{color:var(--c2)}
+.dx-g{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * clamp(24px,3vw,44px));padding:0 clamp(24px,3vw,44px);scroll-padding-left:clamp(24px,3vw,44px);scrollbar-width:none}
+.dx-g::-webkit-scrollbar{display:none}
+.dx-g figure{flex:none;width:72%;margin:0;scroll-snap-align:start}
+.dx-g .im{aspect-ratio:3/2}
+.dx-g figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:var(--c3)}
+.dx-g .meta{display:block;margin-bottom:2px;font-size:12px}
+.dx-n{display:flex;flex-direction:column;gap:24px}
+.dx-b>.lk{align-self:flex-start;min-width:220px}
+.dr-c .src a{color:var(--cream);border-bottom:1px solid rgba(28,23,21,.35)}
+.dr.open .dr-c>*{animation:drin .9s var(--ease) both}
+@keyframes drin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+html.dr-lock,html.dr-lock body{overflow:hidden}
+
+@media (hover:hover){
+ .pc:hover .im img{transform:scale(1.04)}
+ .rq-w a:hover,.rq-c a:hover{color:var(--ac)}
+ .src a:hover{color:var(--cream);border-color:currentColor}
+}
+@media (max-width:1000px){
+ .head{grid-template-columns:1fr}.head .h2,.head .sub{grid-column:1/-1}.head .sub{margin-top:0}
+ .card .ct{grid-template-columns:1fr}.card .ttl,.card .ds{grid-column:1/-1}.card .ds{margin-top:14px}
+ .eq-g{grid-template-columns:1fr}
+ .ld-g{grid-template-columns:1fr;gap:32px}.ld-im,.ld-t{grid-column:1/-1}
+ .sci{grid-template-columns:1fr}.sci-h,.faq{grid-column:1/-1}.sci-h{position:static;margin-bottom:clamp(24px,3vw,40px)}
+ .rq-g{grid-template-columns:1fr}.rq-p,.rq-im{grid-column:1/-1}.rq-im{min-height:0;aspect-ratio:16/10}
+}
+@media (max-width:820px){
+ :root{--hdr:64px;--sec:64px}
+ .hero .cap{bottom:max(28px,env(safe-area-inset-bottom));align-items:stretch}
+ .hero .side{margin-top:16px;max-width:none}
+ .hero .mk{font-size:clamp(36px,11vw,72px);margin-left:-.04em}
+ .hero .lead{font-size:clamp(16px,4.4vw,19px)}
+ .hero .acts{flex-direction:column;align-items:stretch;gap:8px;margin-top:20px}
+ .hero .btn{width:100%;height:46px;padding:0 20px;font-size:10.5px;letter-spacing:.12em}
+ .hero .btn:not(.fill){border-color:rgba(243,237,228,.3);background:rgba(14,11,10,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+ .h2{font-size:29px;max-width:none}
+ .card{min-height:460px}.card .ct{bottom:36px}.card h3{font-size:30px}
+ .ld-w{aspect-ratio:4/3}
+ .sc-g{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * var(--pad));padding:0 var(--pad);scroll-padding-left:var(--pad);scrollbar-width:none;gap:14px}
+ .sc-g::-webkit-scrollbar{display:none}
+ .pc{flex:none;width:72vw;max-width:320px;scroll-snap-align:start}
+ .ac-h{padding:18px 40px 18px 0}.ac-c{padding-right:0}
+ .rt td:nth-child(2){white-space:normal}
+ .rq-g{display:flex;flex-direction:column;gap:32px}
+ .rq-im{aspect-ratio:6/5}
+ .dr-p{top:auto;height:92svh;width:100%;transform:translateY(100%)}
+ .dx-f>div,.fx>div{grid-template-columns:104px 1fr;gap:12px}
+}
+@media (prefers-reduced-motion:no-preference){
+ .hero .ph>img{animation:kb 26s ease-in-out infinite alternate}
+}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.1)}}
+html.rq-in .cimh-sticky{transform:translateY(100%)!important}
+.hero .ph video{opacity:0;transition:opacity 1.6s}.hero.live .ph video{opacity:1}
+.lt{background:#ece5da;color:#1c1715;--ink:#ece5da;--cream:#1c1715;--c2:rgba(28,23,21,.8);--c3:rgba(28,23,21,.62);--line:rgba(28,23,21,.16)}
+
+/* ===== пятая порция ===== */
+.hero::after{background:linear-gradient(to right,rgba(14,11,10,.55),rgba(14,11,10,0) 62%),linear-gradient(to top,var(--ink) 0%,var(--ink) 4%,rgba(28,23,21,.9) 14%,rgba(14,11,10,.5) 40%,rgba(14,11,10,.12) 68%,rgba(14,11,10,.5) 100%)}
+.hero .acts .lk{min-width:220px;color:var(--cream)}
+.pr{padding-top:clamp(120px,12vw,200px)}
+.card .ct{bottom:clamp(64px,12vh,140px)}
+.eq{padding-top:clamp(120px,12vw,200px)}
+.eq-l{border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:center;width:100%;padding:26px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left;position:relative}
+.prow h3{grid-column:1/6;font-size:clamp(26px,2.4vw,38px);transition:transform .9s var(--io)}
+.prow p{grid-column:6/10;font-size:14px;line-height:1.5;color:var(--c2);padding-right:24px}
+.prow .th{grid-column:11/13;justify-self:end;width:100%;max-width:200px;aspect-ratio:3/2;position:relative;overflow:hidden;background:#2a2321}
+.prow .th .ph img{transition:transform 1.4s var(--ease)}
+.prow:hover h3{transform:translateX(18px)}.prow:hover .th .ph img{transform:scale(1.07)}
+.ld-m{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--io)}
+.ld-m.open{grid-template-rows:1fr}
+.ld-m>div{overflow:hidden}
+.ld-mi{display:flex;flex-direction:column;gap:16px}
+.ld-p{gap:0}.ld-p>.lk{align-self:flex-start;margin-top:22px}
+.ld-m.open .ld-mi{padding-top:16px}
+.ld-p .txt{margin:0}
+.ld-w::after{content:"";position:absolute;inset:0;background:rgba(14,11,10,.5);pointer-events:none}
+.sc .head{grid-template-columns:1fr}.sc .head .h2,.sc .head .sub{grid-column:1/-1}.sc .head .sub{margin-top:0;max-width:64ch}
+.sc-g{max-width:1000px}
+.pc .im{aspect-ratio:1/1}
+.rq-g{align-items:start}
+.rq-im{min-height:0;aspect-ratio:4/5;position:sticky;top:calc(var(--hdr) + 24px)}
+.rq-im::after{display:none}
+.rq-im figcaption{text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.rq-im figcaption b{font-size:clamp(26px,2.4vw,40px)}
+.rq-p{justify-content:flex-start}
+#formWrap{margin-top:clamp(22px,2.4vw,32px)}
+#reqForm{gap:10px}
+.fld input,.fld textarea{padding:22px 0 8px;font-size:16px}
+.fld label{top:22px}
+.fld textarea{min-height:60px}
+#reqForm .lk{margin-top:14px}
+@media (max-width:1000px){.rq-im{position:relative;top:0}}
+@media (max-width:820px){
+ .pr,.eq{padding-top:88px}
+ .card .ct{bottom:56px}
+ .prow{grid-template-columns:84px 1fr;gap:6px 16px;padding:20px 0}
+ .prow .th{grid-column:1;grid-row:1/3;max-width:none}
+ .prow h3{grid-column:2;grid-row:1}.prow p{grid-column:2;grid-row:2;padding:0}
+ .pc .im{aspect-ratio:1/1}
+ .rq-im{aspect-ratio:6/5}
+ .hero .acts .lk{align-self:flex-start}
+}
+
+/* ===== шестая порция ===== */
+.h2 em{color:inherit;font-style:normal}
+.hero .side{margin-top:clamp(36px,3.8vw,60px)}
+.head{display:block}
+.head .h2{max-width:none}
+.head .sub{margin-top:clamp(18px,1.8vw,26px);max-width:48ch}
+.eq-l .prow p{font-size:clamp(15px,1.15vw,18px);line-height:1.5}
+.prow h3{grid-column:1/6}.prow p{grid-column:6/11}.prow .th{grid-column:11/13}
+/* шторка */
+.dr-p .btn{align-self:flex-start;border-color:rgba(28,23,21,.45);color:#1c1715}
+.dr-p .btn:hover{background:#1c1715;color:#ece5da;border-color:#1c1715}
+.dr-x button{display:grid;place-items:center;width:56px;height:56px;padding:0;border-radius:50%;background:#1c1715;color:#f3ede4;top:18px;right:clamp(18px,2.4vw,32px);transition:transform .5s var(--ease)}
+.dr-x button:hover{transform:rotate(90deg)}
+.dx-b{padding-top:clamp(84px,7vw,104px)}
+.dr-c,.dr-c *{font-weight:400}
+.dr-c h2,.dr-c h3{font-weight:300}
+.dx-b .lead2{font-size:17px;line-height:1.55;color:var(--c2)}
+.stp b{font-weight:400;font-size:16px}
+.stp li::before{font-weight:300}
+.dx-g figcaption,.dx-g .meta,.dx-f,.fx,.stp span,.dx-i .txt,.dx-n .txt{font-family:inherit;font-size:15px;line-height:1.55}
+.dx-g .meta{font-size:13px}
+/* руководитель */
+.ld-g{align-items:start}
+.ld-im{grid-column:1/5;position:sticky;top:calc(var(--hdr) + 24px)}
+.ld-t{grid-column:6/13}
+.ld-p{max-width:none;gap:18px}
+.ld-p .txt{font-size:16px;line-height:1.65;max-width:70ch}
+.ld-p>.lk{margin-top:0}
+.ld-t>.lk{margin-top:clamp(26px,2.6vw,38px)}
+.ld-w{aspect-ratio:1920/720}
+/* консультанты */
+.sc-g{max-width:none;gap:clamp(40px,4vw,64px) clamp(32px,4vw,64px)}
+.pc .im{aspect-ratio:4/5}
+.pc .meta{margin-top:14px}
+.pc>p:not(.meta){margin-top:18px;line-height:1.6}
+.pc .more{margin-top:22px}
+/* наука: заголовок в одну строку, список на всю ширину */
+.sci{display:block}
+.sci-h{position:static;margin-bottom:clamp(40px,4vw,64px)}
+.sci-h .h2{max-width:none;white-space:nowrap}
+.sci-h .sub{max-width:44ch}
+.faq{margin:0}
+/* контакты: как на бизнесе, половина экрана фото */
+.rq-im{grid-column:1/7;aspect-ratio:auto;height:min(calc(100svh - var(--hdr) - 48px),720px);min-height:0}
+.rq-im::after{display:block;background:linear-gradient(to top,rgba(10,8,7,.78),rgba(10,8,7,0) 48%)}
+@media (max-width:1000px){.sci-h .h2{white-space:normal}.ld-im{position:relative;top:0;grid-column:1/-1}.ld-t{grid-column:1/-1}.rq-im{position:relative;top:0;height:auto;aspect-ratio:16/10}}
+@media (max-width:820px){.rq-im{aspect-ratio:6/5}.ld-w{aspect-ratio:4/3}.dx-b{padding-top:88px}.dr-x button{width:48px;height:48px}}
+
+/* ===== седьмая порция ===== */
+.hero .acts{margin-top:clamp(40px,4.2vw,64px)}
+.card{top:0;height:100svh;margin-bottom:0;scroll-margin-top:0}
+.eq .head .h2{font-size:clamp(26px,2.6vw,44px);max-width:34ch;line-height:1.15}
+/* команда: единая сетка */
+.ld-im{grid-column:1/6}
+.ld-t{grid-column:7/13}
+.ld-w img{filter:grayscale(1)}
+.ld-im img,.pc .im img{filter:none}
+.ld{padding-bottom:var(--sec)}
+.sc{padding-top:0}
+.sc .head{margin-bottom:clamp(32px,3.4vw,52px)}
+.sc-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);max-width:none;align-items:start}
+.pc .im{aspect-ratio:4/5;margin-bottom:0}
+.pc h3{margin-top:18px;font-size:clamp(24px,2vw,32px)}
+.pc .meta{margin-top:8px;font-size:13px;line-height:1.5;color:var(--c3)}
+.pc-b{margin-top:18px;min-width:150px}
+.pc-m{display:grid;grid-template-rows:0fr;transition:grid-template-rows .8s var(--io)}
+.pc-m.open{grid-template-rows:1fr}
+.pc-m>div{overflow:hidden}
+.pc-i{padding-top:18px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.pc-i p{font-size:14px;line-height:1.6;color:var(--c2);margin:0}
+.pc-i .more{margin:4px 0 0}
+.sc .ld-w{margin-top:clamp(64px,7vw,120px)}
+.ld-w::after{background:rgba(14,11,10,.55)}
+/* вопросы: узкий ответ */
+.ac-c{margin-left:33.333%;padding-right:48px}
+/* тёмные блоки в конце */
+#science,#contact{background:#0f0b0a}
+#contact .fld input,#contact .fld textarea{color:#f3ede4}
+#reqForm .btn{justify-self:start;height:52px;padding:0 36px;margin-top:10px}
+@media (max-width:820px){
+ .sc-g{display:flex}
+ .ac-c{margin-left:0;padding-right:0}
+ .card{height:100svh}
+}
+
+/* ===== восьмая порция ===== */
+.sc{padding-bottom:0}
+.sc .ld-w{margin-bottom:0}
+.ld-g{align-items:stretch}
+.ld-im{position:relative;top:0;aspect-ratio:auto;min-height:480px}
+.ld-im .ph{position:absolute;inset:0}
+.pc{position:relative}
+.pc-r{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:18px}
+.pc-r h3{margin:0}
+.pc-i-b{flex:none;display:grid;place-items:center;width:26px;height:26px;margin-top:4px;border:1px solid rgba(243,237,228,.45);border-radius:50%;background:none;color:var(--cream);font:italic 400 13px/1 serif;cursor:pointer;transition:background .4s,color .4s}
+.pc-i-b:hover,.pc-i-b[aria-expanded=true]{background:var(--cream);color:#1c1715}
+.pc-tip{position:absolute;z-index:6;right:0;top:calc(100% - 4px);width:min(340px,100%);padding:20px 22px;background:#ece5da;color:#1c1715;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s .4s}
+.pc-tip.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.pc-tip p{margin:0 0 12px;font-size:14px;line-height:1.55;color:#1c1715}
+.pc-tip .more,.pc-tip .fine{color:rgba(28,23,21,.7);font-size:12.5px}
+.pc-tip .more{display:inline-block;border-bottom:1px solid rgba(28,23,21,.35)}
+.pc-tip .fine{display:block;margin-top:8px}
+@media (max-width:1000px){.ld-im{aspect-ratio:4/5;min-height:0}}
+
+/* ===== девятая порция ===== */
+.prow{align-items:start}
+.prow h3{grid-column:1/5}
+.prow p{grid-column:5/11;font-size:clamp(14px,1.05vw,16px);line-height:1.6;padding-right:0}
+.prow .th{grid-column:11/13;max-width:220px}
+.prow .th::after{content:"";position:absolute;inset:0;background:rgba(14,11,10,.5);pointer-events:none}
+.ld{padding-bottom:clamp(120px,12vw,200px)}
+.sc-g{margin-bottom:0}
+.sc .ld-w{margin-top:clamp(120px,12vw,200px)}
+#science{padding-top:clamp(120px,12vw,200px)}
+.pc-r{justify-content:flex-start;gap:15px}
+.pc-i-b{width:20px;height:20px;margin-top:6px;font-size:11px}
+.pc-tip{right:auto;left:0}
+@media (max-width:1000px){
+ .ld-im{grid-column:1/-1}.ld-t{grid-column:1/-1}
+ .sc-g{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:820px){
+ .hero .mk{font-size:clamp(34px,9.4vw,60px);margin-left:0}
+ .prow{grid-template-columns:84px 1fr;align-items:start}
+ .prow .th{grid-row:1/3}
+ .prow p{font-size:14px;margin-top:6px}
+ .ld{padding-bottom:88px}.sc .ld-w{margin-top:88px}#science{padding-top:88px}
+ .sc-g{display:flex}
+ .pc-tip{width:min(300px,78vw)}
+ .eq .head .h2{font-size:24px}
+}
+@media (max-width:1000px){.fg{grid-template-columns:1fr 1fr 1fr}}
+@media (max-width:820px){.fg{grid-template-columns:1fr 1fr;row-gap:36px}}
+@media (max-width:820px){
+ .prow{grid-template-columns:72px 1fr;gap:12px 16px;align-items:center}
+ .prow .th{grid-column:1;grid-row:1;max-width:none}
+ .prow h3{grid-column:2;grid-row:1}
+ .prow p{grid-column:1/-1;grid-row:2;margin:0}
+}
+.eq .head .h2{line-height:1.26}
+.eq .head .h2 .w{padding-bottom:.12em;margin-bottom:-.12em}
+
+/* ===== мобильная версия: переверстка ===== */
+.cimh-sticky{display:none!important}
+@media (max-width:820px){
+ body{font-size:16px}
+ .meta{font-size:14px}
+ .head{margin-bottom:28px}
+ .head .sub,.sub{font-size:16px;line-height:1.5}
+ .card{height:100svh;min-height:520px}
+ .card .ct{bottom:28px;gap:0}
+ .card .meta{font-size:14px;margin-bottom:10px}
+ .card h3{font-size:30px}
+ .card .ds{margin-top:12px}
+ .card .ds p{font-size:16px;line-height:1.5}
+ .eq .head .h2{font-size:24px}
+ .prow h3{font-size:26px}
+ .prow p{font-size:16px;line-height:1.5}
+ .ld-p .txt{font-size:16px}
+ .sc-g{overflow-y:hidden;align-items:flex-start}
+ .pc{width:78vw;max-width:340px}
+ .pc .im{aspect-ratio:4/5}
+ .pc h3{font-size:26px}
+ .pc .meta{font-size:14px}
+ .pc-i-b{width:24px;height:24px;font-size:12px}
+ .pc-tip{position:static;display:none;width:auto;margin-top:12px;opacity:1;visibility:visible;transform:none;transition:none}
+ .pc-tip.open{display:block}
+ .ld-w{aspect-ratio:4/5}
+ .ac-h h3{font-size:22px}
+ .ac-h .meta{font-size:14px}
+ .ac-c .txt,.ac-c p{font-size:16px}
+ .rq-g{gap:28px;align-items:stretch}
+ .rq-im{width:100%}
+ .rq-im{height:auto;aspect-ratio:4/5;position:relative;top:0;min-height:0;display:block}
+ .rq-im figcaption b{font-size:28px}
+ .rq-im figcaption span{font-size:14px}
+ .rq-w{font-size:16px}
+ .consent{font-size:14px}
+ .fld input,.fld textarea{font-size:17px}
+}
+
+/* ===== правки: кнопки на карточках, воздух, анимации ===== */
+.js .rm{transition:clip-path 1.2s var(--io)}
+.card{margin-bottom:20vh}.card:last-child{margin-bottom:0}
+.cb{display:none}
+@media (hover:none),(max-width:820px){
+ .cb{display:inline-flex;align-items:center;justify-content:center;height:44px;margin-top:18px;padding:0 24px;border:1px solid rgba(243,237,228,.55);font:500 11px/1 var(--f);letter-spacing:.1em;text-transform:uppercase;color:var(--cream);background:rgba(14,11,10,.25)}
+}
+.eq .head{margin-bottom:clamp(64px,6vw,96px)}
+@media (max-width:820px){
+ .card{margin-bottom:42svh}.card:last-child{margin-bottom:0}
+ .card .ct{bottom:72px}
+ .head .sub{font-size:18px;line-height:1.5}
+ .eq .head{margin-bottom:64px}
+ .ld{padding-bottom:120px}
+ .sc .ld-w{margin-top:140px}
+ #science{padding-top:120px}
+ .ld-w{aspect-ratio:4/3}
+ .prow{padding:28px 0}
+}
+
+/* ===== правки: затемнение, отступ, фокус в списке вопросов ===== */
+#contact{padding-top:clamp(140px,13vw,220px)}
+.faq .ac{opacity:.42;transition:opacity .5s var(--ease)}
+.faq .ac.on,.faq .ac:has([aria-expanded=true]){opacity:1}
+@media (max-width:820px){
+ #contact{padding-top:120px}
+ .card::before{background:linear-gradient(to top,rgba(14,11,10,.94) 0%,rgba(14,11,10,.82) 42%,rgba(14,11,10,.35) 72%,rgba(14,11,10,.1) 100%)}
+}
+#contact{padding-top:var(--sec)}
+@media (max-width:820px){#contact{padding-top:var(--sec)}.rq-g{gap:64px}}
+/* Тильда: контейнер страницы с overflow:hidden ломает sticky-карточки */
+#allrecords.t-records{overflow:visible!important}
+
+/* ===== кнопки как на главной, строки приборов уже ===== */
+.hero .acts .btn{min-width:0}
+.ld-t>.btn{margin-top:clamp(26px,2.6vw,38px)}
+.prow h3{grid-column:1/5}
+.prow p{grid-column:5/9;max-width:none}
+.prow .th{grid-column:11/13}
+@media (max-width:820px){.prow p{grid-column:1/-1}.hero .acts .btn{width:100%}}
+
+/* ===== подсказка «листайте» у консультантов (мобильная) ===== */
+.sc-h{display:none}
+@media (max-width:820px){
+ .sc-h{display:flex;align-items:center;gap:16px;margin-top:26px;padding:0 var(--pad)}
+ .sc-t{flex:1;height:2px;background:rgba(243,237,228,.18);position:relative;overflow:hidden}
+ .sc-t i{position:absolute;left:0;top:0;height:100%;width:34%;background:var(--cream);transform:translateX(0)}
+ .sc-w{flex:none;font-size:13px;color:var(--c3);animation:scw 1.8s ease-in-out infinite}
+ .sc-w::after{content:" \2192"}
+ .sc-h.used .sc-w{animation:none;opacity:.5}
+}
+@keyframes scw{0%,100%{transform:none}50%{transform:translateX(6px)}}
+
+/* ===== правки 18.12: консультанты, приборы на мобильном, Адриан, отступы героя ===== */
+.hero .side{margin-top:clamp(12px,1.2vw,18px)}
+.hero .acts{margin-top:clamp(20px,1.9vw,28px)}
+.ld-t .meta,.ld-t .sub{font-size:clamp(14px,1.05vw,16px);line-height:1.6}
+.ld-t .meta{color:var(--c3)}
+.ld-t .sub{color:var(--cream)}
+.ld-p .txt{font-size:clamp(14px,1.05vw,16px);line-height:1.6;color:var(--c2)}
+@media (max-width:820px){
+ .hero .side{margin-top:12px}
+ .hero .acts{margin-top:16px}
+ .sc-g{gap:28px}
+ .sc-h{padding:0}
+ .prow{grid-template-columns:72px 1fr;gap:12px 16px;align-items:center;padding:24px 0}
+ .prow .th{grid-column:1;grid-row:1;max-width:none;width:72px;justify-self:start}
+ .prow h3{grid-column:2;grid-row:1;font-size:24px;line-height:1.15}
+ .prow p{grid-column:1/-1;grid-row:2;font-size:16px;line-height:1.5;margin:0;padding:0;max-width:none}
+ .ld-t .meta,.ld-t .sub{font-size:16px;line-height:1.5}
+ .ld-p .txt{font-size:16px;line-height:1.5}
+}
+
+/* ===== правки: кнопка Адриана в сетке, воздух в первом экране ===== */
+.hero .lead{line-height:1.32}
+.hero .side{margin-top:clamp(20px,2vw,30px)}
+.hero .acts{margin-top:clamp(28px,2.6vw,40px)}
+@media (max-width:820px){
+ .hero .lead{line-height:1.32}
+ .hero .side{margin-top:20px}
+ .hero .acts{margin-top:26px}
+ .ld-t>.btn{display:flex;width:100%;max-width:100%;min-width:0;padding:0 14px;text-align:center;white-space:normal;line-height:1.3;height:auto;min-height:52px}
+}
+.ld-im img,.pc .im img{filter:none!important}
+
+</style>
+<main id="top" data-cim-page data-label="Нейролаборатория" data-cta-text="Обсудить визит" data-cta-href="#contact">
+<section class="hero" id="hero">
+  <div class="ph" data-video="https://kinescope.io/iQxApoJN98abT1zhiujvAw/1080p"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/hero.jpg" fetchpriority="high" alt="Гостья в ЭЭГ-шапке смотрит на большую абстрактную картину"></div>
+  <div class="cap">
+    <h1 class="mk sp" aria-label="Нейролаборатория">Нейролаборатория</h1>
+    <div class="side">
+      <p class="lead sp">Здесь видно, как мозг и&nbsp;тело отвечают искусству. Вы надеваете лёгкий обруч, и&nbsp;картина на&nbsp;экране меняется вместе с&nbsp;вашим вниманием и&nbsp;пульсом</p>
+      <div class="acts rv t2"><a class="btn fill" href="#contact">Обсудить визит</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="pr" id="formats" data-nav="Форматы">
+  <div class="head">
+    <h2 class="h2 sp">От пяти минут<br><em>до&nbsp;шести месяцев</em></h2>
+    <p class="sub rv t2">Можно заказать короткое демо, а&nbsp;можно что-то подольше: пять&nbsp;форматов на&nbsp;разные поводы</p>
+  </div>
+  <div class="stack">
+    <button type="button" class="card lnk" data-d="f1" id="f1" aria-haspopup="dialog"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_f1_k1_v2.jpg" alt="Генеративная сцена, которую рисует обруч" loading="lazy"></div><span class="shade"></span><span class="bar"><i></i></span><div class="ct"><div class="ttl"><span class="meta"><svg class="ck" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1"/></svg>5–10 минут</span><h3>Пять минут в&nbsp;обруче</h3></div><div class="ds"><p>Сухие электроды работают прямо через волосы. Поворот головы ведёт кисть, пульс бьётся в&nbsp;узоре, спокойствие собирает частицы</p><span class="cb">Подробнее</span></div></div></button>
+    <button type="button" class="card lnk" data-d="f2" id="f2" aria-haspopup="dialog"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_ai_27.jpg" alt="Кадр промо-ролика нейролаборатории" loading="lazy"></div><span class="shade"></span><span class="bar"><i></i></span><div class="ct"><div class="ttl"><span class="meta"><svg class="ck" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1"/></svg>Около двух часов</span><h3>В&nbsp;поисках вдохновения</h3></div><div class="ds"><p>Чай, прогулка по&nbsp;залам, короткое исследование в&nbsp;обруче и&nbsp;разбор записи. Первый шаг в&nbsp;нейронауку, акцент выбираете сами: музыка, искусство или нейронаука</p><span class="cb">Подробнее</span></div></div></button>
+    <button type="button" class="card lnk" data-d="f3" id="f3" aria-haspopup="dialog"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_ai_08.jpg" alt="Кадр промо-ролика нейролаборатории" loading="lazy"></div><span class="shade"></span><span class="bar"><i></i></span><div class="ct"><div class="ttl"><span class="meta"><svg class="ck" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1"/></svg>Два дня</span><h3>Искусство и&nbsp;мозг</h3></div><div class="ds"><p>В&nbsp;зале вы выбираете три картины: ту, что нравится, ту, что нет, и&nbsp;ту, которую почти не&nbsp;замечаете. О&nbsp;каждой вы говорите с&nbsp;психологом, а&nbsp;приборы показывают, где отклик сильнее</p><span class="cb">Подробнее</span></div></div></button>
+    <button type="button" class="card lnk" data-d="f4" id="f4" aria-haspopup="dialog"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f4_cover.jpg" alt="Песочный сад сверху: узор, который шар вывел на песке" loading="lazy"></div><span class="shade"></span><span class="bar"><i></i></span><div class="ct"><div class="ttl"><span class="meta">Инсталляция у&nbsp;вас</span><h3>Тихая машина</h3></div><div class="ds"><p>Шар рисует на&nbsp;песке, маятник на&nbsp;бумаге, сфера держится в&nbsp;воздухе, пока человек спокоен. Проектируем такую машину для вашего пространства и&nbsp;учим ведущих</p><span class="cb">Подробнее</span></div></div></button>
+    <button type="button" class="card lnk" data-d="f5" id="f5" aria-haspopup="dialog"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_kp_03.jpg" alt="Кадр ролика об исследовании" loading="lazy"></div><span class="shade"></span><span class="bar"><i></i></span><div class="ct"><div class="ttl"><span class="meta"><svg class="ck" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1"/></svg>3 месяца курса и&nbsp;3&nbsp;месяца практики</span><h3>Из&nbsp;чего складываются наши состояния</h3></div><div class="ds"><p>Двенадцать недель о&nbsp;мозге, гормонах и&nbsp;состояниях с&nbsp;опытами на&nbsp;себе. Потом, по&nbsp;желанию, три месяца домашней лаборатории с&nbsp;кураторами</p><span class="cb">Подробнее</span></div></div></button>
+  </div>
+</section>
+
+<section class="eq" id="equipment" data-nav="Приборы">
+  <div class="head">
+    <h2 class="h2 sp">В&nbsp;лаборатории два уровня приборов: лёгкий обруч для живых сессий и&nbsp;вечеров и&nbsp;научный комплекс для исследований</h2>
+  </div>
+  <div class="eq-l">
+    <button type="button" class="prow lnk rv" data-d="e1" aria-haspopup="dialog"><h3>Обруч Neiry</h3><p>Затылочные электроды слышат альфа-ритм, по нему считается спокойствие. Височные добавляют асимметрию полушарий и&nbsp;мышечный сигнал, а&nbsp;сцена получает показатели десять раз в&nbsp;секунду</p><span class="th"><span class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/eq_neiry.jpg" alt="Обруч Neiry Headband: общий вид, позолоченные электроды крупным планом, обруч на манекене" loading="lazy"></span></span></button>
+    <button type="button" class="prow lnk rv" data-d="e2" aria-haspopup="dialog"><h3>Научный<br>комплекс КАПИ</h3><p>Комплекс записывает мозг, движения глаз и&nbsp;реакции тела. По&nbsp;этим данным видно, какая картина задела сильнее остальных и&nbsp;как развивался отклик</p><span class="th"><span class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/eq_kapi.jpg" alt="Научный комплекс КАПИ: кейс, электроды, очки-айтрекер" loading="lazy"></span></span></button>
+  </div>
+</section>
+
+<section class="ld" id="team" data-nav="Руководитель">
+  <div class="ld-g">
+    <div class="ld-im"><div class="ph px rm"><img src="https://raw.githubusercontent.com/antonivanovdesigner/cim/neurolab-page/neurolab/media/leader.jpg" alt="Андриан Мельников, основатель Центра&nbsp;искусств&nbsp;Москва" loading="lazy"></div></div>
+    <div class="ld-t">
+      <span class="meta rv">Руководитель проекта, основатель Центра&nbsp;искусств&nbsp;Москва</span>
+      <h2 class="h2 sp">Андриан Мельников</h2>
+      <p class="sub rv t1">Галерист, коллекционер, продюсер</p>
+      <div class="ld-p rv t2">
+        <p class="txt">Основал Центр&nbsp;искусств&nbsp;Москва и&nbsp;сам курирует его выставки. Картины для них дают частные собрания России и&nbsp;Европы, многие из&nbsp;этих работ широкий зритель раньше не&nbsp;видел.</p>
+                  <p class="txt">Член Международной конфедерации антикваров и&nbsp;арт-дилеров CINOA. Как куратор и&nbsp;экспонент работал на&nbsp;Парижской биеннале в&nbsp;Гран-Пале, на&nbsp;BRAFA в&nbsp;Брюсселе, Masterpiece в&nbsp;Лондоне и&nbsp;в&nbsp;салоне Point Art Monaco.</p>
+          <p class="txt">Вместе с&nbsp;учёными изучает, как искусство действует на&nbsp;человека: с&nbsp;Татьяной Черниговской, Александром Капланом, Константином Анохиным. Нейролаборатория работает в&nbsp;залах Центра на&nbsp;Волхонке и&nbsp;продолжает эту работу.</p>
+          <p class="txt">Ставит в&nbsp;Центре концерты для голограммы с&nbsp;симфоническим оркестром. Автор документального цикла «Путь к&nbsp;природе ума»: учёные и&nbsp;наставники созерцательных традиций говорят в&nbsp;нём о&nbsp;природе сознания.</p>
+      </div>
+      <a class="btn rv" href="https://nalanda.news/2024/04/21/path-to-the-nature-of-mind.html" target="_blank" rel="noopener">Смотреть цикл «Путь к&nbsp;природе ума»</a>
+    </div>
+  </div>
+</section>
+
+<section class="sc" id="scientists" data-nav="Консультанты">
+  <div class="head">
+    <h2 class="h2 sp">Консультанты<br>научных проектов Центра</h2>
+  </div>
+  <div class="sc-g">
+    <article class="pc rv"><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/PH_chernigovskaya.jpg" alt="Татьяна Черниговская" loading="lazy"></div></div><div class="pc-r"><h3>Татьяна Черниговская</h3><button type="button" class="pc-i-b" aria-label="О Татьяна Черниговская" aria-expanded="false" aria-controls="pc3">i</button></div><p class="meta">Доктор биологических наук, профессор СПбГУ, директор Института когнитивных исследований СПбГУ</p><div class="pc-tip" id="pc3" role="tooltip"><p>Исследует, как мозг работает с&nbsp;языком и&nbsp;как устроено сознание. Много лет рассказывает о&nbsp;науке о&nbsp;мозге широкой аудитории</p><a class="more" href="https://artesliberales.spbu.ru/contacts-ru/chernigovskaya" target="_blank" rel="noopener">Страница в&nbsp;СПбГУ</a></div></article>
+    <article class="pc rv"><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/PH_kaplan.jpg" alt="Александр Каплан" loading="lazy"></div></div><div class="pc-r"><h3>Александр Каплан</h3><button type="button" class="pc-i-b" aria-label="О Александр Каплан" aria-expanded="false" aria-controls="pc1">i</button></div><p class="meta">Доктор биологических наук, профессор, заведующий лабораторией нейрофизиологии и&nbsp;нейрокомпьютерных интерфейсов биологического факультета МГУ</p><div class="pc-tip" id="pc1" role="tooltip"><p>Много лет занимается нейрокомпьютерными интерфейсами. Его лаборатория участвовала в&nbsp;создании «НейроЧата»&nbsp;— системы, которая помогает общаться людям с&nbsp;тяжёлыми нарушениями движения и&nbsp;речи</p><a class="more" href="https://letopis.msu.ru/peoples/9050" target="_blank" rel="noopener">Летопись Московского университета</a></div></article>
+    <article class="pc rv"><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/PH_anokhin.jpg" alt="Константин Анохин" loading="lazy"></div></div><div class="pc-r"><h3>Константин Анохин</h3><button type="button" class="pc-i-b" aria-label="О Константин Анохин" aria-expanded="false" aria-controls="pc2">i</button></div><p class="meta">Академик РАН, директор Института перспективных исследований мозга МГУ</p><div class="pc-tip" id="pc2" role="tooltip"><p>Исследует, как мозг создаёт память и&nbsp;сознание. Автор теории когнитома: она описывает, как из&nbsp;работы нейронов складывается опыт человека</p><a class="more" href="https://nalanda.news/2024/07/24/osnova-put-k-prirode-uma-chast-ii.html" target="_blank" rel="noopener">«Основа», часть II</a><span class="fine">Фото: «Прямая речь»</span></div></article>
+  </div>
+  <div class="sc-h" aria-hidden="true"><span class="sc-t"><i></i></span><span class="sc-w">Листайте вбок</span></div>
+  <div class="ld-w"><div class="ph px rm big"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/leader_wide.jpg" alt="Андриан Мельников с командой научного проекта Центра" loading="lazy"></div></div>
+</section>
+<section class="sci" id="science" data-nav="Что измеряем">
+  <div class="sci-h">
+    <h2 class="h2 sp">Что мы измеряем <em>и&nbsp;как считаем</em></h2>
+    <p class="sub rv t1">Для тех, кому интересно, как это устроено</p>
+  </div>
+  <div class="faq rv">
+      <div class="ac">
+        <button type="button" class="ac-h" aria-expanded="false" aria-controls="ac1"><span class="ac-t"><h3>Какие сигналы мы снимаем</h3><span class="meta">ЭЭГ, пульс, движение, взгляд, кожа</span></span><i aria-hidden="true"></i></button>
+        <div class="ac-b" id="ac1"><div class="ac-i"><div class="ac-c">
+        <h4>Ритмы мозга</h4>
+        <p class="txt">Электроэнцефалограмма записывает электрическую активность коры мозга с&nbsp;поверхности головы. Ритмы в&nbsp;ней различают по&nbsp;частоте колебаний.</p>
+        <table class="rt"><thead><tr><th>Ритм</th><th>Частота</th><th>Когда он&nbsp;сильнее</th></tr></thead><tbody>
+          <tr><td>Тета</td><td>4–8 Гц</td><td>дремота, глубокое расслабление, работа памяти</td></tr>
+          <tr><td>Альфа</td><td>8–13 Гц</td><td>спокойное бодрствование, особенно с&nbsp;закрытыми глазами; ослабевает, когда вы сосредоточенно смотрите и&nbsp;думаете</td></tr>
+          <tr><td>SMR</td><td>12–15 Гц</td><td>спокойная неподвижность тела при ясной голове</td></tr>
+          <tr><td>Бета</td><td>15–30 Гц</td><td>активная умственная работа и&nbsp;напряжение; на&nbsp;висках к&nbsp;ней примешивается работа мышц</td></tr>
+        </tbody></table>
+        <h4>Тело</h4>
+        <p class="txt">Пульс снимает оптический датчик, как в&nbsp;спортивных часах. По&nbsp;нему видно не&nbsp;только частоту, но&nbsp;и&nbsp;то, как пульс колеблется от&nbsp;удара к&nbsp;удару: при спокойном медленном дыхании колебания крупнее. Гироскоп и&nbsp;акселерометр знают, куда повёрнута голова.</p>
+        <h4>В&nbsp;научном комплексе</h4>
+        <p class="txt">ЭЭГ снимается с&nbsp;19 точек головы. Добавляются очки-айтрекер (куда направлен взгляд, сколько длится каждая остановка, какого размера зрачок) и&nbsp;браслет на&nbsp;руке (кожная проводимость и&nbsp;пульсовая волна).</p>
+        <h4>Источники</h4>
+        <ul class="src">
+          <li><span>Альфа- и&nbsp;тета-ритмы и&nbsp;работа внимания и&nbsp;памяти</span>Klimesch W., 1999. EEG alpha and theta oscillations reflect cognitive and memory performance. Brain Research Reviews 29:169–195. <a href="https://doi.org/10.1016/S0165-0173(98)00056-3" target="_blank" rel="noopener">doi:10.1016/S0165-0173(98)00056-3</a></li>
+          <li><span>Что показывают разные меры вариабельности пульса</span>Shaffer F., Ginsberg J.P., 2017. An overview of heart rate variability metrics and norms. Frontiers in Public Health 5:258. <a href="https://doi.org/10.3389/fpubh.2017.00258" target="_blank" rel="noopener">doi:10.3389/fpubh.2017.00258</a></li>
+          <li><span>Почему быстрые ритмы на&nbsp;висках&nbsp;— во&nbsp;многом работа мышц</span>Muthukumaraswamy S.D., 2013. High-frequency brain activity and muscle artifacts in MEG/EEG. Frontiers in Human Neuroscience 7:138. <a href="https://doi.org/10.3389/fnhum.2013.00138" target="_blank" rel="noopener">doi:10.3389/fnhum.2013.00138</a></li>
+        </ul></div></div></div>
+      </div>
+      <div class="ac">
+        <button type="button" class="ac-h" aria-expanded="false" aria-controls="ac2"><span class="ac-t"><h3>Как сигнал становится картиной</h3><span class="meta">фон, числа, паузы при плохом сигнале</span></span><i aria-hidden="true"></i></button>
+        <div class="ac-b" id="ac2"><div class="ac-i"><div class="ac-c">
+        <p class="txt">Десять раз в&nbsp;секунду обруч передаёт сцене несколько чисел: силу ритмов над затылком и&nbsp;висками, пульс, положение головы. Каждое число мы сравниваем с&nbsp;вашим фоном, записанным в&nbsp;первую минуту, и&nbsp;переводим в&nbsp;движение, цвет и&nbsp;форму.</p>
+        <p class="txt">Правило одно: копится только настоящий сигнал. Если электроды плохо прилегают или вы резко повернули голову, сцена ставит изменения на&nbsp;паузу и&nbsp;пишет причину. Поэтому после сессии картину можно разобрать и&nbsp;показать, что в&nbsp;ней от&nbsp;чего.</p>
+        <h4>Источники</h4>
+        <ul class="src">
+          <li><span>Частота альфа-ритма у&nbsp;каждого своя и&nbsp;меняется от&nbsp;задачи к&nbsp;задаче</span>Haegens S. и&nbsp;др., 2014. Inter- and intra-individual variability in alpha peak frequency. NeuroImage 92:46–55. <a href="https://doi.org/10.1016/j.neuroimage.2014.01.049" target="_blank" rel="noopener">doi:10.1016/j.neuroimage.2014.01.049</a></li>
+          <li><span>Обзор: как устроено обучение саморегуляции по&nbsp;сигналу мозга (нейробиоуправление)</span>Sitaram R. и&nbsp;др., 2017. Closed-loop brain training: the science of neurofeedback. Nature Reviews Neuroscience 18:86–100. <a href="https://doi.org/10.1038/nrn.2016.164" target="_blank" rel="noopener">doi:10.1038/nrn.2016.164</a></li>
+        </ul></div></div></div>
+      </div>
+      <div class="ac">
+        <button type="button" class="ac-h" aria-expanded="false" aria-controls="ac3"><span class="ac-t"><h3>Что видят приборы и&nbsp;что рассказывает человек</h3><span class="meta">два независимых канала</span></span><i aria-hidden="true"></i></button>
+        <div class="ac-b" id="ac3"><div class="ac-i"><div class="ac-c">
+        <p class="txt">Приборы хорошо показывают силу отклика: как изменились ритмы, пульс, взгляд и&nbsp;зрачок, какая картина задела сильнее остальных. Нравится картина или отталкивает, по&nbsp;телу не&nbsp;прочесть: сильная реакция бывает и&nbsp;на&nbsp;любимую работу, и&nbsp;на&nbsp;неприятную. Это рассказывает сам человек.</p>
+        <p class="txt">Поэтому в&nbsp;исследовании два независимых канала: данные приборов и&nbsp;беседа с&nbsp;психологом. Их&nbsp;сводят только на&nbsp;второй день и&nbsp;сверяют с&nbsp;ответами гостя.</p>
+        <h4>Источники</h4>
+        <ul class="src">
+          <li><span>Нейроэстетика: восприятие искусства складывается из&nbsp;работы нескольких систем мозга</span>Chatterjee A., Vartanian O., 2014. Neuroaesthetics. Trends in Cognitive Sciences 18:370–375. <a href="https://doi.org/10.1016/j.tics.2014.03.003" target="_blank" rel="noopener">doi:10.1016/j.tics.2014.03.003</a></li>
+          <li><span>Модель восприятия искусства: ожидания, контекст и&nbsp;опыт зрителя</span>Pelowski M. и&nbsp;др., 2017. Move me, astonish me… delight my eyes and brain: the Vienna Integrated Model of top-down and bottom-up processes in Art Perception (VIMAP). Physics of Life Reviews 21:80–125. <a href="https://doi.org/10.1016/j.plrev.2017.02.003" target="_blank" rel="noopener">doi:10.1016/j.plrev.2017.02.003</a></li>
+        </ul></div></div></div>
+      </div>
+      <div class="ac">
+        <button type="button" class="ac-h" aria-expanded="false" aria-controls="ac4"><span class="ac-t"><h3>Искусство и&nbsp;самочувствие</h3><span class="meta">что известно науке</span></span><i aria-hidden="true"></i></button>
+        <div class="ac-b" id="ac4"><div class="ac-i"><div class="ac-c">
+        <p class="txt">Всемирная организация здравоохранения в&nbsp;2019 году собрала больше трёх тысяч исследований о&nbsp;том, как искусство связано со&nbsp;здоровьем и&nbsp;благополучием. Связь есть, и&nbsp;её&nbsp;изучают дальше.</p>
+        <p class="txt">Лаборатория добавляет к&nbsp;этим исследованиям то, что умеет сама: смотрит, как тело и&nbsp;мозг конкретного человека отвечают конкретной картине, и&nbsp;делает это в&nbsp;зале, а&nbsp;не&nbsp;в&nbsp;лаборатории. Для восприятия искусства разница заметна: в&nbsp;музее картины рассматривают дольше и&nbsp;они нравятся больше.</p>
+        <h4>Источники</h4>
+        <ul class="src">
+          <li><span>Обзор ВОЗ: более 3000 исследований о&nbsp;роли искусства в&nbsp;здоровье и&nbsp;благополучии</span>Fancourt D., Finn S., 2019. What is the evidence on the role of the arts in improving health and well-being? WHO Europe, Health Evidence Network synthesis report 67. <a href="https://www.who.int/europe/publications/i/item/9789289054553" target="_blank" rel="noopener">who.int</a></li>
+          <li><span>В&nbsp;музее картины рассматривают дольше и&nbsp;они нравятся больше, чем в&nbsp;лаборатории</span>Brieber D. и&nbsp;др., 2014. Art in time and space: context modulates the relation between art experience and viewing time. PLoS ONE 9(6):e99019. <a href="https://doi.org/10.1371/journal.pone.0099019" target="_blank" rel="noopener">doi:10.1371/journal.pone.0099019</a></li>
+          <li><span>Самые трогающие картины задействуют сеть мозга, связанную с&nbsp;мыслями о&nbsp;себе</span>Vessel E.A., Starr G.G., Rubin N., 2012. The brain on art: intense aesthetic experience activates the default mode network. Frontiers in Human Neuroscience 6:66. <a href="https://doi.org/10.3389/fnhum.2012.00066" target="_blank" rel="noopener">doi:10.3389/fnhum.2012.00066</a></li>
+        </ul></div></div></div>
+      </div>
+      <div class="ac">
+        <button type="button" class="ac-h" aria-expanded="false" aria-controls="ac5"><span class="ac-t"><h3>Все исследования, на&nbsp;которые мы опираемся</h3><span class="meta">статьи и&nbsp;обзоры</span></span><i aria-hidden="true"></i></button>
+        <div class="ac-b" id="ac5"><div class="ac-i"><div class="ac-c">
+        <ul class="src">
+          <li><span>Обзор: как устроено обучение саморегуляции по&nbsp;сигналу мозга (нейробиоуправление)</span>Sitaram R. и&nbsp;др., 2017. Closed-loop brain training: the science of neurofeedback. Nature Reviews Neuroscience 18:86–100. <a href="https://doi.org/10.1038/nrn.2016.164" target="_blank" rel="noopener">doi:10.1038/nrn.2016.164</a></li>
+          <li><span>Классический опыт с&nbsp;обратной связью по&nbsp;альфа-ритму</span>Hardt J.V., Kamiya J., 1978. Anxiety change through EEG alpha feedback seen only in high anxiety subjects. Science 201:79–81. <a href="https://doi.org/10.1126/science.663641" target="_blank" rel="noopener">doi:10.1126/science.663641</a></li>
+          <li><span>Brainball: игра, в&nbsp;которой выигрывает тот, кто спокойнее</span>Hjelm S.I., 2003. Research + design: the making of Brainball. Interactions 10(1):26–34. <a href="https://doi.org/10.1145/604575.604576" target="_blank" rel="noopener">doi:10.1145/604575.604576</a></li>
+          <li><span>Почему дыхание около шести раз в&nbsp;минуту раскачивает пульс</span>Lehrer P., Gevirtz R., 2014. Heart rate variability biofeedback: how and why does it work? Frontiers in Psychology 5:756. <a href="https://doi.org/10.3389/fpsyg.2014.00756" target="_blank" rel="noopener">doi:10.3389/fpsyg.2014.00756</a></li>
+          <li><span>Мета-анализ 24 исследований: обратная связь по&nbsp;пульсу и&nbsp;переживание стресса и&nbsp;тревоги</span>Goessl V.C. и&nbsp;др., 2017. The effect of heart rate variability biofeedback training on stress and anxiety: a meta-analysis. Psychological Medicine 47:2578–2586. <a href="https://doi.org/10.1017/S0033291717001003" target="_blank" rel="noopener">doi:10.1017/S0033291717001003</a></li>
+          <li><span>Альфа- и&nbsp;тета-ритмы и&nbsp;работа внимания и&nbsp;памяти</span>Klimesch W., 1999. EEG alpha and theta oscillations reflect cognitive and memory performance. Brain Research Reviews 29:169–195. <a href="https://doi.org/10.1016/S0165-0173(98)00056-3" target="_blank" rel="noopener">doi:10.1016/S0165-0173(98)00056-3</a></li>
+          <li><span>Альфа-ритм как «привратник» внимания</span>Klimesch W., 2012. Alpha-band oscillations, attention, and controlled access to stored information. Trends in Cognitive Sciences 16:606–617. <a href="https://doi.org/10.1016/j.tics.2012.10.007" target="_blank" rel="noopener">doi:10.1016/j.tics.2012.10.007</a></li>
+          <li><span>Частота альфа-ритма у&nbsp;каждого своя и&nbsp;меняется от&nbsp;задачи к&nbsp;задаче</span>Haegens S. и&nbsp;др., 2014. Inter- and intra-individual variability in alpha peak frequency. NeuroImage 92:46–55. <a href="https://doi.org/10.1016/j.neuroimage.2014.01.049" target="_blank" rel="noopener">doi:10.1016/j.neuroimage.2014.01.049</a></li>
+          <li><span>Систематический обзор: ритмы ЭЭГ при практиках осознанности</span>Lomas T. и&nbsp;др., 2015. A systematic review of the neurophysiology of mindfulness on EEG oscillations. Neuroscience &amp; Biobehavioral Reviews 57:401–410. <a href="https://doi.org/10.1016/j.neubiorev.2015.09.018" target="_blank" rel="noopener">doi:10.1016/j.neubiorev.2015.09.018</a></li>
+          <li><span>Почему быстрые ритмы на&nbsp;висках&nbsp;— во&nbsp;многом работа мышц</span>Muthukumaraswamy S.D., 2013. High-frequency brain activity and muscle artifacts in MEG/EEG. Frontiers in Human Neuroscience 7:138. <a href="https://doi.org/10.3389/fnhum.2013.00138" target="_blank" rel="noopener">doi:10.3389/fnhum.2013.00138</a></li>
+          <li><span>Что показывают разные меры вариабельности пульса</span>Shaffer F., Ginsberg J.P., 2017. An overview of heart rate variability metrics and norms. Frontiers in Public Health 5:258. <a href="https://doi.org/10.3389/fpubh.2017.00258" target="_blank" rel="noopener">doi:10.3389/fpubh.2017.00258</a></li>
+          <li><span>Нейроэстетика: восприятие искусства складывается из&nbsp;работы нескольких систем мозга</span>Chatterjee A., Vartanian O., 2014. Neuroaesthetics. Trends in Cognitive Sciences 18:370–375. <a href="https://doi.org/10.1016/j.tics.2014.03.003" target="_blank" rel="noopener">doi:10.1016/j.tics.2014.03.003</a></li>
+          <li><span>Самые трогающие картины задействуют сеть мозга, связанную с&nbsp;мыслями о&nbsp;себе</span>Vessel E.A., Starr G.G., Rubin N., 2012. The brain on art: intense aesthetic experience activates the default mode network. Frontiers in Human Neuroscience 6:66. <a href="https://doi.org/10.3389/fnhum.2012.00066" target="_blank" rel="noopener">doi:10.3389/fnhum.2012.00066</a></li>
+          <li><span>Что происходит в&nbsp;мозге, когда картина кажется красивой</span>Kawabata H., Zeki S., 2004. Neural correlates of beauty. Journal of Neurophysiology 91:1699–1705. <a href="https://doi.org/10.1152/jn.00696.2003" target="_blank" rel="noopener">doi:10.1152/jn.00696.2003</a></li>
+          <li><span>Модель восприятия искусства: ожидания, контекст и&nbsp;опыт зрителя</span>Pelowski M. и&nbsp;др., 2017. Move me, astonish me… delight my eyes and brain: the Vienna Integrated Model of top-down and bottom-up processes in Art Perception (VIMAP). Physics of Life Reviews 21:80–125. <a href="https://doi.org/10.1016/j.plrev.2017.02.003" target="_blank" rel="noopener">doi:10.1016/j.plrev.2017.02.003</a></li>
+          <li><span>В&nbsp;музее картины рассматривают дольше и&nbsp;они нравятся больше, чем в&nbsp;лаборатории</span>Brieber D. и&nbsp;др., 2014. Art in time and space: context modulates the relation between art experience and viewing time. PLoS ONE 9(6):e99019. <a href="https://doi.org/10.1371/journal.pone.0099019" target="_blank" rel="noopener">doi:10.1371/journal.pone.0099019</a></li>
+          <li><span>Как взгляд движется по&nbsp;картине: исследование с&nbsp;айтрекером</span>Quiroga R.Q., Pedreira C., 2011. How do we see art: an eye-tracker study. Frontiers in Human Neuroscience 5:98. <a href="https://doi.org/10.3389/fnhum.2011.00098" target="_blank" rel="noopener">doi:10.3389/fnhum.2011.00098</a></li>
+          <li><span>Что ведёт взгляд: содержание картины или её&nbsp;устройство</span>Massaro D. и&nbsp;др., 2012. When art moves the eyes: a behavioral and eye-tracking study. PLoS ONE 7(5):e37285. <a href="https://doi.org/10.1371/journal.pone.0037285" target="_blank" rel="noopener">doi:10.1371/journal.pone.0037285</a></li>
+          <li><span>Обзор ВОЗ: более 3000 исследований о&nbsp;роли искусства в&nbsp;здоровье и&nbsp;благополучии</span>Fancourt D., Finn S., 2019. What is the evidence on the role of the arts in improving health and well-being? WHO Europe, Health Evidence Network synthesis report 67. <a href="https://www.who.int/europe/publications/i/item/9789289054553" target="_blank" rel="noopener">who.int</a></li>
+          <li><span>Водолазы лучше вспоминали слова там, где их&nbsp;выучили</span>Godden D.R., Baddeley A.D., 1975. Context-dependent memory in two natural environments: on land and underwater. British Journal of Psychology 66:325–331. <a href="https://doi.org/10.1111/j.2044-8295.1975.tb01468.x" target="_blank" rel="noopener">doi:10.1111/j.2044-8295.1975.tb01468.x</a></li>
+          <li><span>Мета-анализ: обстановка помогает вспоминать, эффект умеренный</span>Smith S.M., Vela E., 2001. Environmental context-dependent memory: a review and meta-analysis. Psychonomic Bulletin &amp; Review 8:203–220. <a href="https://doi.org/10.3758/BF03196157" target="_blank" rel="noopener">doi:10.3758/BF03196157</a></li>
+          <li><span>Воспоминания, которые будит запах, эмоциональнее вызванных картинкой или звуком</span>Herz R.S., 2004. A naturalistic analysis of autobiographical memories triggered by olfactory, visual and auditory stimuli. Chemical Senses 29:217–224. <a href="https://doi.org/10.1093/chemse/bjh025" target="_blank" rel="noopener">doi:10.1093/chemse/bjh025</a></li>
+          <li><span>Знакомая музыка возвращает к&nbsp;автобиографическим воспоминаниям</span>Janata P., 2009. The neural architecture of music-evoked autobiographical memories. Cerebral Cortex 19:2579–2594. <a href="https://doi.org/10.1093/cercor/bhp008" target="_blank" rel="noopener">doi:10.1093/cercor/bhp008</a></li>
+          <li><span>Прикладная релаксация: расслабление, привязанное к&nbsp;условному сигналу</span>Öst L.-G., 1987. Applied relaxation: description of a coping technique and review of controlled studies. Behaviour Research and Therapy 25:397–409. <a href="https://doi.org/10.1016/0005-7967(87)90017-9" target="_blank" rel="noopener">doi:10.1016/0005-7967(87)90017-9</a></li>
+          <li><span>Стресс как приспособление и&nbsp;цена долгой нагрузки</span>McEwen B.S., 2007. Physiology and neurobiology of stress and adaptation: central role of the brain. Physiological Reviews 87:873–904. <a href="https://doi.org/10.1152/physrev.00041.2006" target="_blank" rel="noopener">doi:10.1152/physrev.00041.2006</a></li>
+          <li><span>Мозг подростка: эмоции и&nbsp;награда созревают раньше контроля</span>Casey B.J., Getz S., Galvan A., 2008. The adolescent brain. Developmental Review 28:62–77. <a href="https://doi.org/10.1016/j.dr.2007.08.003" target="_blank" rel="noopener">doi:10.1016/j.dr.2007.08.003</a></li>
+          <li><span>Как перестраивается мозг подростка</span>Blakemore S.-J., 2012. Imaging brain development: the adolescent brain. NeuroImage 61:397–406. <a href="https://doi.org/10.1016/j.neuroimage.2011.11.080" target="_blank" rel="noopener">doi:10.1016/j.neuroimage.2011.11.080</a></li>
+          <li><span>Как сон закрепляет память</span>Diekelmann S., Born J., 2010. The memory function of sleep. Nature Reviews Neuroscience 11:114–126. <a href="https://doi.org/10.1038/nrn2762" target="_blank" rel="noopener">doi:10.1038/nrn2762</a></li>
+          <li><span>Мозг взрослого меняется от&nbsp;обучения: опыт с&nbsp;жонглированием</span>Draganski B. и&nbsp;др., 2004. Changes in grey matter induced by training. Nature 427:311–312. <a href="https://doi.org/10.1038/427311a" target="_blank" rel="noopener">doi:10.1038/427311a</a></li>
+          <li><span>Комиссия The Lancet: 14 факторов риска деменции, на&nbsp;которые можно повлиять</span>Livingston G. и&nbsp;др., 2024. Dementia prevention, intervention, and care: 2024 report of the Lancet standing Commission. The Lancet 404:572–628. <a href="https://doi.org/10.1016/S0140-6736(24)01296-0" target="_blank" rel="noopener">doi:10.1016/S0140-6736(24)01296-0</a></li>
+          <li><span>У&nbsp;романтических пар дыхание и&nbsp;пульс партнёров связаны между собой</span>Helm J. L., Sbarra D., Ferrer E., 2012. Assessing cross-partner associations in physiological responses via coupled oscillator models. Emotion 12(4):748–762. <a href="https://doi.org/10.1037/a0025036" target="_blank" rel="noopener">doi:10.1037/a0025036</a></li>
+          <li><span>Когда партнёры держатся за&nbsp;руки, ритмы их&nbsp;мозга сближаются, а&nbsp;боль слабее</span>Goldstein P., Weissman-Fogel I., Dumas G., Shamay-Tsoory S. G., 2018. Brain-to-brain coupling during handholding is associated with pain reduction. PNAS 115(11):E2528–E2537. <a href="https://doi.org/10.1073/pnas.1703643115" target="_blank" rel="noopener">doi:10.1073/pnas.1703643115</a></li>
+        </ul></div></div></div>
+      </div>
+  </div>
+</section>
+
+<section class="rq" id="contact" data-nav="Расскажите про идею">
+  <div class="rq-g">
+    <figure class="rq-im rm"><div class="ph px"><img src="https://static.tildacdn.com/tild3463-3966-4436-b965-353531633634/IMG_5505.jpg" alt="Вход в Центр Искусств Москва со стороны Соймоновского проезда" loading="lazy"></div><figcaption><b>Москва, Волхонка,&nbsp;15</b><span>Вход со&nbsp;стороны Соймоновского проезда</span></figcaption></figure>
+    <div class="rq-p">
+      <h2 class="h2 sp">Расскажите <em>про вашу идею</em></h2>
+      <p class="sub rv t1">Напишите, какой опыт вам интересен и&nbsp;к&nbsp;какому поводу: отдельная экскурсия или часть вашего мероприятия. Предложим дату и&nbsp;подготовим программу</p>
+      <p class="rq-w rv t2">Вы можете написать на&nbsp;<a href="mailto:info@artcentre.moscow">info@artcentre.moscow</a> или позвонить по&nbsp;телефону <a href="tel:+74959899561">+7 (495) 989-95-61</a> в&nbsp;рабочие часы.</p>
+      <div id="formWrap" class="rv t2">
+        <form id="reqForm" novalidate>
+          <div class="fld"><input id="f1" name="name" type="text" placeholder=" " autocomplete="name"><label for="f1">Имя</label></div>
+          <div class="fld"><input id="f2" name="company" type="text" placeholder=" " autocomplete="organization"><label for="f2">Компания</label></div>
+          <div class="fld"><input id="f3" name="contact" type="text" placeholder=" " autocomplete="tel"><label for="f3">Телефон или Telegram</label></div>
+          <div class="fld"><textarea id="f5" name="idea" rows="2" placeholder=" "></textarea><label for="f5">Повод и&nbsp;дата, если уже известны</label></div>
+          <label class="consent"><input type="checkbox" name="consent">Я&nbsp;даю согласие на&nbsp;обработку персональных данных в&nbsp;соответствии с&nbsp;политикой конфиденциальности</label>
+          <button class="btn fill" type="submit">Отправить запрос</button>
+        </form>
+        <div class="thanks"><p id="thx">Благодарим. Мы&nbsp;свяжемся с&nbsp;вами, чтобы обсудить вашу идею.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="dr" id="dr" aria-hidden="true"><div class="dr-bg" data-close></div><div class="dr-p" role="dialog" aria-modal="true" aria-labelledby="drT"><div class="dr-x"><button type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div><div class="dr-c" id="drC"></div></div></div>
+
+<template id="d-f1">
+  <div class="dx-b">
+    <span class="meta"><svg class="ck" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1"/></svg>5–10 минут</span>
+    <h2 id="drT">Пять минут в&nbsp;обруче</h2>
+    <p class="lead2">Сухие электроды работают прямо через волосы. Поворот головы ведёт кисть, пульс бьётся в&nbsp;узоре, спокойствие собирает частицы</p>
+    <dl class="dx-f"><div><dt>Участники</dt><dd>один гость в&nbsp;обруче, остальные смотрят на&nbsp;экран</dd></div><div><dt>Где</dt><dd>в&nbsp;Центре&nbsp;искусств&nbsp;Москва или у&nbsp;вас: подойдёт любой экран</dd></div><div><dt>Что остаётся</dt><dd>изображение вашей сессии</dd></div></dl>
+    <div class="dx-i">
+        <p class="txt">Сначала обруч минуту слушает ваш спокойный фон. Потом генеративная картина оживает: поворот головы ведёт кисть, пульс бьётся в&nbsp;узоре, а&nbsp;когда вы успокаиваетесь, частицы собираются в&nbsp;форму.</p>
+        <p class="txt">Сцену можно показать на&nbsp;телефоне, ноутбуке, телевизоре, через проектор или на&nbsp;голограмме в&nbsp;Центре&nbsp;искусств&nbsp;Москва.</p>
+      </div>
+      <div class="dx-s"><h3>Как проходят эти пять минут</h3><ul class="stp">
+        <li><b>Надеваем обруч</b><span>Меньше минуты. Обруч держится на&nbsp;мягкой резинке, позолоченные электроды касаются кожи сквозь волосы</span></li>
+        <li><b>Минута тишины</b><span>Обруч записывает ваш фон. Дальше картина отвечает на&nbsp;то, как вы меняетесь относительно самого себя</span></li>
+        <li><b>Три–пять минут игры</b><span>Вы выбираете сцену: сферу из&nbsp;частиц, мандалу или композицию по&nbsp;мотивам Кандинского. Двигаете головой, дышите, сосредотачиваетесь и&nbsp;отпускаете внимание</span></li>
+        <li><b>Короткий разбор</b><span>Показываем, что чем управляло: где работали движение и&nbsp;пульс, а&nbsp;где ритмы мозга</span></li>
+      </ul></div>
+      <div class="dx-g">
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f1_session_img.jpg" alt="Гостья в обруче на светящейся платформе, рядом экран с её портретом" loading="lazy"></div></div><figcaption><span class="meta">Сессия</span>Гостья на&nbsp;платформе, экран рядом отвечает на&nbsp;её&nbsp;состояние</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f1_gear.jpg" alt="Обруч Neiry: эластичная лента с сухими позолоченными электродами" loading="lazy"></div></div><figcaption><span class="meta">Оборудование</span>Обруч Neiry: четыре канала ЭЭГ, датчик пульса, гироскоп</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f1_result.jpg" alt="Сцена по мотивам Кандинского и живые показатели гостя под ней" loading="lazy"></div></div><figcaption><span class="meta">Результат</span>Картина сессии: узор из&nbsp;нескольких минут ваших ритмов</figcaption></figure>
+      </div>
+      <div class="dx-n">
+        <div><h3>Что остаётся у&nbsp;вас</h3><p class="txt">Изображение сессии, которое мы&nbsp;пришлём вам в&nbsp;мессенджер, и&nbsp;короткий разбор: что в&nbsp;картине было от&nbsp;движения головы, что от&nbsp;пульса, а&nbsp;что от&nbsp;ритмов мозга.</p></div>
+        <div><h3>Как это устроено</h3><p class="txt">Затылочные электроды O1 и&nbsp;O2 хорошо слышат альфа-ритм. Он&nbsp;усиливается, когда вы спокойно бодрствуете, и&nbsp;слабеет, когда вы сосредоточенно вглядываетесь. Пульс идёт с&nbsp;оптического датчика, движение головы с&nbsp;гироскопа. Десять раз в&nbsp;секунду обруч передаёт сцене эти показатели, и&nbsp;она перерисовывает картину.</p></div>
+      </div>
+    <a class="btn" href="#contact" data-close>Обсудить формат</a>
+  </div>
+</template>
+<template id="d-f2">
+  <div class="dx-b">
+    <span class="meta"><svg class="ck" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1"/></svg>Около двух часов</span>
+    <h2 id="drT">В&nbsp;поисках вдохновения</h2>
+    <p class="lead2">Чай, прогулка по&nbsp;залам, короткое исследование в&nbsp;обруче и&nbsp;разбор записи. Первый шаг в&nbsp;нейронауку, акцент выбираете сами: музыка, искусство или нейронаука</p>
+    <dl class="dx-f"><div><dt>Участники</dt><dd>один гость</dd></div><div><dt>Что остаётся</dt><dd>образ-якорь из&nbsp;вашей записи</dd></div></dl>
+    <div class="dx-i"><p class="txt">Два часа в&nbsp;Центре с&nbsp;одним ведущим: экскурсия, короткое исследование в&nbsp;обруче Neiry и&nbsp;разбор записи.</p></div>
+      <div class="dx-s"><h3>Два часа</h3><ul class="stp">
+        <li><b>Чай</b><span>знакомство и&nbsp;выбор акцента</span></li>
+        <li><b>Экскурсия</b><span>залы Центра и&nbsp;их&nbsp;мастера</span></li>
+        <li><b>Акцент</b><span>рояль, картина или наука</span></li>
+        <li><b>Обруч</b><span>10–15 минут, мандала на&nbsp;экране</span></li>
+        <li><b>Разбор</b><span>читаем запись вместе</span></li>
+        <li><b>Дальше</b><span>исследование, курс, опыты дома</span></li>
+      </ul></div>
+      <div class="dx-g">
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_pf_mh_ensemble_v3.jpg" alt="Импровизация на рояле" loading="lazy"></div></div><figcaption><span class="meta">Акцент</span>Импровизация на&nbsp;рояле</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_pf_sphere_d1.jpg" alt="Сфера концентрации на экране" loading="lazy"></div></div><figcaption><span class="meta">Обруч</span>10–15 минут в&nbsp;обруче</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/pool_kp_19.jpg" alt="Разбор записи" loading="lazy"></div></div><figcaption><span class="meta">Разбор</span>Читаем запись вместе</figcaption></figure>
+      </div>
+      <div class="dx-n">
+        <div><h3>Что остаётся у&nbsp;вас</h3><p class="txt">Образ-якорь: картинку, которую сцена нарисовала из&nbsp;записи вашего состояния.</p></div>
+        <div><h3>Как это устроено</h3><p class="txt">Обруч видит расслабленное внимание по&nbsp;альфа-ритму. Что вы при этом переживаете, выясняется в&nbsp;разговоре.</p></div>
+      </div>
+    <a class="btn" href="#contact" data-close>Обсудить формат</a>
+  </div>
+</template>
+<template id="d-f3">
+  <div class="dx-b">
+    <span class="meta"><svg class="ck" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1"/></svg>Два дня</span>
+    <h2 id="drT">Искусство и&nbsp;мозг</h2>
+    <p class="lead2">В&nbsp;зале вы выбираете три картины: ту, что нравится, ту, что нет, и&nbsp;ту, которую почти не&nbsp;замечаете. О&nbsp;каждой вы говорите с&nbsp;психологом, а&nbsp;приборы показывают, где отклик сильнее</p>
+    <dl class="dx-f"><div><dt>Длительность</dt><dd>первый день около трёх часов, на&nbsp;второй подводим итоги</dd></div><div><dt>Где</dt><dd>Центр&nbsp;искусств&nbsp;Москва, Волхонка, 15</dd></div><div><dt>Что остаётся</dt><dd>то, что вы нашли в&nbsp;беседе, отчёт и&nbsp;репродукция-якорь</dd></div></dl>
+    <div class="dx-i">
+        <p class="txt">Картина говорит цветом и&nbsp;образом, и&nbsp;тело откликается на&nbsp;неё раньше, чем мы находим слова. В&nbsp;первый день вам надевают научный комплект: энцефалограф, очки-айтрекер и&nbsp;датчики пульса и&nbsp;кожи.</p>
+        <p class="txt">На&nbsp;второй день мы соединяем то, что вы нашли в&nbsp;беседе, с&nbsp;данными приборов и&nbsp;ищем, что стоит за&nbsp;самым сильным откликом. Иногда опора находится в&nbsp;картине, которая не&nbsp;понравилась.</p>
+      </div>
+      <div class="dx-s"><h3>Ход исследования</h3><ul class="stp">
+        <li><b>Знакомство</b><span>Рассказываем, как пройдёт исследование. Пока вы пьёте чай, специалист за&nbsp;30–40 минут надевает научный комплект</span></li>
+        <li><b>Три картины</b><span>Вы проходите по&nbsp;залу и&nbsp;выбираете свои три картины. У&nbsp;каждой стоите столько, сколько хочется</span></li>
+        <li><b>Беседа с&nbsp;психологом</b><span>Психолог говорит с&nbsp;вами о&nbsp;каждой из&nbsp;трёх картин: какие образы и&nbsp;воспоминания она вызвала. Это самостоятельная часть исследования: смыслы называете вы</span></li>
+        <li><b>Разбор записей</b><span>Исследователи лаборатории смотрят записи мозга, сердца и&nbsp;глаз: где отклик был сильнее и&nbsp;как он&nbsp;развивался. Беседу они не&nbsp;слышат, чтобы данные не&nbsp;подстраивались под рассказ. С&nbsp;методикой обработки помогают психологи Медиком</span></li>
+        <li><b>Второй день</b><span>Соединяем данные и&nbsp;смыслы: что стоит за&nbsp;самым сильным откликом и&nbsp;какой образ может стать опорой. Вы получаете отчёт и&nbsp;репродукцию этой картины</span></li>
+      </ul></div>
+      <div class="dx-g">
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f5_session.jpg" alt="Исследователи у картины в зале галереи, участник в научном комплекте" loading="lazy"></div></div><figcaption><span class="meta">Исследование</span>Гость в&nbsp;научном комплекте у&nbsp;картины</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f5_gear.jpg" alt="Научный комплект на участнице: ЭЭГ-шапка, очки-айтрекер, браслет с датчиками" loading="lazy"></div></div><figcaption><span class="meta">Оборудование</span>Научный комплект: ЭЭГ-шапка, очки-айтрекер, датчики пульса и&nbsp;кожи</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f5_result.jpg" alt="Репродукция картины в золочёной раме" loading="lazy"></div></div><figcaption><span class="meta">Результат</span>Репродукция картины с&nbsp;самым сильным откликом: якорь ресурсного состояния</figcaption></figure>
+      </div>
+      <div class="dx-n">
+        <div><h3>Что остаётся у&nbsp;вас</h3><p class="txt">То, к&nbsp;чему вы пришли в&nbsp;беседе с&nbsp;психологом. Иногда это новый взгляд на&nbsp;свою ситуацию или образ, на&nbsp;который можно опереться. Отчёт о&nbsp;том, как вы смотрели картины: куда шёл взгляд, как менялись пульс и&nbsp;ритмы мозга. И&nbsp;репродукция картины с&nbsp;самым сильным откликом: якорь ресурсного состояния.</p></div>
+        <div><h3>Как это устроено</h3><p class="txt">Приборы показывают силу и&nbsp;ход отклика: у&nbsp;сильной картины пульс в&nbsp;первые секунды замедляется, взгляд собирается и&nbsp;задерживается. Нравится картина или отталкивает и&nbsp;что за&nbsp;этим стоит, по&nbsp;телу не&nbsp;прочесть. Это выясняется в&nbsp;разговоре с&nbsp;психологом, поэтому у&nbsp;исследования две части: приборы и&nbsp;беседа.</p></div>
+      </div>
+    <a class="btn" href="#contact" data-close>Обсудить формат</a>
+  </div>
+</template>
+<template id="d-f4">
+  <div class="dx-b">
+    <span class="meta">Инсталляция у&nbsp;вас</span>
+    <h2 id="drT">Тихая машина</h2>
+    <p class="lead2">Шар рисует на&nbsp;песке, маятник на&nbsp;бумаге, сфера держится в&nbsp;воздухе, пока человек спокоен. Проектируем такую машину для вашего пространства и&nbsp;учим ведущих</p>
+    <dl class="dx-f"><div><dt>Где</dt><dd>дом, спа, клуб, кабинет психолога, ретритный центр</dd></div><div><dt>Сеанс</dt><dd>10–20 минут</dd></div><div><dt>Что входит</dt><dd>проект, сборка, сценарии сеансов, обучение ведущих</dd></div><div><dt>Выбор</dt><dd>двенадцать машин в&nbsp;каталоге «Тихие машины»</dd></div></dl>
+    <div class="dx-i">
+        <p class="txt">Мы проектируем и&nbsp;собираем физический объект, которым управляет обруч: песочный сад, маятник, который рисует на&nbsp;бумаге по&nbsp;сигналам мозга, или стальную сферу, которая держится в&nbsp;воздухе, пока вы спокойны.</p>
+        <p class="txt">Гость проходит сеанс расслабления и&nbsp;видит, как машина отвечает на&nbsp;его состояние. Сотрудников площадки мы учим вести такие сеансы.</p>
+      </div>
+      <div class="dx-s"><h3>Как появляется машина</h3><ul class="stp">
+        <li><b>Выбор машины</b><span>Смотрим каталог из&nbsp;двенадцати машин и&nbsp;место, где машина будет стоять</span></li>
+        <li><b>Проект</b><span>Подбираем материалы, свет и&nbsp;звук под интерьер, рассчитываем механику</span></li>
+        <li><b>Сборка</b><span>Собираем машину и&nbsp;связываем её&nbsp;с&nbsp;обручем</span></li>
+        <li><b>Сценарии сеансов</b><span>Готовим сеансы на&nbsp;10–20 минут: дыхание, расслабление, сосредоточение</span></li>
+        <li><b>Обучение</b><span>Учим сотрудников надевать обруч, вести сеанс и&nbsp;объяснять гостю, что происходит</span></li>
+      </ul></div>
+      <div class="dx-g">
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f4_session.jpg" alt="Гость отдыхает у дышащей стены" loading="lazy"></div></div><figcaption><span class="meta">Сеанс</span>Дышащая стена: гость дышит вместе с&nbsp;ней, шесть раз в&nbsp;минуту</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f4_gear.jpg" alt="Маятник-гармонограф в бетонном атриуме" loading="lazy"></div></div><figcaption><span class="meta">Машина</span>Маятник-гармонограф, который гость раскачивает сосредоточенностью</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f4_result.jpg" alt="Рисунок маятника на бумаге" loading="lazy"></div></div><figcaption><span class="meta">Результат</span>Рисунок, который маятник оставил за&nbsp;сеанс</figcaption></figure>
+      </div>
+      <div class="dx-n">
+        <div><h3>Что остаётся у&nbsp;вас</h3><p class="txt">Машину, вокруг которой строится комната, и&nbsp;команду, которая умеет с&nbsp;ней работать.</p></div>
+        <div><h3>Как это устроено</h3><p class="txt">Сеанс построен на&nbsp;биологической обратной связи: человек видит, как его состояние меняет предмет, и&nbsp;учится этим управлять. Для расслабления машина слушает затылочный альфа-ритм и&nbsp;пульс. При медленном дыхании, около шести вдохов в&nbsp;минуту, колебания пульса становятся крупнее и&nbsp;ровнее, и&nbsp;машина это тоже учитывает.</p></div>
+      </div>
+    <a class="btn" href="#contact" data-close>Обсудить формат</a>
+  </div>
+</template>
+<template id="d-f5">
+  <div class="dx-b">
+    <span class="meta"><svg class="ck" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1"/></svg>3 месяца курса и&nbsp;3&nbsp;месяца практики</span>
+    <h2 id="drT">Из&nbsp;чего складываются наши состояния</h2>
+    <p class="lead2">Двенадцать недель о&nbsp;мозге, гормонах и&nbsp;состояниях с&nbsp;опытами на&nbsp;себе. Потом, по&nbsp;желанию, три месяца домашней лаборатории с&nbsp;кураторами</p>
+    <dl class="dx-f"><div><dt>Формат</dt><dd>в&nbsp;Центре&nbsp;искусств&nbsp;Москва и&nbsp;онлайн</dd></div><div><dt>Подготовка</dt><dd>биологическое образование не&nbsp;нужно</dd></div><div><dt>Что остаётся</dt><dd>понимание, точные слова, свои опыты и&nbsp;домашняя лаборатория</dd></div></dl>
+    <div class="dx-i">
+        <p class="txt">За&nbsp;три месяца вы разберётесь, как устроены нервная система и&nbsp;гормоны, откуда берутся спокойствие, сосредоточенность, тревога и&nbsp;усталость. Поймёте, что на&nbsp;самом деле означают альфа-, бета- и&nbsp;тета-ритмы, о&nbsp;которых сейчас столько говорят. На&nbsp;занятиях вы надеваете обруч и&nbsp;видите теорию на&nbsp;себе.</p>
+        <p class="txt">Программу собрали исследователи, которые разрабатывают методики психофизиологической подготовки для космонавтов, спортсменов и&nbsp;военных. Команда Центра&nbsp;искусств&nbsp;Москва собрала из&nbsp;их&nbsp;опыта курс, где каждая тема проверяется опытом на&nbsp;себе.</p>
+        <p class="txt">После курса можно взять домашнюю лабораторию: обруч Neiry, программу для опытов с&nbsp;ИИ-ассистентом и&nbsp;три месяца работы с&nbsp;кураторами.</p>
+      </div>
+      <div class="dx-s"><h3>Как устроена неделя курса</h3><ul class="stp">
+        <li><b>Лекция</b><span>Исследователь объясняет тему на&nbsp;примерах из&nbsp;жизни и&nbsp;из&nbsp;лаборатории</span></li>
+        <li><b>Опыт</b><span>Вы надеваете обруч и&nbsp;видите тему на&nbsp;себе: как дыхание меняет пульс, как сосредоточенный взгляд гасит альфа-ритм</span></li>
+        <li><b>Практика на&nbsp;неделю</b><span>Короткое упражнение до&nbsp;следующей встречи: дыхание, внимание, сон</span></li>
+        <li><b>Разбор</b><span>Обсуждаем, что получилось, и&nbsp;отвечаем на&nbsp;вопросы</span></li>
+      </ul></div>
+      <div class="dx-g">
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f6_session_img.jpg" alt="Встреча за столом среди картин" loading="lazy"></div></div><figcaption><span class="meta">Занятие</span>Встреча среди картин: тема недели и&nbsp;вопросы к&nbsp;исследователю</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f6_gear_img.jpg" alt="Ноутбук с живыми кривыми ЭЭГ" loading="lazy"></div></div><figcaption><span class="meta">Оборудование</span>Программа для опытов: живые кривые ЭЭГ на&nbsp;ноутбуке</figcaption></figure>
+        <figure><div class="im"><div class="ph"><img src="https://5.181.156.100.sslip.io/neuro/lab/media/f6_result_img.jpg" alt="Результаты опытов: ЭЭГ, топокарты мозга, карта взгляда" loading="lazy"></div></div><figcaption><span class="meta">Результат</span>Результаты опытов: ритмы мозга, топокарты, карта взгляда</figcaption></figure>
+      </div>
+      <div class="dx-n">
+        <div><h3>Что остаётся у&nbsp;вас</h3><p class="txt">Вы понимаете, как работают мозг и&nbsp;тело, и&nbsp;можете говорить об&nbsp;этом точными словами. Если берёте домашнюю лабораторию, впереди ещё три месяца своих исследований с&nbsp;кураторами.</p></div>
+        <div><h3>Как это устроено</h3><p class="txt">Темы курса опираются на&nbsp;опубликованные исследования: о&nbsp;стрессе и&nbsp;адаптации, о&nbsp;развитии мозга у&nbsp;детей и&nbsp;подростков, о&nbsp;сне и&nbsp;памяти, о&nbsp;факторах риска деменции, на&nbsp;которые можно повлиять. Список исследований собран ниже, в&nbsp;разделе о&nbsp;науке.</p></div>
+      </div>
+    <a class="btn" href="#contact" data-close>Обсудить формат</a>
+  </div>
+</template>
+<template id="d-e1">
+  <div class="dx-b">
+  <span class="meta">Neiry Headband, московская нейротехнологическая компания Neiry</span>
+  <h2 id="drT">Обруч Neiry</h2>
+  <dl class="fx">
+    <div><dt>ЭЭГ</dt><dd>4 канала: O1, O2, T3, T4; референт Fpz</dd></div>
+    <div><dt>Ритмы</dt><dd>тета, альфа, SMR, бета</dd></div>
+    <div><dt>Частота ЭЭГ</dt><dd>250 Гц, входной диапазон ±0,4 В</dd></div>
+    <div><dt>Электроды</dt><dd>сухие, подпружиненные, позолоченные; 25 пинов на&nbsp;канал</dd></div>
+    <div><dt>Пульс</dt><dd>ФПГ-датчик, 100 Гц</dd></div>
+    <div><dt>Движение</dt><dd>гироскоп ±250…2000 °/с, акселерометр ±2…16 g</dd></div>
+    <div><dt>Связь</dt><dd>Bluetooth 5.0 LE</dd></div>
+    <div><dt>Работа</dt><dd>до&nbsp;8&nbsp;часов без подзарядки</dd></div>
+  </dl>
+  <a class="lk" href="https://neiry.ru/store#!/tproduct/782711335-1500469909554" target="_blank" rel="noopener">Обруч на&nbsp;сайте Neiry<i class="ar" aria-hidden="true"></i></a>
+</div>
+</template>
+<template id="d-e2">
+  <div class="dx-b">
+  <span class="meta">Контроль и&nbsp;анализ психофизиологической информации, «Медиком МТД», Таганрог</span>
+  <h2 id="drT">Научный комплекс КАПИ</h2>
+  <dl class="fx">
+    <div><dt>ЭЭГ</dt><dd>24-канальный энцефалограф: 19 отведений по&nbsp;международной схеме 10–20 и&nbsp;служебные каналы</dd></div>
+    <div><dt>Взгляд</dt><dd>очки-айтрекер: точки и&nbsp;длительность фиксаций, путь взгляда, размер зрачка</dd></div>
+    <div><dt>Тело</dt><dd>блок ПОЛИ-2 на&nbsp;руке: кожная проводимость, пульсовая волна, ЭКГ</dd></div>
+    <div><dt>Программы</dt><dd>«Энцефалан» и&nbsp;анализ глазодвигательной активности</dd></div>
+    <div><dt>Установка</dt><dd>30–40 минут</dd></div>
+  </dl>
+  <a class="lk" href="https://medicom-mtd.com/" target="_blank" rel="noopener">Сайт «Медиком МТД»<i class="ar" aria-hidden="true"></i></a>
+</div>
+</template>
+<div class="cur" id="cur" aria-hidden="true"><i>Смотреть</i></div>
+
+<footer id="footer">
+  <svg id="markLogo" class="sr" aria-hidden="true" viewBox="0 0 205 293"><path d="M288.0,288.7C287.6,288.4 287.5,272.2 287.4,147.2C287.4,49.5 287.4,5.8 287.7,5.3C288.2,4.4 290.2,4.4 290.7,5.3C290.9,5.8 291.0,49.8 290.9,147.2C290.8,272.2 290.8,288.4 290.3,288.7C289.7,289.1 288.6,289.1 288.0,288.7ZM37.3,283.6C37.3,283.4 37.7,282.2 38.2,280.9C39.7,276.7 39.2,274.2 35.1,265.1C28.2,249.5 26.3,242.8 26.2,233.3C26.2,228.3 26.3,227.5 27.1,224.3C28.4,219.6 30.1,216.2 33.6,211.5C36.8,207.2 41.8,202.7 43.2,202.7C44.5,202.7 45.0,203.6 50.0,215.5C54.8,226.8 56.5,233.1 56.8,240.2C57.0,244.5 56.9,245.3 56.0,249.7C54.6,257.2 51.8,263.9 47.1,271.8C42.6,279.2 37.3,285.6 37.3,283.6ZM71.0,283.5C71.0,283.3 71.3,282.4 71.7,281.6C73.2,278.0 72.9,274.4 70.3,268.6C63.9,254.2 62.2,249.7 60.8,243.0C60.0,239.8 59.9,238.3 59.9,233.3C59.8,228.2 59.9,227.1 60.6,224.5C61.9,219.6 63.6,216.3 67.3,211.5C69.8,208.3 72.5,205.5 74.8,203.8C77.7,201.6 77.7,201.5 82.5,212.8C85.5,219.7 86.7,222.9 86.7,223.9C86.7,224.9 85.8,225.5 81.7,227.5C79.1,228.7 78.2,229.1 77.8,228.8C77.5,228.6 76.6,226.6 75.8,224.3C73.3,217.4 71.3,212.2 70.8,211.7C70.3,211.2 70.2,211.3 69.5,212.2C68.1,213.8 67.3,217.1 67.3,220.7C67.3,225.1 67.9,227.6 75.5,250.5C77.3,256.2 79.2,262.0 79.5,263.3C79.8,264.7 80.2,266.0 80.4,266.2C81.2,267.0 82.8,263.3 83.4,259.4C83.8,256.4 83.3,250.1 82.4,245.8C82.0,244.1 81.9,242.9 82.1,242.4C82.4,241.8 88.9,238.3 89.8,238.3C90.5,238.3 90.6,239.1 90.5,243.4C90.1,250.7 88.1,257.9 83.8,266.3C80.9,272.0 75.8,279.7 72.7,283.1C71.8,284.1 71.0,284.3 71.0,283.5ZM5.1,282.3C4.8,282.0 4.7,251.3 4.7,146.1C4.7,12.2 4.7,10.4 5.3,10.0C5.7,9.8 8.6,9.7 12.3,9.7C17.7,9.7 18.6,9.7 19.0,10.2C19.4,10.7 19.5,15.3 19.7,35.8L19.8,60.8L22.3,62.2C27.8,65.1 32.6,69.1 35.9,73.3C38.2,76.4 39.9,79.3 41.2,82.5C41.8,84.0 42.4,85.2 42.7,85.2C42.9,85.2 43.7,83.8 44.5,82.1C46.2,78.2 47.3,76.4 49.6,73.5C53.4,68.8 57.6,65.3 62.9,62.4L65.8,60.8L65.9,35.7C66.0,12.5 66.0,10.5 66.6,10.1C67.3,9.6 79.4,9.5 80.4,10.0C81.0,10.4 81.0,11.8 81.0,103.5L81.0,196.7L80.2,197.0C79.7,197.2 76.5,197.3 73.0,197.2C67.8,197.2 66.6,197.1 66.3,196.7C66.1,196.4 66.0,171.2 66.0,130.4C66.0,71.0 65.9,64.6 65.5,64.4C64.7,64.1 60.7,67.0 58.2,69.7C55.6,72.4 53.3,76.8 52.3,80.8C50.5,88.3 50.5,87.6 50.3,144.2C50.2,173.0 50.0,196.7 49.9,196.9C49.5,197.3 38.0,197.4 36.6,197.1L35.5,196.8L35.3,144.5C35.1,98.0 35.0,91.7 34.5,87.8C33.4,78.7 31.3,73.6 26.9,69.1C24.8,66.9 20.9,64.2 20.2,64.5C19.7,64.6 19.7,77.5 19.7,173.1C19.7,271.3 19.6,281.7 19.1,282.1C18.7,282.6 17.6,282.7 12.0,282.7C7.4,282.7 5.4,282.6 5.1,282.3ZM96.9,282.4C96.8,282.3 96.7,248.7 96.7,207.6C96.7,134.8 96.7,133.0 97.3,132.7C97.7,132.5 105.4,132.4 118.9,132.4C136.8,132.4 139.9,132.4 140.6,132.9L141.3,133.3L141.3,144.8C141.3,151.0 141.2,156.4 141.0,156.6C140.8,157.0 139.6,157.1 135.8,157.2C126.8,157.4 120.8,159.3 116.7,163.2C114.1,165.6 113.1,167.3 112.3,170.8C110.3,178.6 113.8,186.1 121.1,189.7C122.6,190.4 124.8,191.2 126.0,191.5C128.8,192.1 134.3,192.7 137.8,192.7C139.5,192.7 140.7,192.8 140.9,193.1C141.5,193.6 141.5,281.7 140.9,282.3C140.6,282.6 135.3,282.7 118.8,282.7C106.9,282.7 97.0,282.6 96.9,282.4ZM156.0,282.0C155.8,281.6 155.7,246.4 155.7,168.8C155.8,69.2 155.9,56.3 156.3,56.0C156.6,55.8 158.3,55.7 160.0,55.7C169.8,55.7 175.9,53.9 180.3,49.8C182.7,47.6 184.1,45.3 184.8,42.2C185.6,39.0 185.6,14.8 184.9,14.1C184.4,13.6 183.8,13.6 179.6,14.1C174.4,14.8 170.7,15.8 167.5,17.4C165.0,18.8 162.0,21.5 162.0,22.5C162.0,22.8 163.3,25.0 164.9,27.2C168.5,32.1 170.6,35.4 170.9,36.9C171.2,38.5 170.5,40.0 168.3,43.0C165.9,46.2 163.9,48.1 163.2,47.8C162.3,47.4 155.7,38.4 154.2,35.4C153.2,33.4 153.1,32.2 153.8,28.9C154.7,25.0 156.4,21.9 159.5,18.8C162.6,15.8 165.2,14.1 169.8,12.4C175.1,10.4 178.3,10.0 189.4,9.8C199.1,9.6 199.3,9.6 200.0,10.3L200.7,11.0L200.7,146.0C200.7,280.6 200.7,281.0 200.0,281.7C199.4,282.3 198.9,282.3 192.9,282.3C187.4,282.3 186.3,282.3 185.9,281.8C185.4,281.3 185.3,276.0 185.3,225.3C185.3,194.4 185.3,169.2 185.2,169.1C184.8,168.7 183.9,169.5 182.5,171.7C175.8,181.9 172.3,194.0 171.0,210.6C170.8,213.2 170.7,229.2 170.7,248.5C170.7,274.0 170.6,282.0 170.3,282.3C170.0,282.6 167.9,282.7 163.1,282.7C156.8,282.7 156.3,282.6 156.0,282.0ZM125.7,278.7C126.3,278.3 126.3,277.5 126.3,237.2C126.3,198.5 126.3,196.1 125.8,195.6C125.4,195.3 124.1,194.6 122.7,194.1C119.6,192.8 116.3,190.8 114.3,189.0C111.4,186.5 111.7,182.0 111.7,233.1C111.7,269.2 111.8,278.6 112.1,278.8C112.9,279.1 125.0,279.0 125.7,278.7ZM47.6,265.9C47.8,265.7 48.3,264.7 48.7,263.7C50.7,258.6 50.1,250.2 47.1,239.5C45.3,233.1 39.7,217.1 37.7,212.8C36.3,209.5 33.7,214.5 33.7,220.7C33.7,222.2 33.9,224.5 34.1,225.7C34.7,228.2 37.5,237.6 40.3,246.0C44.0,257.2 45.4,261.5 45.9,263.7C46.5,266.5 46.8,266.9 47.6,265.9ZM172.7,178.2C176.7,173.2 178.2,171.4 181.6,167.8L185.3,163.6L185.4,107.9C185.4,77.2 185.4,51.9 185.4,51.5C185.3,50.2 185.3,50.2 182.1,52.8C180.1,54.4 174.9,57.2 172.6,58.0C171.9,58.2 171.2,58.7 171.0,59.0C170.6,59.7 170.5,179.1 170.9,179.4C171.3,179.9 171.6,179.7 172.7,178.2ZM113.2,161.7C113.3,161.5 114.3,160.7 115.4,159.8C117.7,158.0 120.8,156.4 123.6,155.3C124.6,154.9 125.7,154.4 125.9,154.1C126.2,153.7 126.3,151.4 126.3,145.3C126.3,137.1 126.3,137.0 125.6,136.5C125.0,136.1 123.7,136.0 118.9,136.0C115.4,136.0 112.7,136.1 112.3,136.3C111.7,136.7 111.7,137.2 111.7,149.3C111.7,161.6 111.7,162.0 112.3,162.0C112.7,162.0 113.0,161.9 113.2,161.7ZM97.1,124.6C96.5,124.0 96.5,10.6 97.1,10.1C97.4,9.8 99.3,9.7 103.9,9.7C109.9,9.7 110.4,9.7 111.0,10.3C111.6,11.0 111.7,11.4 111.7,28.2C111.7,42.5 111.7,45.3 112.1,45.3C112.4,45.3 113.5,44.6 114.5,43.8C117.2,41.8 119.7,40.3 122.7,39.0C126.7,37.2 126.3,38.8 126.3,23.8C126.3,12.3 126.4,10.6 126.9,10.2C127.6,9.4 140.0,9.4 140.8,10.2C141.3,10.7 141.3,12.5 141.3,25.1C141.3,36.3 141.2,39.7 140.9,39.9C140.7,40.1 138.3,40.3 135.7,40.5C130.1,40.7 127.9,41.0 124.1,42.2C114.7,45.1 110.1,53.2 112.2,62.8C113.4,68.3 117.6,72.5 124.2,74.6C127.4,75.7 132.5,76.3 137.7,76.3C139.5,76.3 140.7,76.5 140.9,76.7C141.5,77.3 141.5,123.4 141.0,124.4C140.7,125.0 140.2,125.0 133.9,125.0C129.1,125.0 127.0,124.9 126.7,124.6C126.4,124.3 126.3,118.8 126.3,101.8L126.3,79.4L125.6,78.9C125.2,78.7 124.1,78.2 123.1,77.9C120.7,77.1 116.7,74.9 114.6,73.4C111.4,71.0 111.7,68.5 111.6,98.2C111.5,121.0 111.4,124.4 111.0,124.7C110.2,125.2 97.6,125.1 97.1,124.6ZM41.3,57.7C40.5,57.2 37.3,52.2 36.2,49.6C35.3,47.3 35.3,47.3 35.8,45.5C36.4,43.6 39.6,39.1 42.1,36.7C44.0,34.9 44.3,35.0 46.7,38.7C48.9,42.2 50.0,44.7 50.0,46.7C50.0,48.1 49.7,48.7 48.0,51.2C46.1,54.0 42.6,58.0 42.1,58.0C41.9,58.0 41.6,57.8 41.3,57.7ZM40.8,30.6C39.9,29.6 37.9,26.4 36.7,24.1C35.8,22.2 35.5,21.1 35.6,19.3C35.7,18.2 38.1,14.6 40.9,11.4C43.8,8.2 44.2,8.2 46.4,11.6C49.8,16.9 50.6,19.6 49.6,22.1C48.4,24.8 43.1,31.3 42.0,31.3C41.7,31.3 41.1,31.0 40.8,30.6Z"/></svg>
+  <div class="fg">
+    <div><span class="meta">Почта</span><a href="mailto:info@artcentre.moscow">info@artcentre.moscow</a><span class="meta" style="margin-top:22px">Справочный центр</span><a href="tel:+74959899561">+7 (495) 989 95 61</a></div>
+    <div><span class="meta">Галерея</span><a href="/gallery">Экспозиция</a><a href="/gallery#programs">События</a></div>
+    <div><span class="meta">Клиентам</span><a href="/business">Бизнесу</a><a href="/gallery">Частным клиентам</a><a href="/artconsalting">Коллекционерам</a><a href="/studio">Галереям</a></div>
+    <div><span class="meta">Создаем</span><a href="/auction">Аукционы</a><a href="/shop">Магазин</a></div>
+    <div><span class="meta">Проекты</span><a href="https://experience.inspiro.rest/" target="_blank" rel="noopener">Inspiro</a><a href="https://altaybiorezerv.ru/" target="_blank" rel="noopener">Алтайбиорезерв</a></div>
+  </div>
+  <div class="mark" id="mark"><canvas id="markC" aria-hidden="true"></canvas><span class="sr">Центр Искусств Москва, Нейролаборатория</span></div>
+  <div class="legal"><span>2009 – 2026 © Центр Искусств Москва, Волхонка, 15</span><span>Политика конфиденциальности</span><span>Пользовательское соглашение</span></div>
+</footer>
