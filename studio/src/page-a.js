@@ -54,47 +54,6 @@ track(D.getElementById('dirTrack'),D.getElementById('dirBar'),D.querySelector('#
 /* логотипы: бегущая строка без шва */
 (function(){var r=D.querySelector('.lg-r');if(!r)return;[].slice.call(r.children).forEach(function(im){var c=im.cloneNode(true);c.alt='';c.setAttribute('aria-hidden','true');r.appendChild(c)})})();
 
-/* направление в заявке: чипы и кнопки «Обсудить проект» на карточках */
-var chips=$$('#request .chip');
-function pick(v){chips.forEach(function(c){var on=c.getAttribute('data-v')===v&&!c.classList.contains('on');c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)})}
-chips.forEach(function(c){c.setAttribute('aria-pressed','false');c.addEventListener('click',function(){pick(c.getAttribute('data-v'))})});
-$$('.dc .more').forEach(function(a){a.addEventListener('click',function(){var v=a.closest('.dc').getAttribute('data-dir');chips.forEach(function(c){c.classList.remove('on')});pick(v)})});
-
-/* заявка: на Тильде данные уходят через исходную форму страницы («Заявка для M-СТУДИИ», её получатели), в прототипе — письмом */
-(function(){var f=D.getElementById('rqForm'),msg=D.getElementById('rqMsg');if(!f)return;var msg0=msg.innerHTML;
- var co=f.elements.company,nm=f.elements.name,ph=f.elements.phone,em=f.elements.email;
- function tf(){return [].slice.call(D.querySelectorAll('form')).filter(function(x){return x!==f&&x.querySelector('[name=Name]')&&x.querySelector('[name=Email]')})[0]}
- function say(t,c){msg.className='fine '+(c||'');msg.innerHTML=t}
- function shown(el){return el&&getComputedStyle(el).display!=='none'&&el.textContent.trim()}
- [nm,ph,em].forEach(function(i){i.addEventListener('input',function(){i.classList.remove('bad')})});
- f.addEventListener('submit',function(e){e.preventDefault();
-  var d=ph.value.replace(/\D/g,''),okN=nm.value.trim().length>1,okP=d.length>=10,okE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim());
-  nm.classList.toggle('bad',!okN);ph.classList.toggle('bad',!okP);em.classList.toggle('bad',!okE);
-  if(!okN||!okP||!okE){say(!okN?'Укажите, как к&nbsp;вам обращаться':!okP?'Укажите телефон полностью, вместе с&nbsp;кодом':'Проверьте адрес почты','err');(!okN?nm:!okP?ph:em).focus();return}
-  var on=D.querySelector('#request .chip.on'),dir=on?on.getAttribute('data-v'):'';
-  var org=co.value.trim()+(dir?(co.value.trim()?'. ':'')+'Направление: '+dir:'');
-  var t=tf();
-  if(!t){location.href='mailto:info@artcentre.moscow?subject='+encodeURIComponent('Заявка для М-Студии')+'&body='+encodeURIComponent('Компания: '+co.value.trim()+(dir?'\nНаправление: '+dir:'')+'\nИмя: '+nm.value.trim()+'\nТелефон: '+ph.value.trim()+'\nПочта: '+em.value.trim());say(msg0);return}
-  function put(sel,v){var i=t.querySelector(sel);if(!i)return;i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}
-  // телефон: поле с маской «(000) 000-00-00» без +7, плюс скрытое Phone целиком
-  var loc=d.length===11&&/^[78]/.test(d)?d.slice(1):d;
-  put('[name=Textarea]',org);put('[name=Name]',nm.value.trim());put('[name=Email]',em.value.trim());
-  put('[name="tildaspec-phone-part[]"]',loc);put('input[name=Phone]','+7 '+loc);
-  var cb=t.querySelector('[name=Checkbox]');if(cb&&!cb.checked){cb.checked=true;cb.dispatchEvent(new Event('change',{bubbles:true}))}
-  f.classList.add('busy');say('Отправляем…');
-  var done=false,t0=Date.now(),rec=t.closest('.t-rec')||t;
-  function fin(ok,txt){if(done)return;done=true;f.classList.remove('busy');
-   if(ok){f.reset();chips.forEach(function(c){c.classList.remove('on')});say('Спасибо! Персональный менеджер свяжется с&nbsp;вами в&nbsp;ближайшее время','ok')}
-   else say((txt?txt+'. ':'')+'Не&nbsp;получилось отправить заявку. Напишите нам на&nbsp;<a href="mailto:info@artcentre.moscow">info@artcentre.moscow</a> или позвоните: <a href="tel:+74959899561">+7&nbsp;(495)&nbsp;989&nbsp;95&nbsp;61</a>','err')}
-  t.addEventListener('tildaform:aftersuccess',function(){fin(true)},{once:true});
-  (function poll(){if(done)return;
-   if(shown(rec.querySelector('.js-successbox')))return fin(true);
-   var er=rec.querySelector('.js-errorbox-all');if(shown(er))return fin(false,er.textContent.trim().replace(/\s+/g,' '));
-   if(Date.now()-t0>15000)return fin(false);setTimeout(poll,250)})();
-  var b=t.querySelector('[type=submit],.t-submit');if(b)b.click();else if(t.requestSubmit)t.requestSubmit();
- });
-})();
-
 /* форма на экране: прячем нижнюю кнопку «Заказать проект» */
 (function(){var r=D.getElementById('request');if(!r)return;new IntersectionObserver(function(es){D.documentElement.classList.toggle('rq-in',es[0].isIntersecting)},{threshold:.15}).observe(r)})();
 
