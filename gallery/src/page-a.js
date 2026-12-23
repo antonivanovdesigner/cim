@@ -45,12 +45,16 @@ var pcs=$$('#pgG .pc'),pgG=D.getElementById('pgG');
 /* шторка программы */
 var dr=D.getElementById('dr'),drC=D.getElementById('drC'),drP=dr.querySelector('.dr-p'),lastF=null;
 function openDr(card){var k=card.getAttribute('data-d'),tp=D.getElementById('d-'+k)||D.getElementById('d-short');drC.innerHTML='';drC.appendChild(tp.content.cloneNode(true));
- if(tp.id==='d-short'){drC.querySelector('[data-k=img]').src=card.querySelector('img').src;drC.querySelector('[data-k=title]').textContent=card.querySelector('h3').textContent;drC.querySelector('[data-k=mt]').textContent=card.querySelector('.mt').textContent}
+ if(tp.id==='d-short'){drC.querySelector('[data-k=title]').textContent=card.querySelector('h3').textContent;drC.querySelector('[data-k=mt]').textContent=card.querySelector('.mt').textContent}
  lastF=card;drP.scrollTop=0;dr.classList.add('open');dr.setAttribute('aria-hidden','false');D.documentElement.classList.add('dr-lock');setTimeout(function(){dr.querySelector('.dr-x button').focus({preventScroll:true})},50)}
 function closeDr(){dr.classList.remove('open');dr.setAttribute('aria-hidden','true');D.documentElement.classList.remove('dr-lock');if(lastF)lastF.focus({preventScroll:true})}
 pcs.concat($$('#exG .xc')).forEach(function(c){c.addEventListener('click',function(){if(c._drag||c.parentNode._mv)return;openDr(c)})});
 $$('[data-close]',dr).forEach(function(b){b.addEventListener('click',closeDr)});
 D.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.contains('open'))closeDr()});
+
+/* кнопки билетов в шторке и в шапке открывают то же окно TimePad */
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#dr a.tp-buy,a.cimh-cta,a.cimh-mcta,.cimh-sticky a');if(!a)return;
+ if(!a.closest('#dr')&&!/timepad|#visit/.test(a.getAttribute('href')||''))return;var b=D.getElementById('buyBtn');if(!b)return;e.preventDefault();e.stopPropagation();if(a.closest('#dr'))closeDr();b.click()},true);
 
 /* курсор «Смотреть» над карточками программ (как в нейролабе) */
 (function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches||calm)return;var cur=D.getElementById('cur'),x=0,y=0,tx=0,ty=0,raf=0,inside=false;if(!cur)return;
