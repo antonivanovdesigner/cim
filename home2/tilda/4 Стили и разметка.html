@@ -180,9 +180,11 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
  .hero h1{max-width:9ch;line-height:.96}
  .af-track{scroll-snap-type:x mandatory;cursor:auto}
  .af-card{width:72vw}
- .ab-g{grid-template-columns:1fr;height:auto;min-height:0;gap:12px}.ab-tx{padding:0;margin-bottom:28px}.ab-r{display:contents}
- .ab-r figure,.ab-sm{display:none}
- .ab-tall{display:block;aspect-ratio:4/5}
+ .ab-g{grid-template-columns:1fr;height:auto;min-height:0;gap:12px}.ab-tx,.ab-r{display:contents}
+ .ab-tx .sub{margin-bottom:24px}.ab-tx .lead{margin-bottom:6px}
+ .ab-tall{display:block;order:1;aspect-ratio:4/5}
+ .ab-r figure{display:block;order:2;flex:none;min-height:0;aspect-ratio:1/1}
+ .ab-sm{display:block;order:3;flex:none;min-height:0;margin:0;aspect-ratio:3/2}
  .evc{flex:none;width:72vw;min-width:0;aspect-ratio:4/5;scroll-snap-align:start}
  .evc h3{font-size:24px}
  .evc .ph img,.evc:hover .ph img{left:0;width:100%;transform:none!important}
