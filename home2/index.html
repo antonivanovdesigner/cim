@@ -390,9 +390,13 @@ function stackFx(){if(calm||!cards.length)return;var vh=innerHeight,rs=cards.map
   c.bar.style.transform='scaleX('+e.toFixed(2)+')';c.sh.style.opacity=(k*.8).toFixed(2)})}
 /* кружок «Смотреть» рядом с курсором: без пересчёта страницы на каждое движение */
 var cur=D.getElementById('cur');
-if(cur&&matchMedia('(hover:hover) and (pointer:fine)').matches){var mx=-300,my=-300,curTk=false;
- D.addEventListener('pointerover',function(e){cur.classList.toggle('on',!!(e.target.closest&&e.target.closest('.stc')))},{passive:true});
- D.addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;if(curTk||!cur.classList.contains('on'))return;curTk=true;requestAnimationFrame(function(){curTk=false;cur.style.transform='translate3d('+mx+'px,'+my+'px,0)'})},{passive:true})}
+if(cur&&matchMedia('(hover:hover) and (pointer:fine)').matches){var mx=0,my=0,curTk=false;
+ function curAt(e){mx=e.clientX;my=e.clientY}
+ function curPut(){curTk=false;cur.style.transform='translate3d('+mx+'px,'+my+'px,0)'}
+ /* сначала ставим кружок под курсор, потом показываем: при прокрутке событие приходит без движения мыши */
+ D.addEventListener('pointerover',function(e){curAt(e);curPut();cur.classList.toggle('on',!!(e.target.closest&&e.target.closest('.stc')))},{passive:true});
+ D.addEventListener('pointerout',function(e){if(!e.relatedTarget)cur.classList.remove('on')},{passive:true});
+ D.addEventListener('pointermove',function(e){curAt(e);if(curTk||!cur.classList.contains('on'))return;curTk=true;requestAnimationFrame(curPut)},{passive:true})}
 /* телефон: смена фото в «о центре» при прокрутке и затемнение прошлых карточек направлений */
 var swap=D.getElementById('abSwap'),swImgs=swap?[].slice.call(swap.children):[],swLast=-1,bcs=$$('.bc');
 function swapFx(){if(innerWidth>820||!swap)return;var w=swap.parentNode.getBoundingClientRect(),span=w.height-swap.offsetHeight-40;if(span<=0)return;
