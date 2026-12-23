@@ -63,8 +63,8 @@ if(cur&&matchMedia('(hover:hover) and (pointer:fine)').matches){var mx=0,my=0,cu
  function curAt(e){mx=e.clientX;my=e.clientY}
  function curPut(){curTk=false;cur.style.transform='translate3d('+mx+'px,'+my+'px,0)'}
  /* сначала ставим кружок под курсор, потом показываем: при прокрутке событие приходит без движения мыши */
- D.addEventListener('pointerover',function(e){curAt(e);curPut();cur.classList.toggle('on',!!(e.target.closest&&e.target.closest('.stc')))},{passive:true});
- D.addEventListener('pointerout',function(e){if(!e.relatedTarget)cur.classList.remove('on')},{passive:true});
+ D.addEventListener('pointerover',function(e){curAt(e);curPut();var on=!!(e.target.closest&&e.target.closest('.stc'));cur.classList.toggle('on',on);D.documentElement.classList.toggle('curon',on)},{passive:true});
+ D.addEventListener('pointerout',function(e){if(!e.relatedTarget){cur.classList.remove('on');D.documentElement.classList.remove('curon')}},{passive:true});
  D.addEventListener('pointermove',function(e){curAt(e);if(curTk||!cur.classList.contains('on'))return;curTk=true;requestAnimationFrame(curPut)},{passive:true})}
 /* телефон: смена фото в «о центре» при прокрутке и затемнение прошлых карточек направлений */
 var swap=D.getElementById('abSwap'),swImgs=swap?[].slice.call(swap.children):[],swLast=-1,bcs=$$('.bc');
