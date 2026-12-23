@@ -213,29 +213,30 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 .hero .closed-note{white-space:nowrap;letter-spacing:.01em;font-size:15px;gap:10px}
 .hero .closed-note::before{width:6px;height:6px}
 /* мероприятия: крупные плашки, наезжающие друг на друга (как «От пяти минут» в нейролаборатории) */
-.stk{margin:clamp(56px,6vw,96px) calc(-1 * var(--pad)) 0}
-.stc{position:sticky;top:0;display:block;height:100svh;min-height:520px;overflow:hidden;margin:0 0 8vh;background:#141110;color:var(--cream)}
-.stc:last-child{margin-bottom:0}
-.stc::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.4) 32%,rgba(0,0,0,0) 62%)}
-.stc .shade{position:absolute;inset:0;z-index:3;background:#000;opacity:0;pointer-events:none}
-.stc .bar{position:absolute;z-index:2;left:var(--pad);top:calc(var(--hdr) + 16px);width:120px;height:1px;background:rgba(243,237,228,.25)}
-.stc .bar i{position:absolute;inset:0;background:var(--cream);transform-origin:0 50%}
-.stc .ct{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(72px,12vh,132px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:end}
-.stc h3{grid-column:1/8;font-weight:300;font-size:clamp(34px,3.8vw,62px);line-height:1.03;letter-spacing:-.02em}
-.stc .ds{grid-column:9/13}
-.stc .ds p{font-size:15px;line-height:1.55;color:var(--c2);max-width:36ch}
-.stc .more{margin-top:16px}
-@media (min-width:821px){.stc .more{display:none}}
 @media (min-width:821px){.bc .more{display:inline-block;margin-top:16px;color:var(--cream)}}
 .cur{position:fixed;left:0;top:0;z-index:900;width:0;height:0;pointer-events:none}
 .cur i{position:absolute;left:-52px;top:-52px;width:104px;height:104px;border-radius:50%;background:var(--cream);color:#1c1715;display:flex;align-items:center;justify-content:center;font:500 11px/1 var(--f);font-style:normal;letter-spacing:.06em;text-transform:uppercase;transform:scale(0);transition:transform .45s cubic-bezier(.25,1,.5,1)}
 .cur.on i{transform:scale(1)}
-html.curon .stc{cursor:none}
+html.curon .prow{cursor:none}
 .hero.live .ph>img{animation:none}
 .af-card .ph{bottom:2px}.af-card.shade-b::after{background:linear-gradient(to top,#000 0,#000 2px,rgba(0,0,0,.95) 4px,rgba(0,0,0,.78) 26%,rgba(0,0,0,.34) 52%,rgba(0,0,0,0) 74%)}
 @media (min-width:821px){.bc .ph{bottom:2px}.bc{background:#0c0908}}
-.stc-con{background:#000}.stc-con .ph{background:#000}
-@media (max-width:820px){.stc-con .ph{bottom:180px}.stc .ct{display:block;bottom:max(104px,calc(env(safe-area-inset-bottom) + 88px));text-shadow:0 1px 2px rgba(0,0,0,.6),0 2px 16px rgba(0,0,0,.6)}.stc .ds p,.stc .more{color:var(--cream)}.stc::before{background:linear-gradient(to top,#000,rgba(0,0,0,.82) 34%,rgba(0,0,0,.45) 52%,rgba(0,0,0,0) 72%)}.stc h3{font-size:32px}.stc .ds{margin-top:12px}.stc .ds p{font-size:14px}}
+.ev2 .ev-track{margin:clamp(36px,4vw,64px) calc(-1 * var(--pad)) 0}
+@media (min-width:1101px){.ev2 .ev-track{grid-template-columns:repeat(5,minmax(0,1fr))}.ev-track .af-card h3{font-size:clamp(20px,1.65vw,30px)}}
+.pg{background:#141110;scroll-margin-top:var(--hdr)}
+.pg-in{position:relative;isolation:isolate}
+.pg-in::before{content:"";position:absolute;z-index:-1;top:calc(-1 * var(--sec));bottom:calc(-1 * var(--sec));left:0;right:0;border-right:1px solid rgba(243,237,228,.08);background:repeating-linear-gradient(to right,rgba(243,237,228,.08) 0 1px,transparent 1px 25%)}
+.pg-h{font-weight:300;font-size:clamp(26px,2.4vw,40px);line-height:1.1;letter-spacing:-.02em;padding:clamp(8px,2vw,24px) 0 clamp(28px,3.4vw,48px);border-bottom:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;padding:26px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.prow h3{grid-column:1/3;font-weight:300;font-size:clamp(28px,2.6vw,42px);line-height:1.05;letter-spacing:-.015em;transition:transform .9s var(--ease)}
+.prow p{grid-column:3;font-size:14px;line-height:1.65;color:var(--c2);padding:0 24px 0 0}
+.prow .th{grid-column:4;justify-self:end;width:min(100%,220px);aspect-ratio:3/2;overflow:hidden;position:relative}
+.prow .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+@media (hover:hover){.prow:hover h3{transform:translateX(18px)}.prow:hover .th img{transform:scale(1.07)}}
+@media (max-width:820px){.pg-in::before{display:none}
+ .prow{grid-template-columns:minmax(0,1fr);padding:24px 0 28px;row-gap:10px}
+ .prow .th{grid-column:1;grid-row:1;width:100%;aspect-ratio:16/10;margin-bottom:8px}
+ .prow h3{grid-column:1;font-size:26px}.prow p{grid-column:1;padding:0;font-size:15px}}
 #allrecords.t-records{overflow:visible!important}
 html .cimh{--ink:#000;--ink2:#000}html .cimh.is-solid .cimh-bar{background:rgba(0,0,0,.82)}html .cimh-cover{background:#000}html .cimh-sticky{background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.9))}
 </style><script src="../header/cim-header.js" defer></script>
@@ -268,19 +269,24 @@ html .cimh{--ink:#000;--ink2:#000}html .cimh.is-solid .cimh-bar{background:rgba(
 
 <section class="ev2" id="events">
   <h2 class="sp">Корпоративные и&nbsp;частные мероприятия <em>с&nbsp;акцентом на&nbsp;смысл, культуру и&nbsp;впечатления</em></h2>
-  <div class="stk" id="stk">
-    <a class="stc" href="/business"><div class="ph"><img src="img/rent-2.jpg" alt="Аренда галереи" loading="lazy"></div><span class="shade"></span><span class="bar"><i></i></span><div class="ct"><h3>Аренда<br>галереи</h3><div class="ds"><p>Презентации брендов, модные показы, Private Viewing и закрытые встречи в залах частных собраний. Маршрут и программу события согласуем под ваших гостей.</p><span class="more">Подробнее</span></div></div></a>
-    <a class="stc" href="/gallery"><div class="ph"><img src="img/private-tours.jpg" alt="Приватные экскурсии" loading="lazy"></div><span class="shade"></span><span class="bar"><i></i></span><div class="ct"><h3>Приватные<br>экскурсии</h3><div class="ds"><p>Закрытые экскурсии по залам коллекции: для вашей команды, клиентов или близкого круга. Время и формат согласуем заранее.</p><span class="more">Подробнее</span></div></div></a>
-    <a class="stc" href="https://artcenter.inspiroprojects.ru" target="_blank" rel="noopener"><div class="ph"><img src="img/dinner-3.jpg" alt="Гастрономический ужин" loading="lazy" style="object-position:50% 60%"></div><span class="shade"></span><span class="bar"><i></i></span><div class="ct"><h3>Гастрономический<br>ужин</h3><div class="ds"><p>Ужин, выстроенный как последовательность подач, среди произведений из частных собраний. Авторская растительная кухня и ферментация.</p><span class="more">Подробнее</span></div></div></a>
-    <a class="stc stc-con" href="#concerts"><div class="ph"><img src="img/concerts-3.jpg" alt="Концертные программы" loading="lazy" style="object-position:50% 55%"></div><span class="shade"></span><span class="bar"><i></i></span><div class="ct"><h3>Концертные<br>программы</h3><div class="ds"><p>Иммерсивная опера, голограммы с&nbsp;живым оркестром и&nbsp;концерт в&nbsp;темноте среди произведений искусства.</p><span class="more">Подробнее</span></div></div></a>
-    <a class="stc" href="/business"><div class="ph"><img src="img/lectures.jpg" alt="Камерные лекции и дискуссии" loading="lazy"></div><span class="shade"></span><span class="bar"><i></i></span><div class="ct"><h3>Камерные лекции<br>и&nbsp;дискуссии</h3><div class="ds"><p>Завтраки, лекции и дискуссии в закрытом кругу. Внутри может быть экспертиза живописи: как исследуют подлинность картины.</p><span class="more">Подробнее</span></div></div></a>
+  <div class="af-track ev-track">
+<a class="af-card shade-b rv" style="--i:0" href="/business"><div class="ph"><img src="img/rent-2.jpg" alt="Аренда галереи" loading="lazy" decoding="async"></div><div class="cap"><h3>Аренда галереи</h3><span class="more">Подробнее</span></div></a>
+<a class="af-card shade-b rv t1" style="--i:1" href="/gallery"><div class="ph"><img src="img/private-tours.jpg" alt="Приватные экскурсии" loading="lazy" decoding="async"></div><div class="cap"><h3>Приватные экскурсии</h3><span class="more">Подробнее</span></div></a>
+<a class="af-card shade-b rv t2" style="--i:2" href="https://artcenter.inspiroprojects.ru" target="_blank" rel="noopener"><div class="ph"><img src="img/dinner-3.jpg" alt="Гастрономический ужин" loading="lazy" decoding="async" style="object-position:50% 60%"></div><div class="cap"><h3>Гастрономический ужин</h3><span class="more">Подробнее</span></div></a>
+<a class="af-card shade-b rv t3" style="--i:3" href="#concerts"><div class="ph"><img src="img/concerts-3.jpg" alt="Концертные программы" loading="lazy" decoding="async" style="object-position:50% 55%"></div><div class="cap"><h3>Концертные программы</h3><span class="more">Подробнее</span></div></a>
+<a class="af-card shade-b rv t3" style="--i:4" href="/business"><div class="ph"><img src="img/lectures.jpg" alt="Камерные лекции и дискуссии" loading="lazy" decoding="async"></div><div class="cap"><h3>Камерные лекции и&nbsp;дискуссии</h3><span class="more">Подробнее</span></div></a>
   </div>
-  <div class="cur" id="cur" aria-hidden="true"><i>Смотреть</i></div>
 </section>
 
-<section class="af" id="concerts">
-  <div class="af-h rv"><h2 class="af-t">Концертные программы</h2><div class="af-bar" aria-hidden="true"><i id="afBar"></i></div></div>
-  <div class="af-track" id="afTrack"><a class="af-card shade-b rv" style="--i:0" href="/sad-serdtsa"><div class="ph"><img src="img/opera-2.jpg" alt="Опера «Сад сердца»" loading="lazy" decoding="async"></div><div class="cap"><span class="up">Иммерсивная опера</span><h3>Опера «Сад сердца»</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b rv t1" style="--i:1" href="/ny"><div class="ph"><img src="img/tree.jpg" alt="Ёлка как искусство" loading="lazy" decoding="async"></div><div class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Ёлка как искусство</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b rv t2" style="--i:2" href="/business"><div class="ph"><img src="img/holo.jpg" alt="Концерт для голограммы с оркестром" loading="lazy" decoding="async" style="object-position:40% 40%"></div><div class="cap"><span class="up">Голограмма и живой оркестр</span><h3>Голограммы с оркестром</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b rv t3" style="--i:3" href="/concert_in_the_dark"><div class="ph"><img src="img/dark-2.jpg" alt="Концерт в темноте" loading="lazy" decoding="async"></div><div class="cap"><span class="up">Живая импровизация</span><h3>Концерт в темноте</h3><span class="more">Подробнее</span></div></a></div>
+<section class="pg" id="concerts">
+  <div class="pg-in">
+    <h2 class="pg-h rv">Концертные программы</h2>
+    <a class="prow rv" href="/sad-serdtsa"><h3>«Сад сердца»</h3><p>Камерная опера по духовному дневнику императрицы Александры Фёдоровны. Солисты, хор и&nbsp;оркестр создают действие вокруг ваших гостей.</p><span class="th"><img src="img/opera-2.jpg" alt="Опера «Сад сердца»" loading="lazy" decoding="async"></span></a>
+    <a class="prow rv" href="/ny"><h3>Ёлка как искусство</h3><p>«В&nbsp;поисках ковчега»: новогоднее приключение по залам для детей ваших гостей. Загадки, робопёс Платон и&nbsp;Дед Мороз.</p><span class="th"><img src="img/tree.jpg" alt="Ёлка как искусство" loading="lazy" decoding="async"></span></a>
+    <a class="prow rv" href="/business"><h3>Голограммы с&nbsp;оркестром</h3><p>Голографическая балерина: семь балетных партий в&nbsp;объёмном изображении и&nbsp;живой оркестр в&nbsp;зале.</p><span class="th"><img src="img/holo.jpg" alt="Концерт для голограммы с оркестром" loading="lazy" decoding="async" style="object-position:40% 40%"></span></a>
+    <a class="prow rv" href="/concert_in_the_dark"><h3>Концерт в&nbsp;темноте</h3><p>Свет гаснет, остаётся музыка. Живая импровизация для вашего события.</p><span class="th"><img src="img/dark-2.jpg" alt="Концерт в темноте" loading="lazy" decoding="async"></span></a>
+  </div>
+  <div class="cur" id="cur" aria-hidden="true"><i>Смотреть</i></div>
 </section>
 
 <section class="bn" id="projects">
@@ -341,40 +347,19 @@ $$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('sect
  if(sec.id==='hero')make();
  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v)make();v.play().catch(function(){})}else if(v)v.pause()})},{rootMargin:'600px 0px'}).observe(sec)});
 
-/* афиша: обычная лента — листается пальцем, колесом/тачпадом или перетаскиванием; карточки выезжают справа при появлении */
-var af=D.getElementById('concerts'),tr=D.getElementById('afTrack'),bar=D.getElementById('afBar');
-new IntersectionObserver(function(es,o){if(es[0].isIntersecting){af.classList.add('in');o.disconnect()}},{threshold:.25}).observe(af);
-function afBarFx(){var m=tr.scrollWidth-tr.clientWidth,w=tr.clientWidth/tr.scrollWidth;bar.style.width=(w*100).toFixed(1)+'%';bar.style.transform='translateX('+(m>0?(tr.scrollLeft/m)*(1/w-1)*100:0).toFixed(1)+'%)'}
-tr.addEventListener('scroll',afBarFx,{passive:true});addEventListener('resize',afBarFx);afBarFx();
-(function(){var down=false,sx=0,sl=0,moved=false;
- tr.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=tr.scrollLeft});
- addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4&&!moved){moved=true;tr.classList.add('drag')}if(moved)tr.scrollLeft=sl-dx});
- addEventListener('pointerup',function(){if(!down)return;down=false;setTimeout(function(){tr.classList.remove('drag')},0)});
- tr.addEventListener('dragstart',function(e){e.preventDefault()});
-})();
-
 /* параллакс */
 var pxs=$$('.px').map(function(p){return {el:p,img:p.querySelector('img'),z:parseFloat(getComputedStyle(p).getPropertyValue('--z'))||1.12,on:false}});
 var pio=new IntersectionObserver(function(es){es.forEach(function(e){e.target._px.on=e.isIntersecting})},{rootMargin:'80px 0px'});
 pxs.forEach(function(p){p.el._px=p;pio.observe(p.el)});
 function parFx(){if(calm)return;var vh=innerHeight;pxs.forEach(function(p){if(!p.on)return;var r=p.el.getBoundingClientRect(),c=(r.top+r.height/2-vh/2)/vh;p.img.style.transform='translate3d(0,'+(c*-5).toFixed(2)+'%,0) scale('+p.z+')'})}
 
-/* карточки мероприятий: наезжают друг на друга */
-var cards=$$('.stc').map(function(el){return {el:el,ct:el.querySelector('.ct'),bar:el.querySelector('.bar i'),sh:el.querySelector('.shade'),v:''}});
-function stackFx(){if(calm||!cards.length)return;var vh=innerHeight,rs=cards.map(function(c){return c.el.getBoundingClientRect()});
- if(rs[0].top>vh+100||rs[rs.length-1].bottom<-100)return;
- cards.forEach(function(c,i){var e=clamp(1-rs[i].top/(vh*.85),0,1);e=1-Math.pow(1-e,3);
-  var k=i<cards.length-1?clamp((rs[i].height-(rs[i+1].top-rs[i].top))/rs[i].height,0,1):0;
-  var v=e.toFixed(2)+' '+k.toFixed(2);if(v===c.v)return;c.v=v;
-  c.ct.style.opacity=clamp(e*1.6-.6-k,0,1).toFixed(2);c.ct.style.transform='translate3d(0,'+Math.round((1-e)*60)+'px,0)';
-  c.bar.style.transform='scaleX('+e.toFixed(2)+')';c.sh.style.opacity=(k*.8).toFixed(2)})}
 /* кружок «Смотреть» рядом с курсором: без пересчёта страницы на каждое движение */
 var cur=D.getElementById('cur');
 if(cur&&matchMedia('(hover:hover) and (pointer:fine)').matches){var mx=0,my=0,curTk=false;
  function curAt(e){mx=e.clientX;my=e.clientY}
  function curPut(){curTk=false;cur.style.transform='translate3d('+mx+'px,'+my+'px,0)'}
  /* сначала ставим кружок под курсор, потом показываем: при прокрутке событие приходит без движения мыши */
- D.addEventListener('pointerover',function(e){curAt(e);curPut();var on=!!(e.target.closest&&e.target.closest('.stc'));cur.classList.toggle('on',on);D.documentElement.classList.toggle('curon',on)},{passive:true});
+ D.addEventListener('pointerover',function(e){curAt(e);curPut();var on=!!(e.target.closest&&e.target.closest('.prow'));cur.classList.toggle('on',on);D.documentElement.classList.toggle('curon',on)},{passive:true});
  D.addEventListener('pointerout',function(e){if(!e.relatedTarget){cur.classList.remove('on');D.documentElement.classList.remove('curon')}},{passive:true});
  D.addEventListener('pointermove',function(e){curAt(e);if(curTk||!cur.classList.contains('on'))return;curTk=true;requestAnimationFrame(curPut)},{passive:true})}
 /* телефон: смена фото в «о центре» при прокрутке и затемнение прошлых карточек направлений */
@@ -461,7 +446,7 @@ function Fluid(canvas,host,o){
 
 
 var tk=false;
-function onScroll(){if(tk)return;tk=true;requestAnimationFrame(function(){parFx();stackFx();swapFx();dimFx();tk=false})}
+function onScroll(){if(tk)return;tk=true;requestAnimationFrame(function(){parFx();swapFx();dimFx();tk=false})}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
 /* строка о закрытии по ширине кнопок */
