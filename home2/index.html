@@ -84,7 +84,7 @@ section{position:relative;padding:var(--sec) var(--pad)}
 
 /* 3. о центре */
 .ab{padding-top:clamp(64px,7vw,120px)}
-.ab-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:var(--gap);height:min(76svh,660px);min-height:520px}
+.ab-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3.5fr) minmax(0,3.5fr);gap:var(--gap);height:min(76svh,660px);min-height:520px}
 .ab-tx{display:flex;flex-direction:column;gap:clamp(16px,1.6vw,24px);min-height:0;padding-right:clamp(0px,2vw,32px)}
 .ab-tx .lead{max-width:19ch}
 .ab-sm{position:relative;flex:1;min-height:120px;overflow:hidden;margin-top:clamp(20px,2.4vw,40px)}
@@ -244,6 +244,19 @@ body.pop-open{overflow:hidden}.pop-c .meta:empty{display:none}
  .pop-c{padding:24px var(--pad) calc(28px + env(safe-area-inset-bottom));gap:14px}
  .pop-c .acts{flex-direction:column;align-items:stretch}.pop-c .btn{width:100%}
 }
+/* наведение: концертные карточки и направления */
+.af-card .ph>img{transition:transform 1.4s var(--ease),filter .8s var(--ease)}
+.bc .ph>img,.bc .ph>video{transition:transform 1.4s var(--ease),filter .8s var(--ease),opacity .6s}
+.af-card .cap,.bc .cap{transition:transform .8s var(--ease)}
+@media (hover:hover) and (min-width:821px){
+ .af-card:hover .ph>img,.bc:hover .ph>img,.bc:hover .ph>video{transform:scale(1.07);filter:brightness(1.14)}
+ .af-card:hover .cap,.bc:hover .cap{transform:translateY(-8px)}
+ .af-card:hover .more::after{transform:scaleX(.4)}
+}
+.bn-h .h2{max-width:none}
+/* строка о закрытии: по ширине как кнопки под ней (кегль подбирает скрипт) */
+.hero .closed-note{white-space:nowrap;letter-spacing:.01em;font-size:15px;gap:10px}
+.hero .closed-note::before{width:6px;height:6px}
 html .cimh{--ink:#000;--ink2:#000}html .cimh.is-solid .cimh-bar{background:rgba(0,0,0,.82)}html .cimh-cover{background:#000}html .cimh-sticky{background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.9))}
 </style><script src="../header/cim-header.js" defer></script>
 </head>
@@ -253,7 +266,7 @@ html .cimh{--ink:#000;--ink2:#000}html .cimh.is-solid .cimh-bar{background:rgba(
   <div class="ph" data-video="https://kinescope.io/veTcZJVDLZNgbiop5bFdjy/1080p"><img src="https://edge-ams-1.kinescopecdn.net/37b91fc8-d683-49ee-9446-78c6f1a899bd/posters/6b27034a-80e2-42e1-b38b-1e9d5b946676/poster_lg/01a24e60-4418-7ee3-87da-6be1bbc92f62.jpg" fetchpriority="high" alt="Анфилада галереи Центра Искусств Москва"></div>
   <div class="cap">
     <h1 class="h1 sp">Исследуем отношения с&nbsp;искусством</h1>
-    <div class="acts rv t2"><a class="btn fill" href="/gallery">Билеты в галерею</a><a class="btn" href="/business">Заказать мероприятие</a></div><p class="closed-note" id="closedNote">19, 20, 26 и&nbsp;27&nbsp;декабря галерея будет закрыта</p><script>if(Date.now()>=Date.UTC(2026,11,27,21)){var n=document.getElementById('closedNote');n&&n.remove()}</script>
+    <div class="acts rv t2"><a class="btn fill tp-buy" id="tpBuy" href="https://artcentremoscow.timepad.ru/event/4368320/" target="_blank" rel="noopener">Купить билет</a><a class="btn" href="/business">Заказать мероприятие</a></div><p class="closed-note" id="closedNote">19, 20, 26 и&nbsp;27&nbsp;декабря галерея будет закрыта</p><script>if(Date.now()>=Date.UTC(2026,11,27,21)){var n=document.getElementById('closedNote');n&&n.remove()}</script>
   </div>
 </section>
 
@@ -264,11 +277,11 @@ html .cimh{--ink:#000;--ink2:#000}html .cimh.is-solid .cimh-bar{background:rgba(
     <div class="ab-tx">
       <p class="lead rv">Центр Искусств Москва&nbsp;— это экосистема проектов, где каждый причастный получает комплекс достоинств</p>
       <p class="sub rv t1">от исключительной возможности в&nbsp;мире искусств и&nbsp;персонального чувственного опыта до&nbsp;совместного созидательного союза и&nbsp;соучастия.</p>
-      <figure class="ab-sm rm"><div class="ph px"><img src="https://static.tildacdn.com/tild3234-3763-4732-b961-333665623831/2026-02-24_003336.jpg" alt="Гости в галерее" loading="lazy"></div></figure>
+      <figure class="ab-sm rm"><div class="ph px"><img src="img/about-left.jpg" alt="Зал частной коллекции" loading="lazy"></div></figure>
     </div>
     <figure class="ab-tall rm"><div class="ph px"><img src="https://static.tildacdn.com/tild3337-3663-4434-b266-656638316638/045-prostranstvo.jpg" alt="Пространство галереи" loading="lazy"></div></figure>
     <div class="ab-r">
-      <figure class="rm"><div class="ph px"><img src="https://static.tildacdn.com/tild3434-3762-4538-a363-366534396462/2026-02-24_003706.jpg" alt="Зал частной коллекции" loading="lazy"></div></figure>
+      <figure class="rm"><div class="ph px"><img src="img/about-right.jpg" alt="Зал частной коллекции" loading="lazy"></div></figure>
     </div>
   </div>
 </section>
@@ -276,17 +289,17 @@ html .cimh{--ink:#000;--ink2:#000}html .cimh.is-solid .cimh-bar{background:rgba(
 <section class="ev2" id="events">
   <h2 class="sp">Корпоративные и&nbsp;частные мероприятия <em>с&nbsp;акцентом на&nbsp;смысл, культуру и&nbsp;впечатления</em></h2>
   <div class="evr" id="evr">
-    <a class="evc" style="--i:0" href="/business" data-pop="rent"><div class="ph"><img src="img/rent.jpg" alt="Аренда галереи" loading="lazy"></div><div class="bot"><h3>Аренда<br>галереи</h3><span class="more">Подробнее</span></div></a>
+    <a class="evc" style="--i:0" href="/business" data-pop="rent"><div class="ph"><img src="img/rent-2.jpg" alt="Аренда галереи" loading="lazy"></div><div class="bot"><h3>Аренда<br>галереи</h3><span class="more">Подробнее</span></div></a>
     <a class="evc" style="--i:1" href="/gallery" data-pop="tours"><div class="ph"><img src="img/private-tours.jpg" alt="Приватные экскурсии" loading="lazy"></div><div class="bot"><h3>Приватные<br>экскурсии</h3><span class="more">Подробнее</span></div></a>
-    <a class="evc" style="--i:2" href="https://artcenter.inspiroprojects.ru" data-pop="dinner"><div class="ph"><img src="img/dinner.jpg" alt="Гастрономический ужин" loading="lazy" style="object-position:50% 60%"></div><div class="bot"><h3>Гастроно-<br>мический<br>ужин</h3><span class="more">Подробнее</span></div></a>
-    <a class="evc" style="--i:3" href="#concerts"><div class="ph"><img src="img/concerts.jpg" alt="Концертные программы" loading="lazy"></div><div class="bot"><h3>Концертные<br>программы</h3><span class="more">Подробнее</span></div></a>
+    <a class="evc" style="--i:2" href="https://artcenter.inspiroprojects.ru" data-pop="dinner"><div class="ph"><img src="img/dinner-2.jpg" alt="Гастрономический ужин" loading="lazy" style="object-position:50% 60%"></div><div class="bot"><h3>Гастроно-<br>мический<br>ужин</h3><span class="more">Подробнее</span></div></a>
+    <a class="evc" style="--i:3" href="#concerts"><div class="ph"><img src="img/concerts-2.jpg" alt="Концертные программы" loading="lazy"></div><div class="bot"><h3>Концертные<br>программы</h3><span class="more">Подробнее</span></div></a>
     <a class="evc" style="--i:4" href="/business" data-pop="lectures"><div class="ph"><img src="img/lectures.jpg" alt="Камерные лекции и дискуссии" loading="lazy"></div><div class="bot"><h3>Камерные<br>лекции и<br>дискуссии</h3><span class="more">Подробнее</span></div></a>
   </div>
 </section>
 
 <section class="af" id="concerts">
   <div class="af-h rv"><h2 class="af-t">Концертные программы</h2><div class="af-bar" aria-hidden="true"><i id="afBar"></i></div></div>
-  <div class="af-track" id="afTrack"><a class="af-card shade-b" style="--i:0" href="/sad-serdtsa" data-pop="opera"><div class="ph"><img src="img/opera.jpg" alt="Опера «Сад сердца»" loading="lazy" decoding="async"></div><div class="cap"><span class="up">Иммерсивная опера</span><h3>Опера «Сад сердца»</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b" style="--i:1" href="/ny" data-pop="tree"><div class="ph"><img src="img/tree.jpg" alt="Ёлка как искусство" loading="lazy" decoding="async"></div><div class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Ёлка как искусство</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b" style="--i:2" href="/business" data-pop="holo"><div class="ph"><img src="img/holo.jpg" alt="Концерт для голограммы с оркестром" loading="lazy" decoding="async" style="object-position:40% 40%"></div><div class="cap"><span class="up">Голограмма и живой оркестр</span><h3>Голограммы с оркестром</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b" style="--i:3" href="/concert_in_the_dark" data-pop="dark"><div class="ph"><img src="img/dark.jpg" alt="Концерт в темноте" loading="lazy" decoding="async"></div><div class="cap"><span class="up">Живая импровизация</span><h3>Концерт в темноте</h3><span class="more">Подробнее</span></div></a></div>
+  <div class="af-track" id="afTrack"><a class="af-card shade-b rv" style="--i:0" href="/sad-serdtsa" data-pop="opera"><div class="ph"><img src="img/opera.jpg" alt="Опера «Сад сердца»" loading="lazy" decoding="async"></div><div class="cap"><span class="up">Иммерсивная опера</span><h3>Опера «Сад сердца»</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b rv t1" style="--i:1" href="/ny" data-pop="tree"><div class="ph"><img src="img/tree.jpg" alt="Ёлка как искусство" loading="lazy" decoding="async"></div><div class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Ёлка как искусство</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b rv t2" style="--i:2" href="/business" data-pop="holo"><div class="ph"><img src="img/holo.jpg" alt="Концерт для голограммы с оркестром" loading="lazy" decoding="async" style="object-position:40% 40%"></div><div class="cap"><span class="up">Голограмма и живой оркестр</span><h3>Голограммы с оркестром</h3><span class="more">Подробнее</span></div></a><a class="af-card shade-b rv t3" style="--i:3" href="/concert_in_the_dark" data-pop="dark"><div class="ph"><img src="img/dark-2.jpg" alt="Концерт в темноте" loading="lazy" decoding="async"></div><div class="cap"><span class="up">Живая импровизация</span><h3>Концерт в темноте</h3><span class="more">Подробнее</span></div></a></div>
 </section>
 
 <section class="vid" id="film">
@@ -294,15 +307,18 @@ html .cimh{--ink:#000;--ink2:#000}html .cimh.is-solid .cimh-bar{background:rgba(
 </section>
 
 <section class="bn" id="projects">
-  <div class="bn-h"><h2 class="h2 sp">Направления Центра Искусств Москва</h2></div>
+  <div class="bn-h"><h2 class="h2 sp">Направления<br>Центра Искусств Москва</h2></div>
   <div class="bn-g">
     <a class="bc c-cons shade-b rv" href="/artconsalting"><div class="ph"><img src="https://static.tildacdn.com/tild6262-3763-4661-a561-633063316165/__2026-05-18__232708.png" alt="Арт-консалтинг" loading="lazy" style="object-position:50% 8%"></div><div class="cap"><h3>Арт-консалтинг</h3><p>Команда с&nbsp;многолетним опытом работы на&nbsp;международном арт-рынке. Формируем и&nbsp;обслуживаем коллекции, сопровождаем сделки на&nbsp;ведущих ярмарках мира: от&nbsp;BRAFA в&nbsp;Брюсселе до&nbsp;Moscow World Fine Art Fair.</p><span class="more">Подробнее</span></div></a>
     <a class="bc s c-neuro shade-b rv t1" href="/neurohub"><div class="ph"><img src="https://static.tildacdn.com/tild3635-6130-4636-a563-653734316235/__2026-04-09__160652.png" alt="Нейрохаб" loading="lazy"></div><div class="cap"><h3>Как мы используем нейроинтерфейсы и&nbsp;цифровые технологии</h3><span class="more">Подробнее</span></div></a>
     <a class="bc s c-shop shade-b rv t2" href="/shop"><div class="ph" data-video="https://kinescope.io/4ZDowJtn38WeUAQKup9Li7/720p" data-first><img src="https://static.tildacdn.com/tild3030-6161-4431-b036-336338323235/Fhntafrns.png" alt="Магазин артефактов" loading="lazy"></div><div class="cap"><h3>Магазин артефактов</h3><span class="more">Подробнее</span></div></a>
-    <a class="bc c-gal shade-b rv t1" href="/gallery"><div class="ph px"><img src="img/collections.jpg" alt="Галерея частных коллекций" loading="lazy"></div><div class="cap"><h3>Галерея частных коллекций</h3><p>Мы открываем частные коллекции и&nbsp;демонстрируем искусство широкой аудитории. И&nbsp;при помощи технологий&nbsp;— создаем многослойный опыт, переосмысляя формат «выставочной площадки».</p><span class="more">Подробнее</span></div></a>
-  <a class="bc c-auc shade-b rv t2" href="/auction"><div class="ph px"><img src="https://static.tildacdn.com/tild3761-3130-4633-b162-353930346434/ChatGPT_Image_Sep_21.png" alt="Аукционный дом" loading="lazy"></div><div class="cap"><h3>Аукционный дом</h3><span class="more">Подробнее</span></div></a>
+    <a class="bc c-gal shade-b rv t1" href="/gallery"><div class="ph"><img src="img/collections.jpg" alt="Галерея частных коллекций" loading="lazy"></div><div class="cap"><h3>Галерея частных коллекций</h3><p>Мы открываем частные коллекции и&nbsp;демонстрируем искусство широкой аудитории. И&nbsp;при помощи технологий&nbsp;— создаем многослойный опыт, переосмысляя формат «выставочной площадки».</p><span class="more">Подробнее</span></div></a>
+  <a class="bc c-auc shade-b rv t2" href="/auction"><div class="ph"><img src="https://static.tildacdn.com/tild3761-3130-4633-b162-353930346434/ChatGPT_Image_Sep_21.png" alt="Аукционный дом" loading="lazy"></div><div class="cap"><h3>Аукционный дом</h3><span class="more">Подробнее</span></div></a>
   </div>
 </section>
+<script type="text/javascript" defer charset="UTF-8" data-timepad-widget-v2="event_register" src="https://timepad.ru/js/tpwf/loader/min/loader.js">
+(function(){return {"event":{"id":"4368320"},"hidePreloading":true,"display":"popup","popup":{"triggerSelector":".tp-buy"}};})();
+</script>
 </main>
 
 <footer id="footer">
@@ -458,8 +474,16 @@ var tk=false;
 function onScroll(){if(tk)return;tk=true;requestAnimationFrame(function(){parFx();vidFx();swapFx();dimFx();tk=false})}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
+/* строка о закрытии по ширине кнопок */
+(function(){var n=D.getElementById('closedNote'),a=D.querySelector('#hero .acts');if(!n||!a)return;
+ function fit(){n.style.fontSize='15px';n.style.width='max-content';var w=n.offsetWidth,t=a.offsetWidth;if(w&&t){var f=15*t/w;n.style.fontSize=Math.max(11,Math.min(innerWidth<=820?15:19,f)).toFixed(2)+'px';w=n.offsetWidth;if(w!==t)n.style.fontSize=(parseFloat(n.style.fontSize)*t/w).toFixed(2)+'px'}}
+ fit();addEventListener('resize',fit);addEventListener('load',fit);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(fit);setTimeout(fit,1500)})();
+
+/* кнопки билетов в шапке открывают тот же виджет TimePad */
+D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.cimh-cta,a.cimh-mcta,.cimh-sticky a');if(!a||!/\/gallery\/?$/.test(a.getAttribute('href')||''))return;var b=D.getElementById('tpBuy');if(!b)return;e.preventDefault();e.stopPropagation();b.click()},true);
+
 /* поп-апы карточек */
-(function(){var POP={"rent": ["Событие под ключ", "Аренда галереи", "Презентации брендов, модные показы, Private Viewing и закрытые встречи в залах частных собраний. Маршрут и программу события согласуем под ваших гостей.", "img/rent.jpg", "/business", "Заказать мероприятие"], "tours": ["", "Приватные экскурсии", "Закрытые экскурсии по залам коллекции: для вашей команды, клиентов или близкого круга. Время и формат согласуем заранее.", "img/private-tours.jpg", "/gallery", "Перейти в галерею"], "dinner": ["ЦИМ × Inspiro", "Еда как искусство", "Ужин, выстроенный как последовательность подач, среди произведений из частных собраний. Авторская растительная кухня и ферментация.", "img/dinner.jpg", "https://artcenter.inspiroprojects.ru", "Перейти на сайт ужина"], "lectures": ["Камерные программы", "Камерные лекции и дискуссии", "Завтраки, лекции и дискуссии в закрытом кругу. Внутри может быть экспертиза живописи: как исследуют подлинность картины.", "img/lectures.jpg", "/business", "Заказать мероприятие"], "opera": ["Иммерсивная опера", "Опера «Сад сердца»", "Камерная опера по духовному дневнику императрицы Александры Фёдоровны. Солисты, хор и оркестр создают действие вокруг гостей.", "img/opera.jpg", "/sad-serdtsa", "Перейти на сайт программы"], "tree": ["ЦИМ для бизнеса", "Ёлка как искусство", "Иммерсивный спектакль-квест в залах настоящей картинной галереи: голограммы, спецэффекты, робопёс-проводник и встреча с Дедом Морозом.", "img/tree.jpg", "/ny", "Перейти на сайт программы"], "holo": ["Голограмма и живой оркестр", "Голограммы с оркестром", "Голографическая балерина: семь балетных партий в объёмном изображении и живой оркестр в зале.", "img/holo.jpg", "/business", "Заказать программу"], "dark": ["Живая импровизация", "Концерт в темноте", "Свет гаснет, остаётся музыка. Живая импровизация для вашего события.", "img/dark.jpg", "/concert_in_the_dark", "Перейти на сайт программы"]},pop=D.getElementById('pop');if(!pop)return;var last=null,live=/artcentre|tilda\.ws/.test(location.hostname);
+(function(){var POP={"rent": ["Событие под ключ", "Аренда галереи", "Презентации брендов, модные показы, Private Viewing и закрытые встречи в залах частных собраний. Маршрут и программу события согласуем под ваших гостей.", "img/rent-2.jpg", "/business", "Заказать мероприятие"], "tours": ["", "Приватные экскурсии", "Закрытые экскурсии по залам коллекции: для вашей команды, клиентов или близкого круга. Время и формат согласуем заранее.", "img/private-tours.jpg", "/gallery", "Перейти в галерею"], "dinner": ["ЦИМ × Inspiro", "Еда как искусство", "Ужин, выстроенный как последовательность подач, среди произведений из частных собраний. Авторская растительная кухня и ферментация.", "img/dinner-2.jpg", "https://artcenter.inspiroprojects.ru", "Перейти на сайт ужина"], "lectures": ["Камерные программы", "Камерные лекции и дискуссии", "Завтраки, лекции и дискуссии в закрытом кругу. Внутри может быть экспертиза живописи: как исследуют подлинность картины.", "img/lectures.jpg", "/business", "Заказать мероприятие"], "opera": ["Иммерсивная опера", "Опера «Сад сердца»", "Камерная опера по духовному дневнику императрицы Александры Фёдоровны. Солисты, хор и оркестр создают действие вокруг гостей.", "img/opera.jpg", "/sad-serdtsa", "Перейти на сайт программы"], "tree": ["ЦИМ для бизнеса", "Ёлка как искусство", "Иммерсивный спектакль-квест в залах настоящей картинной галереи: голограммы, спецэффекты, робопёс-проводник и встреча с Дедом Морозом.", "img/tree.jpg", "/ny", "Перейти на сайт программы"], "holo": ["Голограмма и живой оркестр", "Голограммы с оркестром", "Голографическая балерина: семь балетных партий в объёмном изображении и живой оркестр в зале.", "img/holo.jpg", "/business", "Заказать программу"], "dark": ["Живая импровизация", "Концерт в темноте", "Свет гаснет, остаётся музыка. Живая импровизация для вашего события.", "img/dark-2.jpg", "/concert_in_the_dark", "Перейти на сайт программы"]},pop=D.getElementById('pop');if(!pop)return;var last=null,live=/artcentre|tilda\.ws/.test(location.hostname);
  function go(h){return(!live&&h.charAt(0)==='/')?'https://artcentre.online'+h:h}
  function open(k,from){var d=POP[k];if(!d)return;last=from;D.getElementById('popS').textContent=d[0];D.getElementById('popT').textContent=d[1];D.getElementById('popP').textContent=d[2];
   var i=D.getElementById('popI');i.src=d[3];i.alt=d[1];var a=D.getElementById('popA');a.href=go(d[4]);a.textContent=d[5];if(/^https?:/.test(d[4])){a.target='_blank';a.rel='noopener'}else{a.removeAttribute('target');a.removeAttribute('rel')}
