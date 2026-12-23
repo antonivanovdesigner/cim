@@ -459,14 +459,56 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 .nc .im::after{background:linear-gradient(to top,rgba(12,9,8,.85) 0,rgba(12,9,8,.5) 35%,rgba(12,9,8,.15) 70%,rgba(12,9,8,.1) 100%)}
 @media (max-width:820px){.vs-im figcaption{bottom:18px}}
 
+.plan{display:grid;grid-template-columns:repeat(4,1fr);align-items:start;margin-top:clamp(64px,7vw,110px)}
+.plan-map{grid-column:1/3;padding-right:clamp(24px,4vw,64px)}
+.plan-map svg{display:block;width:100%;height:auto}
+.plan-map .h{fill:rgba(31,25,23,.03);stroke:rgba(31,25,23,.42);stroke-width:2;cursor:pointer;transition:fill .5s}
+.plan-map .h.pass{fill:rgba(31,25,23,.07)}
+.plan-map .h:hover{fill:rgba(31,25,23,.12)}
+.plan-map .h.on{fill:var(--ink);stroke:var(--ink)}
+.plan-map .svc{fill:none;stroke:rgba(31,25,23,.3);stroke-width:2;stroke-dasharray:8 8}
+.plan-map .route{fill:none;stroke:rgba(31,25,23,.4);stroke-width:2;stroke-dasharray:3 10;stroke-linecap:round}
+.plan-map .lab{pointer-events:none}
+.plan-map .num circle{fill:var(--paper);stroke:rgba(31,25,23,.5);stroke-width:1.5}
+.plan-map .num text{fill:var(--ink);font-family:var(--sans);font-size:20px;font-weight:500;text-anchor:middle;dominant-baseline:central}
+.plan-map .nm{fill:var(--ink);font-family:var(--serif);font-weight:400;text-anchor:middle;letter-spacing:-.005em}
+.plan-map .tag{fill:rgba(31,25,23,.5);font-family:var(--sans);font-size:17px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.plan-map g.on .num circle{fill:var(--paper);stroke:var(--paper)}.plan-map g.on .nm{fill:var(--paper)}.plan-map g.on .tag{fill:rgba(239,232,222,.6)}.plan-map g.on .svc{stroke:rgba(239,232,222,.4)}
+.plan-side{grid-column:3/5;position:sticky;top:calc(var(--hdr) + 40px)}
+.plan-title{font-family:var(--serif);font-weight:300;font-size:clamp(34px,3.4vw,56px);line-height:1;letter-spacing:-.02em;min-height:1.05em}
+.plan-desc{margin-top:16px;font-size:15px;color:var(--i2);min-height:3.3em;max-width:420px}
+.plan-list{margin-top:40px;columns:2;column-gap:32px;border-top:1px solid var(--iline)}
+.plan-list li{break-inside:avoid}
+.plan-list button{display:flex;gap:12px;width:100%;background:none;border:0;border-bottom:1px solid var(--iline);color:var(--i3);font:inherit;font-size:14px;text-align:left;padding:11px 0;cursor:pointer;transition:color .4s}
+.plan-list button span{width:20px;font-variant-numeric:tabular-nums}
+.plan-list button:hover,.plan-list button.on{color:var(--ink)}
+/* 3.0: светлая схема залов, как на странице «Бизнесу» */
+.plan-sec{--ink:#1f1917;--paper:#efe8de;--i2:rgba(31,25,23,.7);--i3:rgba(31,25,23,.5);--iline:rgba(31,25,23,.14);--serif:var(--f);--sans:var(--f);background:var(--paper);color:var(--ink);padding:clamp(40px,5vw,80px) var(--pad)}
+.plan-sec .plan{margin-top:0}
+.hl-ph{margin-top:clamp(40px,4.4vw,72px)}
+.hl-ph>.tnav{margin:18px var(--pad) 0 auto;width:max-content}
+button.xc{text-align:left;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;width:100%}
+button.xc .cap,button.xc .im,button.xc .mt,button.xc h3{display:block}
+button.xc .more{display:inline-block}
+.dr-c .lead2+.lead2{margin-top:14px}
+@media (max-width:820px){
+ .plan-sec .plan{grid-template-columns:1fr}
+ .plan-sec .plan-map,.plan-sec .plan-side{grid-column:1}
+ .plan-sec .plan-map{padding:0}.plan-sec .plan-side{position:static;margin-top:32px}
+ .plan-sec .plan-list{columns:2;column-gap:20px}
+ .hl-ph>.tnav{width:auto;margin:16px var(--pad) 0}
+}
+.plan-sec .plan-list{list-style:none;padding:0}
+.plan-sec .plan-map .num{font-size:20px;letter-spacing:normal;line-height:normal;margin:0}
+
 </style>
-<main id="top" data-cim-page data-label="Галерея" data-cta-text="Купить билет" data-cta-href="https://russpass.ru/event/65fc3380fd44c00f4dfc031f?date=2026-12-13">
+<main id="top" data-cim-page data-label="Галерея" data-cta-text="Купить билет" data-cta-href="https://artcentremoscow.timepad.ru/event/4368320/">
 <section class="hero" id="hero">
   <div class="ph" data-video="https://kinescope.io/ooyT9iXuvdYACFyV6Nkeur/720p" data-from="7"><img src="https://static.tildacdn.com/tild3235-6533-4164-a530-643838636362/008_1.jpg" fetchpriority="high" alt="Гости в зале Центра Искусств Москва"></div>
   <div class="cap">
     <div>
       <h1 class="sp">Мы открываем частные коллекции и&nbsp;демонстрируем искусство широкой аудитории</h1>
-      <div class="acts rv t2"><a class="btn fill" href="https://russpass.ru/event/65fc3380fd44c00f4dfc031f?date=2026-12-13" target="_blank" rel="noopener">Купить входной билет</a><a class="btn" href="#programs">Экскурсии и&nbsp;лекции</a></div>
+      <div class="acts rv t2"><a class="btn fill" href="https://artcentremoscow.timepad.ru/event/4368320/" target="_blank" rel="noopener">Купить входной билет</a><a class="btn" href="#programs">Экскурсии и&nbsp;лекции</a></div>
       <p class="info rv t3"><b>Волхонка, 15</b><br>Вторник, суббота и&nbsp;воскресенье, 12:00–18:00</p>
     </div>
   </div>
@@ -483,23 +525,64 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
     <button class="pc rc lnk" style="--i:3" data-d="landscape"><span class="im"><span class="ph" data-video="https://kinescope.io/qT1uKLtw6R5H2VCmWoG2ZE/720p"><img src="https://static.tildacdn.com/tild3434-3962-4534-a464-376636306136/034-prostranstvo.jpg" alt="" loading="lazy"></span></span><span class="cap"><span class="ttl"><span class="mt"><svg class="ck" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M8 4.5V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1"/></svg>90 мин · от 14 лет</span><h3>От&nbsp;Айвазовского до&nbsp;Левитана</h3></span><span class="ds">Лекция-практикум и&nbsp;экскурсия</span><span class="more">Подробнее</span></span></button>
   </div><div class="bar" aria-hidden="true"><i id="pgBar"></i></div></div>
   <div class="nc-h rv"><span class="meta">Сейчас в центре</span></div>
-  <div class="strip rail"><div class="hl-track" id="ncG"><a class="nc t0" href="/dinner"><span class="im"><img src="https://cim-eight.vercel.app/home2/img/inspiro.jpg" alt="Еда как искусство" loading="lazy"></span><span class="cap"><span class="up">ЦИМ × Inspiro</span><h3>Еда как искусство</h3><span class="more">Подробнее</span></span></a><a class="nc t1" href="/opera"><span class="im"><img src="https://cim-eight.vercel.app/home2/img/opera.jpg" alt="Опера «Сад сердца»" loading="lazy"></span><span class="cap"><span class="up">Private Viewing</span><h3>Опера «Сад сердца»</h3><span class="more">Подробнее</span></span></a><a class="nc t2" href="/ny"><span class="im"><img src="https://cim-eight.vercel.app/home2/img/tree.jpg" alt="Ёлка как искусство" loading="lazy"></span><span class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Ёлка как искусство</h3><span class="more">Подробнее</span></span></a><a class="nc t3" href="/concerts"><span class="im"><img src="https://cim-eight.vercel.app/home2/img/stage.jpg" alt="Концертные программы" loading="lazy" style="object-position:50% 45%"></span><span class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Концертные программы</h3><span class="more">Подробнее</span></span></a></div><div class="bar" aria-hidden="true"><i id="ncBar"></i></div></div>
+  <div class="strip rail"><div class="hl-track" id="ncG"><a class="nc t0" href="https://artcenter.inspiroprojects.ru/" target="_blank" rel="noopener"><span class="im"><img src="https://cim-eight.vercel.app/home2/img/inspiro.jpg" alt="Еда как искусство" loading="lazy"></span><span class="cap"><span class="up">ЦИМ × Inspiro</span><h3>Еда как искусство</h3><span class="more">Подробнее</span></span></a><a class="nc t1" href="/sad-serdtsa"><span class="im"><img src="https://cim-eight.vercel.app/home2/img/opera.jpg" alt="Опера «Сад сердца»" loading="lazy"></span><span class="cap"><span class="up">Private Viewing</span><h3>Опера «Сад сердца»</h3><span class="more">Подробнее</span></span></a><a class="nc t2" href="/ny"><span class="im"><img src="https://cim-eight.vercel.app/home2/img/tree.jpg" alt="Ёлка как искусство" loading="lazy"></span><span class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Ёлка как искусство</h3><span class="more">Подробнее</span></span></a><a class="nc t3" href="/#concerts"><span class="im"><img src="https://cim-eight.vercel.app/home2/img/stage.jpg" alt="Концертные программы" loading="lazy" style="object-position:50% 45%"></span><span class="cap"><span class="up">ЦИМ для бизнеса</span><h3>Концертные программы</h3><span class="more">Подробнее</span></span></a></div><div class="bar" aria-hidden="true"><i id="ncBar"></i></div></div>
 </section>
 
 <section class="hl" id="halls" data-nav="Залы">
   <div class="sec-h">
-    <span class="num" aria-hidden="true">12</span>
-    <h2 class="h2 sp">Двенадцать залов<br class="m"> <em>с&nbsp;постоянно<br class="m"> обновляющимися<br class="m"> выставками</em></h2>
-    <div class="bar rv" aria-hidden="true"><i id="hlBar"></i></div>
+    <span class="num" aria-hidden="true">13</span>
+    <h2 class="h2 sp">Тринадцать залов<br class="m"> <em>с&nbsp;постоянно<br class="m"> обновляющимися<br class="m"> выставками</em></h2>
   </div>
-  <div class="hl-track" id="hlTrack">
+  <div class="plan-sec">
+    <div class="plan">
+    <div class="plan-map rv"><svg viewBox="120 200 1160 2060" role="img" aria-label="Схема залов">
+<path class="h" data-n="12" d="M200,224 L411,224 L431,224 L431,244 L431,922 L431,942 L411,942 L215,942 L198,942 L195,925 L140,450 L138,425 L160,410 L182,395 L182,370 L180,244 L180,224 L200,224 Z"/>
+<path class="h" data-n="13" d="M443,262 Q443,224 481,224 L824,224 Q862,224 862,262 L862,476 Q862,514 824,514 L766,514 L766,545 L571,545 L571,514 L481,514 Q443,514 443,476 Z"/>
+<path class="h" data-n="11" d="M443,542 L443,526 L459,526 L559,526 L559,557 L612,557 L628,557 L628,573 L628,826 L628,842 L612,842 L522,842 L522,926 L522,942 L506,942 L459,942 L443,942 L443,926 Z"/>
+<path class="h pass" data-n="3" d="M656,557 L694,557 L710,557 L710,573 L710,854 L786,854 L802,854 L802,870 L802,926 L802,942 L786,942 L710,942 L710,1700 L712,1700 L728,1700 L728,1716 L728,1820 L728,1836 L712,1836 L656,1836 L640,1836 L640,1820 L640,942 L550,942 L534,942 L534,926 L534,870 L534,854 L550,854 L640,854 L640,573 L640,557 L656,557 Z"/>
+<path class="h" data-n="8" d="M738,557 L846,557 L862,557 L862,573 L862,826 L862,842 L846,842 L738,842 L722,842 L722,826 L722,573 L722,557 L738,557 Z"/>
+<path class="h" data-n="10" d="M304,954 L612,954 L628,954 L628,970 L628,1319 L628,1335 L612,1335 L378,1335 L362,1335 L362,1319 L362,1164 L362,1148 L346,1148 L304,1148 L288,1148 L288,1132 L288,970 L288,954 L304,954 Z"/>
+<path class="h" data-n="9" d="M738,954 L846,954 L862,954 L862,970 L862,1319 L862,1335 L846,1335 L738,1335 L722,1335 L722,1319 L722,970 L722,954 L738,954 Z"/>
+<path class="h" data-n="7" d="M439,1347 L612,1347 L628,1347 L628,1363 L628,1640 L616,1824 L614,1836 L602,1836 L594,1836 L584,1836 L580,1824 L532,1694 L527,1680 L511,1680 L497,1680 L497,1664 L497,1508 L497,1492 L481,1492 L439,1492 L423,1492 L423,1476 L423,1363 L423,1347 L439,1347 Z"/>
+<path class="h" data-n="6" d="M738,1347 L846,1347 L862,1347 L862,1363 L862,1477 L862,1493 L846,1493 L738,1493 L722,1493 L722,1477 L722,1363 L722,1347 L738,1347 Z"/>
+<path class="h" data-n="5" d="M738,1505 L846,1505 L862,1505 L862,1521 L862,1654 L862,1670 L846,1670 L738,1670 L722,1670 L722,1654 L722,1521 L722,1505 L738,1505 Z"/>
+<path class="h" data-n="4" d="M756,1682 L846,1682 L862,1682 L862,1698 L862,1820 L862,1836 L846,1836 L756,1836 L740,1836 L740,1820 L740,1698 L740,1682 L756,1682 Z"/>
+<path class="h pass" data-n="2" d="M582,1848 L742,1848 L752,1848 L756,1858 L800,1960 Q820,2005 858,2005 L858,2148 L680,2148 L666,2148 L661,2135 L570,1864 L566,1848 L582,1848 Z"/>
+<path class="h pass" data-n="1" d="M886,1998 L1058,1998 L1066,1998 L1066,2010 L1066,2020 L1088,2020 L1088,2010 L1088,1998 L1100,1998 L1226,1998 L1240,1998 L1240,2012 L1240,2134 L1240,2148 L1226,2148 L1100,2148 L1088,2148 L1088,2136 L1088,2126 L1066,2126 L1066,2136 L1066,2148 L1054,2148 L886,2148 L870,2148 L870,2132 L870,2014 L870,1998 L886,1998 Z"/>
+<path class="svc" d="M940,2160 L1240,2160 L1240,2236 L940,2236 Z"/><text class="tag" x="1090" y="2204" text-anchor="middle">Гардероб</text>
+<path class="route" d="M1290,2073 L760,2073 L700,1920 L652,1780 L652,600"/><text class="tag" x="1262" y="2044" text-anchor="middle">Вход</text>
+<g class="lab" data-n="12"><path class="svc" d="M200,320 L411,320"/><text class="tag" x="300" y="300" text-anchor="middle">Сцена</text><g class="num"><circle r="22" cx="290" cy="560"/><text x="290" y="560">12</text></g><text class="nm" font-size="32" x="290" y="614"><tspan x="290">Театральный</tspan><tspan x="290" dy="36">зал</tspan></text></g>
+<g class="lab" data-n="13"><g class="num"><circle r="22" cx="652" cy="330"/><text x="652" y="330">13</text></g><text class="nm" font-size="34" x="652" y="388">Парадный зал</text></g>
+<g class="lab" data-n="11"><g class="num"><circle r="22" cx="536" cy="660"/><text x="536" y="660">11</text></g><text class="nm" font-size="28" x="536" y="712">Гостиная</text></g>
+<g class="lab" data-n="3"><g class="num"><circle r="22" cx="684" cy="1000"/><text x="684" y="1000">3</text></g><text class="nm" font-size="26" transform="translate(684,1300) rotate(-90)" x="0" y="0">Анфилада</text></g>
+<g class="lab" data-n="8"><g class="num"><circle r="22" cx="792" cy="660"/><text x="792" y="660">8</text></g><text class="nm" font-size="25" x="792" y="712"><tspan x="792">Пейзажный</tspan><tspan x="792" dy="29">зал</tspan></text></g>
+<g class="lab" data-n="10"><g class="num"><circle r="22" cx="492" cy="1110"/><text x="492" y="1110">10</text></g><text class="nm" font-size="30" x="492" y="1164"><tspan x="492">Музыкальный</tspan><tspan x="492" dy="34">салон</tspan></text></g>
+<g class="lab" data-n="9"><g class="num"><circle r="22" cx="792" cy="1100"/><text x="792" y="1100">9</text></g><text class="nm" font-size="25" x="792" y="1152"><tspan x="792">Зал</tspan><tspan x="792" dy="29">маринистов</tspan></text></g>
+<g class="lab" data-n="7"><g class="num"><circle r="22" cx="526" cy="1392"/><text x="526" y="1392">7</text></g><text class="nm" font-size="28" x="526" y="1444"><tspan x="526">Иконный</tspan><tspan x="526" dy="32">зал</tspan></text></g>
+<g class="lab" data-n="6"><g class="num"><circle r="22" cx="792" cy="1392"/><text x="792" y="1392">6</text></g><text class="nm" font-size="23" x="792" y="1442"><tspan x="792">Японский</tspan><tspan x="792" dy="26">зал</tspan></text></g>
+<g class="lab" data-n="5"><g class="num"><circle r="22" cx="792" cy="1552"/><text x="792" y="1552">5</text></g><text class="nm" font-size="23" x="792" y="1602"><tspan x="792">Зал</tspan><tspan x="792" dy="26">барокко</tspan></text></g>
+<g class="lab" data-n="4"><g class="num"><circle r="22" cx="801" cy="1722"/><text x="801" y="1722">4</text></g><text class="nm" font-size="20" x="801" y="1768"><tspan x="801">Зал</tspan><tspan x="801" dy="23">Возрож-</tspan><tspan x="801" dy="23">дения</tspan></text></g>
+<g class="lab" data-n="2"><g class="num"><circle r="22" cx="726" cy="2030"/><text x="726" y="2030">2</text></g><text class="nm" font-size="28" x="726" y="2084">Аванзал</text></g>
+<g class="lab" data-n="1"><g class="num"><circle r="22" cx="980" cy="2034"/><text x="980" y="2034">1</text></g><text class="nm" font-size="26" x="980" y="2084"><tspan x="980">Входная</tspan><tspan x="980" dy="30">группа</tspan></text></g>
+</svg></div>
+    <div class="plan-side">
+      <h3 class="plan-title" id="planTitle"></h3>
+      <p class="plan-desc" id="planDesc"></p>
+      <ol class="plan-list">
+        <li><button type="button" data-n="1" data-title="Входная группа" data-desc="Вход в галерею, рядом гардероб."><span>1</span>Входная группа</button></li><li><button type="button" data-n="2" data-title="Аванзал" data-desc="Пространство встречи гостей после входа."><span>2</span>Аванзал</button></li><li><button type="button" data-n="3" data-title="Анфилада" data-desc="Главная ось галереи: из неё открываются залы коллекции."><span>3</span>Анфилада</button></li><li><button type="button" data-n="4" data-title="Зал Возрождения" data-desc="Живопись эпохи Возрождения из частного собрания."><span>4</span>Зал Возрождения</button></li><li><button type="button" data-n="5" data-title="Зал барокко" data-desc="Живопись барокко из частного собрания."><span>5</span>Зал барокко</button></li><li><button type="button" data-n="6" data-title="Японский зал" data-desc="Японское искусство из частного собрания."><span>6</span>Японский зал</button></li><li><button type="button" data-n="7" data-title="Иконный зал" data-desc="Иконопись из частного собрания."><span>7</span>Иконный зал</button></li>
+        <li><button type="button" data-n="8" data-title="Пейзажный зал" data-desc="Русский и европейский пейзаж."><span>8</span>Пейзажный зал</button></li><li><button type="button" data-n="9" data-title="Зал маринистов" data-desc="Морская живопись из частного собрания."><span>9</span>Зал маринистов</button></li><li><button type="button" data-n="10" data-title="Музыкальный салон" data-desc="Камерные музыкальные программы."><span>10</span>Музыкальный салон</button></li><li><button type="button" data-n="11" data-title="Гостиная" data-desc="Камерное пространство для встреч и разговоров."><span>11</span>Гостиная</button></li><li><button type="button" data-n="12" data-title="Театральный зал" data-desc="Сцена 6,90 × 1,66 м. Концерты и голографические программы, до 120 гостей в театральной рассадке."><span>12</span>Театральный зал</button></li><li><button type="button" data-n="13" data-title="Парадный зал" data-desc="Самое просторное пространство галереи для приёмов и банкетов."><span>13</span>Парадный зал</button></li>
+      </ol>
+    </div>
+  </div>
+  </div>
+  <div class="hl-ph"><div class="hl-track" id="hlTrack">
     <figure><img src="https://static.tildacdn.com/tild3166-3665-4334-a163-376338333538/007.jpg" alt="Зал галереи" loading="lazy"></figure>
     <figure><img src="https://static.tildacdn.com/tild3965-6166-4636-a234-323563376637/027-prostranstvo.jpg" alt="Зал галереи" loading="lazy"></figure>
     <figure><img src="https://static.tildacdn.com/tild3537-6432-4934-a330-353364623138/033-prostranstvo.jpg" alt="Зал галереи" loading="lazy"></figure>
     <figure><img src="https://static.tildacdn.com/tild6265-3131-4734-b431-373431306239/058-prostranstvo.jpg" alt="Зал галереи" loading="lazy"></figure>
     <figure><img src="https://static.tildacdn.com/tild6166-3237-4637-b337-396165326536/037_1_1.jpg" alt="Зал галереи" loading="lazy"></figure>
     <figure><img src="https://static.tildacdn.com/tild6536-3332-4566-b161-346564666665/210.jpg" alt="Зал галереи" loading="lazy"></figure>
-  </div>
+  </div><div class="bar" aria-hidden="true"><i id="hlBar"></i></div></div>
 </section>
 
 <section class="ex" id="exhibitions" data-nav="Выставки">
@@ -507,11 +590,11 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
     <h2 class="h2 sp">Шедевры частных коллекций</h2>
   </div>
   <div class="ex-g" id="exG">
-    <a class="xc rv" data-t="now" href="/tpost/r5c14xdhg1-sovremennoe-kamnereznoe-iskusstvo-iz-cha"><span class="im rm dn"><img src="https://static.tildacdn.com/tild3864-3166-4364-a638-353733643063/----scaled.jpeg" alt="" loading="lazy"></span><span class="shade"></span><span class="cap"><span class="mt">Основная экспозиция</span><h3>Современное камнерезное искусство из&nbsp;частных собраний</h3><span class="more">О выставке</span></span></a>
-    <a class="xc rv t1" data-t="now" href="/tpost/84jmmvels1-kabinet-starih-masterov-evropeiskaya-zhi"><span class="im rm dn"><img src="https://static.tildacdn.com/tild6334-3562-4636-a332-306535343335/-----2048x1412.jpeg" alt="" loading="lazy"></span><span class="mt">Основная экспозиция</span><h3>Кабинет старых мастеров. Европейская живопись XV–XIX веков из&nbsp;частных собраний</h3><span class="more">О выставке</span></a>
-    <a class="xc rv" data-t="now" href="/tpost/gcpspn8xb1-obrazi-veri-italyanskaya-zhivopis-i-russ"><span class="im rm dn"><img src="https://static.tildacdn.com/tild3864-6234-4239-a336-616463336562/---.jpeg" alt="" loading="lazy"></span><span class="mt">Выставка</span><h3>Образы веры: итальянская живопись и&nbsp;русская икона XIV–XVI веков</h3><span class="more">О выставке</span></a>
-    <a class="xc rv t2" data-t="now" href="/tpost/02ml27kep1-zolotoi-vek-russkogo-portreta-1760-1820"><span class="im rm dn"><img src="https://static.tildacdn.com/tild3762-6230-4563-b464-326635666235/1496afa886bb490c5852.png" alt="" loading="lazy"></span><span class="mt">Выставка</span><h3>Золотой век русского портрета. 1760–1820-е годы</h3><span class="more">О выставке</span></a>
-    <a class="xc rv" data-t="now" href="/tpost/jeahpi8d31-russkii-modernizm-zhivopis-1890-h-1930-h"><span class="im rm dn"><img src="https://static.tildacdn.com/tild3031-6138-4466-b436-306430353638/-.jpeg" alt="" loading="lazy"></span><span class="mt">Выставка</span><h3>Русский модернизм. Живопись 1890-х – 1930-х годов из&nbsp;частных собраний</h3><span class="more">О выставке</span></a>
+    <button type="button" class="xc rv lnk" data-t="now" data-d="ex1"><span class="im rm dn"><img src="https://static.tildacdn.com/tild3864-3166-4364-a638-353733643063/----scaled.jpeg" alt="" loading="lazy"></span><span class="shade"></span><span class="cap"><span class="mt">Основная экспозиция</span><h3>Современное камнерезное искусство из&nbsp;частных собраний</h3><span class="more">Подробнее</span></span></button>
+    <button type="button" class="xc rv t1 lnk" data-t="now" data-d="ex2"><span class="im rm dn"><img src="https://static.tildacdn.com/tild6334-3562-4636-a332-306535343335/-----2048x1412.jpeg" alt="" loading="lazy"></span><span class="mt">Основная экспозиция</span><h3>Кабинет старых мастеров. Европейская живопись XV–XIX веков из&nbsp;частных собраний</h3><span class="more">Подробнее</span></button>
+    <button type="button" class="xc rv lnk" data-t="now" data-d="ex3"><span class="im rm dn"><img src="https://static.tildacdn.com/tild3864-6234-4239-a336-616463336562/---.jpeg" alt="" loading="lazy"></span><span class="mt">Выставка</span><h3>Образы веры: итальянская живопись и&nbsp;русская икона XIV–XVI веков</h3><span class="more">Подробнее</span></button>
+    <button type="button" class="xc rv t2 lnk" data-t="now" data-d="ex4"><span class="im rm dn"><img src="https://static.tildacdn.com/tild3762-6230-4563-b464-326635666235/1496afa886bb490c5852.png" alt="" loading="lazy"></span><span class="mt">Выставка</span><h3>Золотой век русского портрета. 1760–1820-е годы</h3><span class="more">Подробнее</span></button>
+    <button type="button" class="xc rv lnk" data-t="now" data-d="ex5"><span class="im rm dn"><img src="https://static.tildacdn.com/tild3031-6138-4466-b436-306430353638/-.jpeg" alt="" loading="lazy"></span><span class="mt">Выставка</span><h3>Русский модернизм. Живопись 1890-х – 1930-х годов из&nbsp;частных собраний</h3><span class="more">Подробнее</span></button>
   </div>
 </section>
 
@@ -550,7 +633,7 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
                 <div><span class="meta">Справочный центр</span><a href="tel:+74959899561">+7 (495) 989 95 61</a></div>
         <div><span class="meta">Почта</span><a href="mailto:info@artcentre.moscow">info@artcentre.moscow</a></div>
       </div>
-      <div class="acts rv t3"><a class="btn fill" href="https://russpass.ru/event/65fc3380fd44c00f4dfc031f?date=2026-12-13" target="_blank" rel="noopener" id="buyBtn">Купить билет</a><a class="btn" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%92%D0%BE%D0%BB%D1%85%D0%BE%D0%BD%D0%BA%D0%B0%2C%2015" target="_blank" rel="noopener">Построить маршрут</a></div>
+      <div class="acts rv t3"><a class="btn fill" href="https://artcentremoscow.timepad.ru/event/4368320/" target="_blank" rel="noopener" id="buyBtn">Купить билет</a><a class="btn" href="https://yandex.ru/maps/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%92%D0%BE%D0%BB%D1%85%D0%BE%D0%BD%D0%BA%D0%B0%2C%2015" target="_blank" rel="noopener">Построить маршрут</a></div>
     </div>
   </div>
 </section>
@@ -559,6 +642,46 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 <div class="cur" id="cur" aria-hidden="true"><i>Смотреть</i></div>
 <div class="dr" id="dr" aria-hidden="true"><div class="dr-bg" data-close></div><div class="dr-p" role="dialog" aria-modal="true" aria-labelledby="drT"><div class="dr-x"><button type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div><div class="dr-c" id="drC"></div></div></div>
 
+<template id="d-ex1">
+  <div class="im"><img src="https://static.tildacdn.com/tild3864-3166-4364-a638-353733643063/----scaled.jpeg" alt=""></div>
+  <h2 id="drT">Современное камнерезное искусство из&nbsp;частных собраний</h2>
+  <p class="sub2">Основная экспозиция</p>
+  <p class="lead2">Исторически в России среди центров камнерезного искусства выделяют Санкт-Петербург, Екатеринбург и Колывань в Алтайском крае. Корни уральского камнерезного дела уходят в эпоху петровских реформ, когда были основаны первые гранильные фабрики и налажена добыча самоцветов. На протяжении XVIII веке уральская школа впитывала опыт европейских мастеров, в XIX веке — формировала самобытное прочтение тысячелетних традиций. Уральские камнерезы сотрудничали с фирмой Карла Фаберже в Петербурге, а знаменитый уральский мастер Алексей Денисов-Уральский наладил прочные партнерские связи с домом Cartier. Конец XX и начало XXI столетия принесли новый подъем камнерезного искусства. Оно обрело частных заказчиков и коллекционеров, а мастерские Урала стали центром притяжения художников, ювелиров и скульпторов, обращающихся к русскому историческому наследию.</p><p class="lead2">На выставке в «Центре Искусств. Москва» представлены изделия современных екатеринбургских мастеров. Центральное произведение выставки — «Образ Храма Покрова на рву» (2019 — 2023), выполненный в технике объемной мозаики. Сам храм был возведен в 1555 — 1561 годах по распоряжению Ивана Грозного в честь покорения Казанского ханства. Девять престолов, симметрично объединенных вокруг центрального шатра, шлемовидные главы, впоследствии смененные на фигурные луковичные, приделы и галереи, сложившиеся на протяжении столетий. Вся сложная архитектурная история собора нашла точное воплощение в камне. Работа стала беспрецедентным проектом: над образом храма трудились более двадцати мастеров: камнерезы, шлифовщики и ювелиры. Создание произведения заняло более четырех лет и потребовало принципиально нового технологического подхода. Была создана скульптурная 3D-модель храма, дополненная тончайшей деталировкой и отпечатанная как опорный референс для камнерезов, чего ранее не делалось в камнерезном искусстве.</p>
+  <p class="ct">Волхонка, 15. Вторник, суббота и&nbsp;воскресенье, 12:00–18:00</p>
+  <div class="dr-bar"><a class="btn fill" href="https://artcentremoscow.timepad.ru/event/4368320/" target="_blank" rel="noopener">Купить билет</a></div>
+</template>
+<template id="d-ex2">
+  <div class="im"><img src="https://static.tildacdn.com/tild6334-3562-4636-a332-306535343335/-----2048x1412.jpeg" alt=""></div>
+  <h2 id="drT">Кабинет старых мастеров. Европейская живопись XV–XIX веков из&nbsp;частных собраний</h2>
+  <p class="sub2">Основная экспозиция</p>
+  
+  <p class="ct">Волхонка, 15. Вторник, суббота и&nbsp;воскресенье, 12:00–18:00</p>
+  <div class="dr-bar"><a class="btn fill" href="https://artcentremoscow.timepad.ru/event/4368320/" target="_blank" rel="noopener">Купить билет</a></div>
+</template>
+<template id="d-ex3">
+  <div class="im"><img src="https://static.tildacdn.com/tild3864-6234-4239-a336-616463336562/---.jpeg" alt=""></div>
+  <h2 id="drT">Образы веры: итальянская живопись и&nbsp;русская икона XIV–XVI веков</h2>
+  <p class="sub2">Выставка</p>
+  
+  <p class="ct">Волхонка, 15. Вторник, суббота и&nbsp;воскресенье, 12:00–18:00</p>
+  <div class="dr-bar"><a class="btn fill" href="https://artcentremoscow.timepad.ru/event/4368320/" target="_blank" rel="noopener">Купить билет</a></div>
+</template>
+<template id="d-ex4">
+  <div class="im"><img src="https://static.tildacdn.com/tild3762-6230-4563-b464-326635666235/1496afa886bb490c5852.png" alt=""></div>
+  <h2 id="drT">Золотой век русского портрета. 1760–1820-е годы</h2>
+  <p class="sub2">Выставка</p>
+  
+  <p class="ct">Волхонка, 15. Вторник, суббота и&nbsp;воскресенье, 12:00–18:00</p>
+  <div class="dr-bar"><a class="btn fill" href="https://artcentremoscow.timepad.ru/event/4368320/" target="_blank" rel="noopener">Купить билет</a></div>
+</template>
+<template id="d-ex5">
+  <div class="im"><img src="https://static.tildacdn.com/tild3031-6138-4466-b436-306430353638/-.jpeg" alt=""></div>
+  <h2 id="drT">Русский модернизм. Живопись 1890-х – 1930-х годов из&nbsp;частных собраний</h2>
+  <p class="sub2">Выставка</p>
+  <p class="lead2">В русском искусстве развивал достижения импрессионизма Сергей Виноградов (1869 – 1938). На выставке демонстрируется его работа «Букет» (1937). Благодаря вкусу Виноградова – консультанта по приобретению живописи в России появились полотна выдающихся зарубежных мастеров: Поля Сезанна, Огюста Ренуара, Клода Моне, Эдгара Дега, Винсента ван Гога. Именно он увлек коллекционированием Михаила и Ивана Морозовых, а впоследствии курировал их собрания.</p>
+  <p class="ct">Волхонка, 15. Вторник, суббота и&nbsp;воскресенье, 12:00–18:00</p>
+  <div class="dr-bar"><a class="btn fill" href="https://artcentremoscow.timepad.ru/event/4368320/" target="_blank" rel="noopener">Купить билет</a></div>
+</template>
 <template id="d-excursion">
   <div class="im"><img src="https://static.tildacdn.com/tild3166-3665-4334-a163-376338333538/007.jpg" alt=""></div>
   <h2 id="drT">Индивидуальные экскурсии</h2>

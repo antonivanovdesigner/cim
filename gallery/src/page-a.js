@@ -48,7 +48,7 @@ function openDr(card){var k=card.getAttribute('data-d'),tp=D.getElementById('d-'
  if(tp.id==='d-short'){drC.querySelector('[data-k=img]').src=card.querySelector('img').src;drC.querySelector('[data-k=title]').textContent=card.querySelector('h3').textContent;drC.querySelector('[data-k=mt]').textContent=card.querySelector('.mt').textContent}
  lastF=card;drP.scrollTop=0;dr.classList.add('open');dr.setAttribute('aria-hidden','false');D.documentElement.classList.add('dr-lock');setTimeout(function(){dr.querySelector('.dr-x button').focus({preventScroll:true})},50)}
 function closeDr(){dr.classList.remove('open');dr.setAttribute('aria-hidden','true');D.documentElement.classList.remove('dr-lock');if(lastF)lastF.focus({preventScroll:true})}
-pcs.forEach(function(c){c.addEventListener('click',function(){if(c._drag||c.parentNode._mv)return;openDr(c)})});
+pcs.concat($$('#exG .xc')).forEach(function(c){c.addEventListener('click',function(){if(c._drag||c.parentNode._mv)return;openDr(c)})});
 $$('[data-close]',dr).forEach(function(b){b.addEventListener('click',closeDr)});
 D.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.contains('open'))closeDr()});
 
@@ -80,7 +80,7 @@ function track(tr,bar,home){
  addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4&&!moved){moved=true;tr.classList.add('drag')}if(moved)tr.scrollLeft=sl-dx});
  addEventListener('pointerup',function(){if(!down)return;down=false;tr._mv=moved;setTimeout(function(){tr.classList.remove('drag');tr._mv=false},0)});
  tr.addEventListener('dragstart',function(e){e.preventDefault()})}
-track(D.getElementById('hlTrack'),D.getElementById('hlBar'),D.querySelector('#halls .sec-h'));
+track(D.getElementById('hlTrack'),D.getElementById('hlBar'));
 /* «12» по высоте четырёх строк заголовка (мобильная) */
 (function(){var n=D.querySelector('#halls .num'),h=D.querySelector('#halls .sec-h .h2');if(!n||!h)return;
  function cap(el){var cs=getComputedStyle(el),c=D.createElement('canvas').getContext('2d');c.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;var m=c.measureText(el===n?'12':'Д');return {a:m.actualBoundingBoxAscent,d:m.actualBoundingBoxDescent}}
@@ -96,6 +96,14 @@ track(D.getElementById('hlTrack'),D.getElementById('hlBar'),D.querySelector('#ha
 track(D.getElementById('stripTrack'),D.getElementById('stripBar'));
 
 track(D.getElementById('pgG'),D.getElementById('pgBar'));track(D.getElementById('ncG'),D.getElementById('ncBar'));
+
+/* схема */
+(function(){var halls=$$('.plan-map [data-n]'),bs=$$('.plan-list button'),t=D.getElementById('planTitle'),dsc=D.getElementById('planDesc');
+ function sel(n){halls.forEach(function(h){h.classList.toggle('on',h.getAttribute('data-n')==n)});bs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-n')==n)});
+  var b=bs.filter(function(x){return x.getAttribute('data-n')==n})[0];if(!b)return;t.textContent=b.getAttribute('data-title');dsc.textContent=b.getAttribute('data-desc')}
+ halls.forEach(function(h){h.addEventListener('mouseenter',function(){sel(h.getAttribute('data-n'))});h.addEventListener('click',function(){sel(h.getAttribute('data-n'))})});
+ bs.forEach(function(b){b.addEventListener('mouseenter',function(){sel(b.getAttribute('data-n'))});b.addEventListener('click',function(){sel(b.getAttribute('data-n'))})});
+ sel('13')})();
 
 /* параллакс */
 var pxs=$$('.px').map(function(p){return {el:p,img:p.querySelector('img'),z:1.12,on:false}});
