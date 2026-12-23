@@ -6,7 +6,7 @@ var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
 function $$(s,r){return [].slice.call((r||D).querySelectorAll(s))}
 // в прототипе ссылки ведут на живой сайт
-if(!/artcentre|tilda\.ws/.test(location.hostname)){$$('main a[href^="/"],footer a[href^="/"]').forEach(function(a){a.href='https://artcentre.online'+a.getAttribute('href');a.target='_blank';a.rel='noopener'})}
+if(!/artcentre|tilda\.ws/.test(location.hostname)){$$('main a[href^="/"],footer a[href^="/"]').forEach(function(a){a.href='https://artcentre.moscow'+a.getAttribute('href');a.target='_blank';a.rel='noopener'})}
 
 /* неразрывные пробелы */
 (function(){var w=D.createTreeWalker(D.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentNode.closest('script,style,svg')?2:1}}),n,re=/(^|[\s («])(в|во|на|с|со|и|к|ко|о|об|у|для|от|до|по|за|из|без|а|но|не|ни|что|как|мы|при|под|над)\s/gi;
@@ -19,7 +19,7 @@ $$('.sp').forEach(function(el){var i=0;(function walk(n){[].slice.call(n.childNo
 
 /* появление */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var tg=e.target;tg.classList.add('in');io.unobserve(tg);if(tg.id==='evr')setTimeout(function(){tg.classList.remove('wait')},2000)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
-$$('.rv,.sp,#evr').forEach(function(e){if(e.closest('#hero')){setTimeout(function(){e.classList.add('in')},150)}else io.observe(e)});
+$$('.rv,.sp').forEach(function(e){if(e.closest('#hero')){setTimeout(function(){e.classList.add('in')},150)}else io.observe(e)});
 var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target._rm.forEach(function(x){x.classList.add('in')});rio.unobserve(e.target)}})},{threshold:.05});
 $$('.rm').forEach(function(e){var p=e.parentNode;while(p!==D.body&&getComputedStyle(p).display==='contents')p=p.parentNode;(p._rm=p._rm||[]).push(e);rio.observe(p)});
 
@@ -48,10 +48,24 @@ var pio=new IntersectionObserver(function(es){es.forEach(function(e){e.target._p
 pxs.forEach(function(p){p.el._px=p;pio.observe(p.el)});
 function parFx(){if(calm)return;var vh=innerHeight;pxs.forEach(function(p){if(!p.on)return;var r=p.el.getBoundingClientRect(),c=(r.top+r.height/2-vh/2)/vh;p.img.style.transform='translate3d(0,'+(c*-5).toFixed(2)+'%,0) scale('+p.z+')'})}
 
-/* видео-блок: лёгкое приближение при прокрутке */
-var vs=D.getElementById('film');
-function vidFx(){if(calm)return;var r=vs.getBoundingClientRect(),vh=innerHeight;if(r.bottom<0||r.top>vh)return;var p=clamp((vh-r.top)/(vh+r.height),0,1);vs.querySelector('.ph').style.transform='scale('+(1.12-0.12*p).toFixed(4)+')'}
-
+/* карточки мероприятий: наезжают друг на друга */
+var cards=$$('.stc').map(function(el){return {el:el,ct:el.querySelector('.ct'),bar:el.querySelector('.bar i'),sh:el.querySelector('.shade'),v:''}});
+function stackFx(){if(calm||!cards.length)return;var vh=innerHeight,rs=cards.map(function(c){return c.el.getBoundingClientRect()});
+ if(rs[0].top>vh+100||rs[rs.length-1].bottom<-100)return;
+ cards.forEach(function(c,i){var e=clamp(1-rs[i].top/(vh*.85),0,1);e=1-Math.pow(1-e,3);
+  var k=i<cards.length-1?clamp((rs[i].height-(rs[i+1].top-rs[i].top))/rs[i].height,0,1):0;
+  var v=e.toFixed(2)+' '+k.toFixed(2);if(v===c.v)return;c.v=v;
+  c.ct.style.opacity=clamp(e*1.6-.6-k,0,1).toFixed(2);c.ct.style.transform='translate3d(0,'+Math.round((1-e)*60)+'px,0)';
+  c.bar.style.transform='scaleX('+e.toFixed(2)+')';c.sh.style.opacity=(k*.8).toFixed(2)})}
+/* кружок «Смотреть» рядом с курсором: без пересчёта страницы на каждое движение */
+var cur=D.getElementById('cur');
+if(cur&&matchMedia('(hover:hover) and (pointer:fine)').matches){var mx=0,my=0,curTk=false;
+ function curAt(e){mx=e.clientX;my=e.clientY}
+ function curPut(){curTk=false;cur.style.transform='translate3d('+mx+'px,'+my+'px,0)'}
+ /* сначала ставим кружок под курсор, потом показываем: при прокрутке событие приходит без движения мыши */
+ D.addEventListener('pointerover',function(e){curAt(e);curPut();cur.classList.toggle('on',!!(e.target.closest&&e.target.closest('.stc')))},{passive:true});
+ D.addEventListener('pointerout',function(e){if(!e.relatedTarget)cur.classList.remove('on')},{passive:true});
+ D.addEventListener('pointermove',function(e){curAt(e);if(curTk||!cur.classList.contains('on'))return;curTk=true;requestAnimationFrame(curPut)},{passive:true})}
 /* телефон: смена фото в «о центре» при прокрутке и затемнение прошлых карточек направлений */
 var swap=D.getElementById('abSwap'),swImgs=swap?[].slice.call(swap.children):[],swLast=-1,bcs=$$('.bc');
 function swapFx(){if(innerWidth>820||!swap)return;var w=swap.parentNode.getBoundingClientRect(),span=w.height-swap.offsetHeight-40;if(span<=0)return;
@@ -136,7 +150,7 @@ function Fluid(canvas,host,o){
 
 
 var tk=false;
-function onScroll(){if(tk)return;tk=true;requestAnimationFrame(function(){parFx();vidFx();swapFx();dimFx();tk=false})}
+function onScroll(){if(tk)return;tk=true;requestAnimationFrame(function(){parFx();stackFx();swapFx();dimFx();tk=false})}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
 /* строка о закрытии по ширине кнопок */
@@ -148,19 +162,10 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.cimh-cta,a.cimh-mcta,.cimh-sticky a');if(!a||!/\/gallery\/?$/.test(a.getAttribute('href')||''))return;var b=D.getElementById('tpBuy');if(!b)return;e.preventDefault();e.stopPropagation();b.click()},true);
 
 /* поп-апы карточек */
-(function(){var POP={"rent": ["Событие под ключ", "Аренда галереи", "Презентации брендов, модные показы, Private Viewing и закрытые встречи в залах частных собраний. Маршрут и программу события согласуем под ваших гостей.", "https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@f742e01859c64afe699967245b60518df8ebb6a0/home2/img/rent-2.jpg", "/business", "Заказать мероприятие"], "tours": ["", "Приватные экскурсии", "Закрытые экскурсии по залам коллекции: для вашей команды, клиентов или близкого круга. Время и формат согласуем заранее.", "https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@f742e01859c64afe699967245b60518df8ebb6a0/home2/img/private-tours.jpg", "/gallery", "Перейти в галерею"], "dinner": ["ЦИМ × Inspiro", "Еда как искусство", "Ужин, выстроенный как последовательность подач, среди произведений из частных собраний. Авторская растительная кухня и ферментация.", "https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@f742e01859c64afe699967245b60518df8ebb6a0/home2/img/dinner-2.jpg", "https://artcenter.inspiroprojects.ru", "Перейти на сайт ужина"], "lectures": ["Камерные программы", "Камерные лекции и дискуссии", "Завтраки, лекции и дискуссии в закрытом кругу. Внутри может быть экспертиза живописи: как исследуют подлинность картины.", "https://cim-eight.vercel.app/home2/img/lectures.jpg", "/business", "Заказать мероприятие"], "opera": ["Иммерсивная опера", "Опера «Сад сердца»", "Камерная опера по духовному дневнику императрицы Александры Фёдоровны. Солисты, хор и оркестр создают действие вокруг гостей.", "https://cim-eight.vercel.app/home2/img/opera.jpg", "/sad-serdtsa", "Перейти на сайт программы"], "tree": ["ЦИМ для бизнеса", "Ёлка как искусство", "Иммерсивный спектакль-квест в залах настоящей картинной галереи: голограммы, спецэффекты, робопёс-проводник и встреча с Дедом Морозом.", "https://cim-eight.vercel.app/home2/img/tree.jpg", "/ny", "Перейти на сайт программы"], "holo": ["Голограмма и живой оркестр", "Голограммы с оркестром", "Голографическая балерина: семь балетных партий в объёмном изображении и живой оркестр в зале.", "https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@f742e01859c64afe699967245b60518df8ebb6a0/home2/img/holo.jpg", "/business", "Заказать программу"], "dark": ["Живая импровизация", "Концерт в темноте", "Свет гаснет, остаётся музыка. Живая импровизация для вашего события.", "https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@f742e01859c64afe699967245b60518df8ebb6a0/home2/img/dark-2.jpg", "/concert_in_the_dark", "Перейти на сайт программы"]},pop=D.getElementById('pop');if(!pop)return;var last=null,live=/artcentre|tilda\.ws/.test(location.hostname);
- function go(h){return(!live&&h.charAt(0)==='/')?'https://artcentre.online'+h:h}
- function open(k,from){var d=POP[k];if(!d)return;last=from;D.getElementById('popS').textContent=d[0];D.getElementById('popT').textContent=d[1];D.getElementById('popP').textContent=d[2];
-  var i=D.getElementById('popI');i.src=d[3];i.alt=d[1];var a=D.getElementById('popA');a.href=go(d[4]);a.textContent=d[5];if(/^https?:/.test(d[4])){a.target='_blank';a.rel='noopener'}else{a.removeAttribute('target');a.removeAttribute('rel')}
-  pop.classList.add('on');pop.setAttribute('aria-hidden','false');D.body.classList.add('pop-open');setTimeout(function(){pop.querySelector('.pop-x').focus()},50)}
- function close(){pop.classList.remove('on');pop.setAttribute('aria-hidden','true');D.body.classList.remove('pop-open');if(last)last.focus()}
- $$('[data-pop]').forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();open(a.getAttribute('data-pop'),a)})});
- pop.addEventListener('click',function(e){if(e.target.closest('[data-x]'))close()});
- D.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop.classList.contains('on'))close()})})();
 
 
 /* индикатор прокрутки слайдеров */
-(function(){$$('.af-track,.evr').forEach(function(t){var c=D.createElement('div');c.className='sl-c';c.innerHTML='<span class="sl-p" aria-hidden="true"><i></i></span>';t.parentNode.insertBefore(c,t.nextSibling);var f=c.querySelector('i');
+(function(){$$('.af-track').forEach(function(t){var c=D.createElement('div');c.className='sl-c';c.innerHTML='<span class="sl-p" aria-hidden="true"><i></i></span>';t.parentNode.insertBefore(c,t.nextSibling);var f=c.querySelector('i');
  function upd(){var m=t.scrollWidth-t.clientWidth;c.classList.toggle('on',m>6);if(m>6)f.style.setProperty('--p',Math.min(1,Math.max(.12,(t.scrollLeft+t.clientWidth)/t.scrollWidth)).toFixed(3))}
  t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();setTimeout(upd,800);setTimeout(upd,2500)})})();
 })();
