@@ -120,9 +120,9 @@ section{position:relative;padding:var(--sec) var(--pad)}
 .bc .more{display:none}
 .bc .cap{text-shadow:0 1px 2px rgba(0,0,0,.4),0 2px 20px rgba(0,0,0,.5)}
 .bc .cap{position:absolute;z-index:2;left:clamp(20px,2vw,32px);right:clamp(20px,2vw,32px);bottom:clamp(20px,2vw,32px)}
-.bc h3{font-weight:300;font-size:clamp(28px,2.6vw,46px);line-height:1.06;letter-spacing:-.02em}
+.bc h3{font-weight:300;font-size:clamp(24px,2.2vw,38px);line-height:1.06;letter-spacing:-.02em}
 .bc p{margin-top:14px;font-size:14px;line-height:1.6;color:var(--c2);max-width:460px}
-.bc.s h3{font-size:clamp(20px,1.6vw,28px);max-width:14ch}
+.bc.s h3{max-width:14ch}
 .c-cons{grid-column:1/3;grid-row:1}.c-neuro{grid-column:1;grid-row:2}.c-shop{grid-column:2;grid-row:2}.c-gal{grid-column:3;grid-row:1}.c-auc{grid-column:3;grid-row:2}.af-card img[src$="opera-2.jpg"]{object-position:50% 90%}.bc .ph img[alt="Аукционный дом"]{object-position:50% 55%}.bc .ph img[alt="Нейролаборатория"]{object-position:50% 32%}
 
 /* 7. аукционы */
@@ -237,7 +237,6 @@ body.pop-open{overflow:hidden}.pop-c .meta:empty{display:none}
 .stc{position:sticky;top:0;display:block;height:100svh;min-height:520px;overflow:hidden;margin:0 0 8vh;background:#141110;color:var(--cream)}
 .stc:last-child{margin-bottom:0}
 .stc::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.4) 32%,rgba(0,0,0,0) 62%)}
-.stc .ph img{will-change:transform}
 .stc .shade{position:absolute;inset:0;z-index:3;background:#000;opacity:0;pointer-events:none}
 .stc .bar{position:absolute;z-index:2;left:var(--pad);top:calc(var(--hdr) + 16px);width:120px;height:1px;background:rgba(243,237,228,.25)}
 .stc .bar i{position:absolute;inset:0;background:var(--cream);transform-origin:0 50%}
@@ -250,7 +249,7 @@ body.pop-open{overflow:hidden}.pop-c .meta:empty{display:none}
 .cur{position:fixed;left:0;top:0;z-index:900;width:0;height:0;pointer-events:none}
 .cur i{position:absolute;left:-52px;top:-52px;width:104px;height:104px;border-radius:50%;background:var(--cream);color:#1c1715;display:flex;align-items:center;justify-content:center;font:500 11px/1 var(--f);font-style:normal;letter-spacing:.06em;text-transform:uppercase;transform:scale(0);transition:transform .45s cubic-bezier(.25,1,.5,1)}
 .cur.on i{transform:scale(1)}
-@media (hover:hover) and (pointer:fine){.stc,.stc *{cursor:none}}
+.hero.live .ph>img{animation:none}
 .af-card .ph{bottom:2px}.af-card.shade-b::after{background:linear-gradient(to top,#000 0,#000 2px,rgba(0,0,0,.95) 4px,rgba(0,0,0,.78) 26%,rgba(0,0,0,.34) 52%,rgba(0,0,0,0) 74%)}
 @media (min-width:821px){.bc .ph{bottom:2px}.bc{background:#0c0908}}
 .stc-con{background:#000}.stc-con .ph{background:#000}
@@ -305,11 +304,11 @@ html .cimh{--ink:#000;--ink2:#000}html .cimh.is-solid .cimh-bar{background:rgba(
 <section class="bn" id="projects">
   <div class="bn-h"><h2 class="h2 sp">Направления<br>Центра Искусств Москва</h2></div>
   <div class="bn-g">
-    <a class="bc c-cons shade-b rv" href="/artconsalting"><div class="ph"><img src="https://static.tildacdn.com/tild6262-3763-4661-a561-633063316165/__2026-05-18__232708.png" alt="Арт-консалтинг" loading="lazy" style="object-position:50% 8%"></div><div class="cap"><h3>Арт-консалтинг</h3><p>Команда с&nbsp;многолетним опытом работы на&nbsp;международном арт-рынке. Формируем и&nbsp;обслуживаем коллекции, сопровождаем сделки на&nbsp;ведущих ярмарках мира: от&nbsp;BRAFA в&nbsp;Брюсселе до&nbsp;Moscow World Fine Art Fair.</p><span class="more">Подробнее</span></div></a>
+    <a class="bc c-cons shade-b rv" href="/artconsalting"><div class="ph"><img src="https://static.tildacdn.com/tild6262-3763-4661-a561-633063316165/__2026-05-18__232708.png" alt="Арт-консалтинг" loading="lazy" style="object-position:50% 8%"></div><div class="cap"><h3>Арт-консалтинг</h3><span class="more">Подробнее</span></div></a>
     <a class="bc s c-neuro shade-b rv t1" href="/auction"><div class="ph"><img src="https://static.tildacdn.com/tild3761-3130-4633-b162-353930346434/ChatGPT_Image_Sep_21.png" alt="Аукционный дом" loading="lazy"></div><div class="cap"><h3>Аукционный дом</h3><span class="more">Подробнее</span></div></a>
     <a class="bc s c-shop shade-b rv t2" href="/shop"><div class="ph" data-video="https://kinescope.io/4ZDowJtn38WeUAQKup9Li7/720p" data-first><img src="https://static.tildacdn.com/tild3030-6161-4431-b036-336338323235/Fhntafrns.png" alt="Магазин артефактов" loading="lazy"></div><div class="cap"><h3>Магазин артефактов</h3><span class="more">Подробнее</span></div></a>
     <a class="bc c-gal shade-b rv t1" href="/neurolab"><div class="ph"><img src="https://static.tildacdn.com/tild3635-6130-4636-a563-653734316235/__2026-04-09__160652.png" alt="Нейролаборатория" loading="lazy"></div><div class="cap"><h3>Как мы используем нейроинтерфейсы и&nbsp;цифровые технологии</h3><span class="more">Подробнее</span></div></a>
-  <a class="bc c-auc shade-b rv t2" href="/gallery"><div class="ph"><img src="img/collections.jpg" alt="Галерея частных коллекций" loading="lazy"></div><div class="cap"><h3>Галерея частных коллекций</h3><p>Мы открываем частные коллекции и&nbsp;демонстрируем искусство широкой аудитории. И&nbsp;при помощи технологий&nbsp;— создаем многослойный опыт, переосмысляя формат «выставочной площадки».</p><span class="more">Подробнее</span></div></a>
+  <a class="bc c-auc shade-b rv t2" href="/gallery"><div class="ph"><img src="img/collections.jpg" alt="Галерея частных коллекций" loading="lazy"></div><div class="cap"><h3>Галерея частных коллекций</h3><span class="more">Подробнее</span></div></a>
   </div>
 </section>
 <script type="text/javascript" defer charset="UTF-8" data-timepad-widget-v2="event_register" src="https://timepad.ru/js/tpwf/loader/min/loader.js">
@@ -380,20 +379,19 @@ pxs.forEach(function(p){p.el._px=p;pio.observe(p.el)});
 function parFx(){if(calm)return;var vh=innerHeight;pxs.forEach(function(p){if(!p.on)return;var r=p.el.getBoundingClientRect(),c=(r.top+r.height/2-vh/2)/vh;p.img.style.transform='translate3d(0,'+(c*-5).toFixed(2)+'%,0) scale('+p.z+')'})}
 
 /* карточки мероприятий: наезжают друг на друга */
-var cards=$$('.stc').map(function(el){return {el:el,img:el.querySelector('.ph img'),ct:el.querySelector('.ct'),bar:el.querySelector('.bar i'),sh:el.querySelector('.shade')}});
+var cards=$$('.stc').map(function(el){return {el:el,ct:el.querySelector('.ct'),bar:el.querySelector('.bar i'),sh:el.querySelector('.shade'),v:''}});
 function stackFx(){if(calm||!cards.length)return;var vh=innerHeight,rs=cards.map(function(c){return c.el.getBoundingClientRect()});
  if(rs[0].top>vh+100||rs[rs.length-1].bottom<-100)return;
- cards.forEach(function(c,i){var top=parseFloat(getComputedStyle(c.el).top)||0,e=clamp(1-(rs[i].top-top)/(vh*.85),0,1);e=1-Math.pow(1-e,3);
+ cards.forEach(function(c,i){var e=clamp(1-rs[i].top/(vh*.85),0,1);e=1-Math.pow(1-e,3);
   var k=i<cards.length-1?clamp((rs[i].height-(rs[i+1].top-rs[i].top))/rs[i].height,0,1):0;
-  c.img.style.transform='scale('+(1.14-0.12*e-0.02*k).toFixed(4)+')';
-  c.ct.style.opacity=clamp(e*1.6-.6-k,0,1).toFixed(3);c.ct.style.transform='translate3d(0,'+((1-e)*60).toFixed(1)+'px,0)';
-  c.bar.style.transform='scaleX('+e.toFixed(3)+')';c.sh.style.opacity=(k*.8).toFixed(3)})}
-/* курсор «Смотреть» над карточками */
+  var v=e.toFixed(2)+' '+k.toFixed(2);if(v===c.v)return;c.v=v;
+  c.ct.style.opacity=clamp(e*1.6-.6-k,0,1).toFixed(2);c.ct.style.transform='translate3d(0,'+Math.round((1-e)*60)+'px,0)';
+  c.bar.style.transform='scaleX('+e.toFixed(2)+')';c.sh.style.opacity=(k*.8).toFixed(2)})}
+/* кружок «Смотреть» рядом с курсором: без пересчёта страницы на каждое движение */
 var cur=D.getElementById('cur');
-if(cur&&matchMedia('(hover:hover) and (pointer:fine)').matches){var mx=-300,my=-300;
- function curFx(){var t=D.elementFromPoint(mx,my);cur.classList.toggle('on',!!(t&&t.closest&&t.closest('.stc')));cur.style.transform='translate3d('+mx+'px,'+my+'px,0)'}
- addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;curFx()},{passive:true});addEventListener('scroll',curFx,{passive:true})}
-
+if(cur&&matchMedia('(hover:hover) and (pointer:fine)').matches){var mx=-300,my=-300,curTk=false;
+ D.addEventListener('pointerover',function(e){cur.classList.toggle('on',!!(e.target.closest&&e.target.closest('.stc')))},{passive:true});
+ D.addEventListener('pointermove',function(e){mx=e.clientX;my=e.clientY;if(curTk||!cur.classList.contains('on'))return;curTk=true;requestAnimationFrame(function(){curTk=false;cur.style.transform='translate3d('+mx+'px,'+my+'px,0)'})},{passive:true})}
 /* телефон: смена фото в «о центре» при прокрутке и затемнение прошлых карточек направлений */
 var swap=D.getElementById('abSwap'),swImgs=swap?[].slice.call(swap.children):[],swLast=-1,bcs=$$('.bc');
 function swapFx(){if(innerWidth>820||!swap)return;var w=swap.parentNode.getBoundingClientRect(),span=w.height-swap.offsetHeight-40;if(span<=0)return;
