@@ -237,15 +237,10 @@ body.pop-open{overflow:hidden}.pop-c .meta:empty{display:none}
  .pop-c{padding:24px var(--pad) calc(28px + env(safe-area-inset-bottom));gap:14px}
  .pop-c .acts{flex-direction:column;align-items:stretch}.pop-c .btn{width:100%}
 }
-/* наведение: концертные карточки и направления */
-.af-card .ph>img{transition:transform 1.4s var(--ease),filter .8s var(--ease)}
-.bc .ph>img,.bc .ph>video{transition:transform 1.4s var(--ease),filter .8s var(--ease),opacity .6s}
-.af-card .cap,.bc .cap{transition:transform .8s var(--ease)}
-@media (hover:hover) and (min-width:821px){
- .af-card:hover .ph>img,.bc:hover .ph>img,.bc:hover .ph>video{transform:scale(1.07);filter:brightness(1.14)}
- .af-card:hover .cap,.bc:hover .cap{transform:translateY(-8px)}
- .af-card:hover .more::after{transform:scaleX(.4)}
-}
+/* наведение: концертные карточки и направления — одно спокойное приближение кадра */
+.af-card .ph,.bc .ph{isolation:isolate}
+.af-card .ph>img,.bc .ph>img,.bc .ph>video{transition:transform 1.8s var(--ease),opacity .6s;backface-visibility:hidden}
+@media (hover:hover){.af-card:hover .ph>img,.bc:hover .ph>img,.bc:hover .ph>video{transform:scale(1.06)}}
 .bn-h .h2{max-width:none}
 /* строка о закрытии: по ширине как кнопки под ней (кегль подбирает скрипт) */
 .hero .closed-note{white-space:nowrap;letter-spacing:.01em;font-size:15px;gap:10px}
