@@ -385,6 +385,8 @@ footer{min-height:100svh;display:flex;flex-direction:column}footer .legal{margin
 /* ===== Концерт: дополнения к системе «Бизнесу» ===== */
 .hd-l{color:var(--c2)}
 .hero .ph img{object-position:50% 58%}
+.hero::after{z-index:1}
+.hero .ph video{z-index:0;object-position:50% 58%}
 .hero .when{font-family:var(--serif);font-weight:300;font-size:clamp(20px,1.6vw,26px);line-height:1.25;letter-spacing:-.01em}
 .hero .when span{display:block;color:var(--c2);font-size:.72em;margin-top:6px;letter-spacing:0}
 
@@ -591,7 +593,7 @@ p,li,blockquote,h1,h2,h3{hyphens:manual;-webkit-hyphens:manual}
 <main id="top">
 
 <section class="hero" id="hero" style="padding:0">
-  <div class="ph"><img src="img/stage.jpg" alt="Концерт в темноте в Центре Искусств Москва"></div>
+  <div class="ph" data-video="https://kinescope.io/d5Lq4cdKqAB76wBGVf1PU4/1080p"><img src="img/stage.jpg" alt="Концерт в темноте в Центре Искусств Москва"></div>
   <div class="cap">
     <h1 class="d1 sp">Концерт в&nbsp;темноте</h1>
     <div class="aside rv t3">
