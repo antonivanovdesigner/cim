@@ -406,7 +406,7 @@ $$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('sect
   t.classList.add('abs');var c0=cs[0].querySelector('.cap'),g=parseFloat(getComputedStyle(t).columnGap)||14,W=t.clientWidth-g*(n-1),u=W/(on<0?n:n-1+K),min=W/(n-1+K),wm=min*K,x=0;
   var pad=c0.offsetLeft;t.classList.toggle('act',on>=0);
   cs.forEach(function(c,i){var w=i===on?u*K:u;c.classList.toggle('big',i===on);c.style.setProperty('--x',Math.round(x)+'px');c.style.setProperty('--wm',Math.ceil(wm)+'px');
-   c.style.setProperty('--mid',Math.round((w-wm)/2)+'px');c.style.setProperty('--cw',(W/n-2*pad).toFixed(1)+'px');c.style.zIndex=i+1;x+=w+g})}
+   c.style.setProperty('--mid',Math.round((w-wm)/2)+'px');c.style.setProperty('--cw',((i===on?w:W/n)-2*pad).toFixed(1)+'px');c.style.zIndex=i+1;x+=w+g})}
  function set(i){if(i===on)return;on=i;put()}
  cs.forEach(function(c,i){c.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')set(i)});c.addEventListener('focus',function(){set(i)})});
  t.addEventListener('pointerleave',function(){set(-1)});t.addEventListener('focusout',function(){set(-1)});
