@@ -248,8 +248,8 @@ html.curon .stc{cursor:none}
 .ev2 .ev-track{margin:var(--hg) calc(-1 * var(--pad)) 0}
 .ev-track .af-card{width:clamp(300px,40vw,420px);aspect-ratio:3/4}
 .ev-track .af-card,.ev-track .ph,.stc,.ab .ph{background:#2a2321}
-.ev-track .ph img{color:transparent}
-.ev-track .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.ev-track .ph img{color:transparent;opacity:0}.ev-track .ph.novid img{opacity:1}
+.ev-track .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .ev-track .ph video.on{opacity:1}
 .ev-track .af-card.shade-b::after{background:linear-gradient(to top,rgba(0,0,0,.86),rgba(0,0,0,.42) 26%,rgba(0,0,0,0) 50%)}
 @media (max-width:820px){
@@ -259,7 +259,7 @@ html.curon .stc{cursor:none}
 @media (min-width:1101px){
  .ev2 .ev-track{display:flex;column-gap:8px;height:clamp(360px,54svh,500px);contain:layout paint}
  .ev-track .af-card{flex:1 1 0;min-width:0;width:auto;height:100%;aspect-ratio:auto}
- .ev-track .af-card .ph>img{transform:none;transition:opacity .6s}
+ .ev-track .af-card .ph>img{transform:none}
   .ev-track .af-card h3{font-size:var(--fs,24px)}
  .ev-track.abs .af-card h3{transform-origin:0 100%}
  .ev-track.abs .af-card.big h3{scale:1.4}
@@ -403,13 +403,36 @@ $$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('sect
  if(sec.id==='hero')make();
  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v)make();v.play().catch(function(){})}else if(v)v.pause()})},{rootMargin:'600px 0px'}).observe(sec)});
 
-/* карточки мероприятий: видео играют сами, пока блок на экране */
-(function(){if(calm)return;
- $$('.ph[data-hv]').forEach(function(p){var v=null,src=p.getAttribute('data-hv');
-  function play(){if(!v){v=D.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
-    v.addEventListener('playing',function(){v.classList.add('on')});v.addEventListener('error',function(){if(v.src.indexOf('/720p')>0){v.src=src.replace('/720p','/480p');v.play().catch(function(){})}});v.src=src;p.appendChild(v)}
-   v.play().catch(function(){})}
-  new IntersectionObserver(function(es){es[es.length-1].isIntersecting?play():v&&v.pause()},{rootMargin:'120px 0px'}).observe(p.closest('a'))})})();
+/* карточки мероприятий: обложка = первый кадр самого видео. На компьютере играет при наведении, на телефоне только карточка, что сейчас перед глазами */
+(function(){var track=D.querySelector('.ev-track');if(!track)return;
+ var list=[].slice.call(track.querySelectorAll('.ph[data-hv]')).map(function(p){return {p:p,card:p.closest('a'),src:p.getAttribute('data-hv'),v:null,want:false}});
+ if(calm){list.forEach(function(o){o.p.classList.add('novid')});return}
+ function prep(o){if(o.v)return;var v=o.v=D.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';
+  var t=setTimeout(function(){o.p.classList.add('novid')},8000);
+  /* без затухания: кадр ложится целиком, иначе на долю секунды двоится */
+  v.addEventListener('loadeddata',function(){clearTimeout(t);v.classList.add('on');o.p.classList.remove('novid');if(o.want)v.play().catch(function(){})});
+  v.addEventListener('playing',function(){if(!o.want)v.pause()});
+  v.addEventListener('error',function(){if(v.src.indexOf('/720p')>0){v.src=o.src.replace('/720p','/480p')+'#t=0.001'}else{clearTimeout(t);o.p.classList.add('novid')}});
+  v.src=o.src+'#t=0.001';o.p.appendChild(v)}
+ function play(o){o.want=true;prep(o);o.v.play().catch(function(){})}
+ function stop(o){o.want=false;if(o.v)o.v.pause()}
+ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  list.forEach(function(o){
+   o.card.addEventListener('pointerenter',function(){play(o)});o.card.addEventListener('pointerleave',function(){stop(o)});
+   o.card.addEventListener('focus',function(){if(o.card.matches(':focus-visible'))play(o)});o.card.addEventListener('blur',function(){stop(o)})});
+  var near=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){list.forEach(prep);near.disconnect()}},{rootMargin:'600px 0px'});near.observe(track);
+  return}
+ var tick=false,seen=false;
+ function pick(){tick=false;var vw=innerWidth,vh=innerHeight,best=null,bs=0,tr=track.getBoundingClientRect();
+  if(!seen||tr.bottom<0||tr.top>vh){list.forEach(stop);if(!seen)return}
+  list.forEach(function(o){var r=o.card.getBoundingClientRect(),w=Math.max(0,Math.min(r.right,vw)-Math.max(r.left,0))/r.width,h=Math.max(0,Math.min(r.bottom,vh)-Math.max(r.top,0))/r.height;
+   /* заранее грузим только видимую и следующую */
+   if(tr.top<vh*1.5&&tr.bottom>-vh*.5&&r.left<vw*1.1&&r.right>-vw*.1)prep(o);
+   if(w<.6||h<.35)return;var sc=w*h-Math.abs(r.left+r.width/2-vw/2)/vw*.1;if(sc>bs){bs=sc;best=o}});
+  list.forEach(function(o){if(o!==best)stop(o);else if(!o.want||o.v.paused)play(o)})}
+ function ask(){if(tick)return;tick=true;requestAnimationFrame(pick)}
+ new IntersectionObserver(function(es){var on=es[es.length-1].isIntersecting;if(on)seen=true;ask()},{rootMargin:'600px 0px'}).observe(track);
+ addEventListener('scroll',ask,{passive:true});track.addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask)})();
 
 /* карточки мероприятий на компьютере: считаем позиции один раз, дальше двигает видеокарта */
 (function(){var t=D.querySelector('.ev-track');if(!t)return;var cs=[].slice.call(t.children),n=cs.length,on=-1,K=2.5;
