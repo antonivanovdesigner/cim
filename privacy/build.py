@@ -156,3 +156,28 @@ for f in (R / 'home2' / 'tilda').glob('[123] *.html'): shutil.copy(f, rt / f.nam
 (rt / '4 Стили и разметка.html').write_text('<!-- Блок 4 из 5: стили и разметка страницы «Правила покупки и возврата билетов» /tickets-rules (вставить в T123) -->\n<style>\n' + css + '\n</style>\n' + rmarkup + '\n' + footer + '\n', encoding='utf-8')
 shutil.copy(t / '5 Скрипт.html', rt / '5 Скрипт.html')
 print('rules ok')
+
+# ---- вариант на стандартных блоках Тильды (privacy/std): код только для шрифта, цветов, футера и шапки ----
+ST = S / 'std' / 'tilda'; ST.mkdir(parents=True, exist_ok=True)
+std_css = base + '\n' + foot_css + '''
+/* ===== стандартные блоки Тильды в стиле сайта: цвет и шрифт по умолчанию, их можно менять в настройках блока ===== */
+body,.t-body{background:#1c1715!important;color:var(--cream)}
+.t-rec .t-title,.t-rec .t-descr,.t-rec .t-text,.t-rec .t-uptitle,.t-rec .t-name{font-family:"Cygre","Helvetica Neue",Arial,sans-serif;color:var(--cream)}
+.t-rec .t-title{font-weight:300;letter-spacing:-.025em;text-wrap:balance}
+.t-rec .t-title_xxl{font-size:clamp(34px,4.4vw,72px);line-height:1.04}
+.t-rec .t-descr,.t-rec .t-text{font-weight:300;color:rgba(243,237,228,.72)}
+.t-rec .t-descr_xxl{font-size:clamp(15px,1.1vw,18px);line-height:1.5}
+.t-rec .t-text_md{font-size:15px;line-height:1.75}
+.t-rec .t-text strong,.t-rec .t-text b{font-weight:400;color:var(--cream)}
+.t-rec .t-text a,.t-rec .t-descr a{color:var(--cream);text-decoration:underline;text-decoration-color:rgba(243,237,228,.35);text-underline-offset:3px;border:0}
+.t-rec .t050 .t-container,.t-rec .t050 .t-align_center{text-align:left}
+.t-rec .t050{padding-top:calc(var(--hdr) + clamp(40px,6vw,100px))!important;padding-bottom:clamp(24px,3vw,48px)!important}
+.t-rec .t004{padding-bottom:var(--sec)}
+@media (max-width:820px){:root{--hdr:64px;--sec:64px}}
+@media(max-width:1000px){.fg{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:820px){.fg{grid-template-columns:1fr 1fr;row-gap:36px}}
+.legal a{display:inline;margin:0;transition:color .4s}.legal a:hover{color:var(--cream)}
+'''
+(ST / '4 Стили.html').write_text('<!-- Стили страницы «Политика обработки персональных данных» на стандартных блоках Тильды: шрифт, цвета, футер. Текст страницы редактируется в обычных блоках (заголовок и текст), этот код менять не нужно -->\n<style>\n' + std_css + '\n</style>\n', encoding='utf-8')
+(ST / '5 Футер и скрипт.html').write_text('<!-- Футер сайта и скрипты (шапка, жидкий логотип). Не менять -->\n' + footer + '\n<script>\n' + js + '\n</script>\n<script>\n' + header_js + '\n</script>\n', encoding='utf-8')
+print('std ok')
