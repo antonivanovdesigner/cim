@@ -144,7 +144,7 @@ rmarkup = '''<main id="top" data-cim-page data-label="Правила билет�
   <p class="sub rv t2">Документ готовится к публикации</p>
 </header>
 <div class="pv-wrap">
-  <article class="pv-doc">
+  <article class="pv-doc" style="grid-column:1/-1">
     <section class="ps"><div class="pb"><p class="pl" style="padding-left:0">Правила появятся на этой странице. По вопросам покупки и возврата билетов напишите нам на <a href="mailto:info@artcentre.moscow">info@artcentre.moscow</a> или позвоните по телефону <a href="tel:+74959899561">+7 (495) 989 95 61</a>.</p></div></section>
   </article>
 </div>
