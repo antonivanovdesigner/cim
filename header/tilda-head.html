@@ -362,6 +362,19 @@
   function injectCss() {
     if (document.getElementById('cimh-css')) return;
     var st = document.createElement('style'); st.id = 'cimh-css'; st.textContent = CSS; (document.head || document.documentElement).appendChild(st);
+    injectBase();
+  }
+  /* Общий стиль ссылки-«ещё» (.more): подчёркивание 1px; при наведении на саму ссылку или на карточку, где она лежит, укорачивается до 40%.
+     Низкая специфичность (:where) — страница может переопределить цвет и отступы, анимация остаётся общей. */
+  function injectBase() {
+    if (document.getElementById('cim-more-css')) return;
+    var s = document.createElement('style'); s.id = 'cim-more-css';
+    s.textContent = [
+      ':where(.more){position:relative;display:inline-block;padding-bottom:5px;font-size:13px;text-decoration:none}',
+      ':where(.more)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;opacity:.5;transform-origin:0 50%;transition:transform .8s cubic-bezier(.76,0,.24,1)}',
+      '@media (hover:hover){:where(.more:hover,a:hover .more,button:hover .more,.pc:hover .more,.xc:hover .more,.bc:hover .more,.stc:hover .more,.af-card:hover .more,.card:hover .more,[data-card]:hover .more)::after{transform:scaleX(.4)}}'
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(s);
   }
   if (!window.CIMH_DEMO) { injectCss(); document.documentElement.classList.add('cimh-on'); }
 
