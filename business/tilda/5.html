@@ -69,10 +69,10 @@ pxs.forEach(function(p){p.el._px=p;pio.observe(p.el)});
 function parFx(){if(calm)return;var vh=innerHeight,act=pxs.filter(function(p){return p.on}),rs=act.map(function(p){return p.el.getBoundingClientRect()});
 act.forEach(function(p,i){var r=rs[i],c=(r.top+r.height/2-vh/2)/vh;p.img.style.transform='translate3d(0,'+(c*-6).toFixed(2)+'%,0) scale(1.14)'})}
 /* галерея */
-var strip=D.getElementById('strip'),counter=D.getElementById('counter'),stripP=D.getElementById('stripP'),manual=false,off=0,drag=false,sx=0,sl=0,tt;
+var strip=D.getElementById('strip')||D.createElement('div'),counter=D.getElementById('counter')||D.createElement('span'),stripP=D.getElementById('stripP')||D.createElement('i'),manual=false,off=0,drag=false,sx=0,sl=0,tt;
 function maxS(){return strip.scrollWidth-strip.clientWidth}
 function target(){var r=strip.getBoundingClientRect();return clamp((innerHeight*.95-r.top)/1200,0,1)*maxS()}
-var stripOn=false;new IntersectionObserver(function(es){stripOn=es[0].isIntersecting},{rootMargin:'100px 0px'}).observe(D.getElementById('strip'));
+var stripOn=false;new IntersectionObserver(function(es){stripOn=es[0].isIntersecting},{rootMargin:'100px 0px'}).observe(strip);
 function sync(){return;if(!stripOn||manual||drag||calm)return;strip.scrollLeft=clamp(target()+off,0,maxS())}
 function rel(){off=strip.scrollLeft-target();manual=false}
 strip.addEventListener('touchstart',function(){manual=true;clearTimeout(tt)},{passive:true});

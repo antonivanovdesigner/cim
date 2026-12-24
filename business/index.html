@@ -129,7 +129,7 @@ section{position:relative;padding:clamp(110px,13vw,200px) var(--pad)}
 .band{padding:0;height:min(110vh,1100px);overflow:hidden}
 .band .ph img{height:120%;top:-10%}
 .band .t{position:absolute;inset:auto var(--pad) clamp(40px,7vh,80px);z-index:2}
-.band-t{font-family:var(--serif);font-weight:300;font-size:clamp(56px,8.2vw,148px);line-height:.96;letter-spacing:-.03em}
+.band-t{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5.5vw,99px);line-height:1;letter-spacing:-.03em}
 .band::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(23,18,17,.5),transparent 45%);pointer-events:none}
 
 /* программы */
@@ -351,7 +351,7 @@ footer{min-height:100svh;display:flex;flex-direction:column}footer .legal{margin
  .prow .th{display:none}.prow p{margin-top:8px}
  .occ-vis{display:none}
  .plan-map{padding:0}.plan-map svg{max-height:none}.plan-side{position:static;margin-top:40px}
- .mission{grid-template-columns:1fr}.mission .img{aspect-ratio:4/5}
+ .mission{grid-template-columns:1fr}.guests-h{grid-template-columns:1fr;gap:16px}.guests-h .meta,.guests-h .small{grid-column:1}.ways{gap:48px}.mission .img{aspect-ratio:4/5}
  .shot,.shot:nth-child(even){flex-basis:82vw;aspect-ratio:4/5}
  .cases .case{grid-column:1!important;padding:0!important;margin:0 0 48px!important}
   .vf-grid{grid-template-columns:1fr}.vf-img{grid-column:1;position:relative;top:0;height:auto;aspect-ratio:1/1;margin:0 0 40px}.vf-tx{grid-column:1;padding:0}.vf .vf-grid.vf-np>.vf-tx,.vf .vf-grid.vf-np>.vf-fm{grid-column:1;padding:0}.vf .vf-grid.vf-np>.vf-fm{margin-top:40px}.ways.two,.ways.three{grid-template-columns:1fr}.faq-h{position:static}
@@ -476,7 +476,7 @@ footer{min-height:100svh;display:flex;flex-direction:column}footer .legal{margin
   <a class="lk rv" href="#form" style="margin-top:56px">Запросить досье площадки<i class="ar"></i></a>
 </section>
 
-<section class="centre" id="centre">
+<!-- скрыто 24.12: <section class="centre" id="centre">
   <div class="grid4">
     <p class="lead c2_4 sp">Картины здесь — не декорации. Пройти по залам частных собраний во время своего события, с бокалом в руке, обсуждая и восхищаясь вслух, — <em>привилегия немногих.</em></p>
   </div>
@@ -495,7 +495,7 @@ footer{min-height:100svh;display:flex;flex-direction:column}footer .legal{margin
     </div>
     <div class="counter meta"><span id="counter">1 из 6</span><span class="pr"><i id="stripP"></i></span><span class="hint">Потяните, чтобы листать</span></div>
   </div>
-</section>
+</section> -->
 
 <section class="light" id="plan">
   <div class="head"><h2 class="d2 sp">Тринадцать залов <span class="in1">частных собраний</span></h2><p class="small rv t2">От входной группы через аванзал и анфиладу — к залам коллекции. Маршрут события согласуем под ваших гостей.</p></div>
@@ -555,24 +555,24 @@ footer{min-height:100svh;display:flex;flex-direction:column}footer .legal{margin
   <div class="marquee rv" aria-label="Клиенты"><div class="mq" id="mq">
     <span><img src="img/l_vtb.png" alt="ВТБ"></span><span><img src="img/l_psb.png" alt="ПСБ"></span><span><img class="tall" src="img/l_lv.png" alt="Louis Vuitton"></span><span><img class="tall" src="img/l_bmw.png" alt="BMW"></span><span><img src="img/l_mercury.png" alt="Mercury"></span><span><img src="img/l_alfa.png" alt="Альфа-Банк"></span>
   </div></div>
-  <div class="cases">
+  <!-- скрыто 24.12: <div class="cases">
     <a class="case lnk rv" href="/sad-serdtsa"><div class="m rm fr"><div class="ph px"><img src="img/opera-bride.jpg" alt="" style="object-position:50% 40%"></div></div><span class="meta">Премьера</span><h3>«Сад сердца»</h3><p>Иммерсивная опера в залах галереи.</p></a>
     <article class="case rv t1"><div class="m rm fr"><div class="ph px"><img src="img/f2.jpg" alt=""></div></div><span class="meta">Клубная встреча</span><h3>«РК Лаборатория здоровья»</h3><p>Закрытая встреча клуба в залах коллекции.</p></article>
     <article class="case rv t2"><div class="m rm fr"><div class="ph px"><img src="img/c5.jpg" alt="" style="object-position:45% 50%"></div></div><span class="meta">Private Banking</span><h3>Клиенты Уралсиб</h3><p>Выставка-перформанс и концерт для голограммы с оркестром.</p></article>
-  </div>
+  </div> -->
 </section>
 
 <section class="light" id="ways">
   <div class="head"><h2 class="d2 sp" data-m="corp">Каким может быть <span class="in1">ваше событие</span></h2><h2 class="d2 sp" data-m="agency">Как мы работаем <span class="in1">с агентствами</span></h2>
   <p class="small rv t2">Стоимость каждого события рассчитывается индивидуально — после разговора о&nbsp;гостях, дате и&nbsp;программе.</p></div>
   <div class="ways two" data-m="corp">
-    <article class="way rv"><div class="wi rm fr"><div class="ph px"><img src="img/c3.jpg" alt=""></div></div><span class="meta">Наша программа</span><h3>Событие с&nbsp;нашей программой</h3><p>Опера, концерт или ужин INSPIRO, выбранные под ваш повод и&nbsp;ваших гостей.</p></article>
-    <article class="way rv t1"><div class="wi rm fr"><div class="ph px"><img src="img/a5.jpg" alt=""></div></div><span class="meta">Галерея целиком</span><h3>Событие, созданное для&nbsp;вас</h3><p>Галерея закрывается целиком: в&nbsp;залах только ваши гости. Программу, кухню и&nbsp;сопровождение мы собираем под ваш замысел.</p></article>
+    <article class="way rv"><div class="wi rm fr"><div class="ph px"><img src="img/way-audience.jpg" alt=""></div></div><span class="meta">Наша программа</span><h3>Событие с&nbsp;нашей программой</h3><p>Опера, концерт или ужин INSPIRO, выбранные под ваш повод и&nbsp;ваших гостей.</p></article>
+    <article class="way rv t1"><div class="wi rm fr"><div class="ph px"><img src="img/way-dinner.jpg" alt=""></div></div><span class="meta">Галерея целиком</span><h3>Событие, созданное для&nbsp;вас</h3><p>Галерея закрывается целиком: в&nbsp;залах только ваши гости. Программу, кухню и&nbsp;сопровождение мы собираем под ваш замысел.</p></article>
   </div>
   <div class="ways three" data-m="agency">
     <article class="way rv"><div class="wi rm fr"><div class="ph px"><img src="img/a8.jpg" alt=""></div></div><span class="meta">Ваш сценарий</span><h3>Площадка для&nbsp;вашей команды</h3><p>Вы приходите с&nbsp;идеей и&nbsp;подрядчиками. Сценарий, монтаж и&nbsp;ТЗ согласуем заранее.</p></article>
     <article class="way rv t1"><div class="wi rm fr"><div class="ph px"><img src="img/f6.jpg" alt=""></div></div><span class="meta">Вместе</span><h3>Сценарий, который пишем вместе</h3><p>Ваша идея, наши искусствоведы, музыканты, голография и&nbsp;кухня INSPIRO.</p></article>
-    <article class="way rv t2"><div class="wi rm fr"><div class="ph px"><img src="img/c3.jpg" alt=""></div></div><span class="meta">Наша программа</span><h3>Готовое событие для&nbsp;клиента</h3><p>Одна из&nbsp;наших программ, адаптированная под повод вашего клиента.</p></article>
+    <article class="way rv t2"><div class="wi rm fr"><div class="ph px"><img src="img/way-audience.jpg" alt=""></div></div><span class="meta">Наша программа</span><h3>Готовое событие для&nbsp;клиента</h3><p>Одна из&nbsp;наших программ, адаптированная под повод вашего клиента.</p></article>
   </div>
 </section>
 
@@ -721,10 +721,10 @@ function parFx(){if(calm)return;var vh=innerHeight,act=pxs.filter(function(p){re
  act.forEach(function(p,i){var r=rs[i],c=(r.top+r.height/2-vh/2)/vh;p.img.style.transform='translate3d(0,'+(c*-6).toFixed(2)+'%,0) scale(1.14)'})}
 
 /* галерея */
-var strip=D.getElementById('strip'),counter=D.getElementById('counter'),stripP=D.getElementById('stripP'),manual=false,off=0,drag=false,sx=0,sl=0,tt;
+var strip=D.getElementById('strip')||D.createElement('div'),counter=D.getElementById('counter')||D.createElement('span'),stripP=D.getElementById('stripP')||D.createElement('i'),manual=false,off=0,drag=false,sx=0,sl=0,tt;
 function maxS(){return strip.scrollWidth-strip.clientWidth}
 function target(){var r=strip.getBoundingClientRect();return clamp((innerHeight*.95-r.top)/1200,0,1)*maxS()}
-var stripOn=false;new IntersectionObserver(function(es){stripOn=es[0].isIntersecting},{rootMargin:'100px 0px'}).observe(D.getElementById('strip'));
+var stripOn=false;new IntersectionObserver(function(es){stripOn=es[0].isIntersecting},{rootMargin:'100px 0px'}).observe(strip);
 function sync(){return;if(!stripOn||manual||drag||calm)return;strip.scrollLeft=clamp(target()+off,0,maxS())}
 function rel(){off=strip.scrollLeft-target();manual=false}
 strip.addEventListener('touchstart',function(){manual=true;clearTimeout(tt)},{passive:true});
