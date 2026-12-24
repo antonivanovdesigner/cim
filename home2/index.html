@@ -294,6 +294,16 @@ html.curon .stc{cursor:none}
 @media (max-width:820px){.stc.c-op picture img{object-position:50% 40%!important}.stc.c-holo .ph>img{object-position:56% 50%!important}.stc.c-ny .ph>img{object-position:66% 50%!important}}
 #allrecords.t-records{overflow:visible!important}
 html .cimh{--ink:#000;--ink2:#000}html.ongrey .cimh.is-solid .cimh-bar{background:rgba(20,17,16,.92)}html.keepmenu .cimh.is-hidden .cimh-bar{transform:none}html .cimh.is-solid .cimh-bar{background:rgba(0,0,0,.82)}html .cimh-cover{background:#000}html .cimh-sticky{background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.9))}
+/* компьютер: одно фото на всю ширину, уходит в фон сверху и снизу, текст лежит на нём */
+@media (min-width:821px){
+ .ab{padding-top:0;padding-bottom:0;background:#000}
+ .ab-g{display:block;position:relative;height:auto;min-height:0}
+ .ab-one{display:block;position:relative;margin:0 calc(-1 * var(--pad));height:min(66.67vw,max(640px,100svh));background:#141110}
+ .ab-one img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ .ab-one::after{content:"";position:absolute;inset:-1px 0;background:linear-gradient(#000 0,rgba(0,0,0,0) 24%,rgba(20,17,16,0) 58%,rgba(20,17,16,.6) 80%,#141110 100%),linear-gradient(to right,rgba(0,0,0,.82),rgba(0,0,0,.55) 30%,rgba(0,0,0,0) 58%)}
+ .ab-tx{position:absolute;z-index:1;left:0;bottom:clamp(56px,9svh,112px);width:min(640px,48%);padding:0;text-shadow:0 1px 2px rgba(0,0,0,.6),0 2px 18px rgba(0,0,0,.6)}
+ .ab-tx .sub{color:var(--cream)}
+}
 </style><script src="../header/cim-header.js" defer></script>
 </head>
 <body>
@@ -314,11 +324,6 @@ html .cimh{--ink:#000;--ink2:#000}html.ongrey .cimh.is-solid .cimh-bar{backgroun
     <div class="ab-tx">
       <p class="lead rv">Центр Искусств Москва&nbsp;— это экосистема проектов, где каждый причастный получает комплекс достоинств</p>
       <p class="sub rv t1">от исключительной возможности в&nbsp;мире искусств и&nbsp;персонального чувственного опыта до&nbsp;совместного созидательного союза и&nbsp;соучастия.</p>
-      <figure class="ab-sm rm"><div class="ph px"><img src="img/about-left.jpg" alt="Зал частной коллекции" loading="lazy"></div></figure>
-    </div>
-    <figure class="ab-tall rm"><div class="ph px"><img src="img/angel.jpg" alt="Инсталляция в центральном коридоре галереи" loading="lazy"></div></figure>
-    <div class="ab-r">
-      <figure class="rm"><div class="ph px"><img src="img/about-right.jpg" alt="Зал частной коллекции" loading="lazy"></div></figure>
     </div>
   </div>
 </section>
