@@ -35,9 +35,12 @@ $$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('sect
   v.src=p.getAttribute('data-video');p.appendChild(v)}
  /* карточки программ на компьютере: в покое кадр, видео играет при наведении (и при фокусе с клавиатуры); на телефоне играет само */
  var card=p.closest('.rc');
- if(card&&matchMedia('(hover:hover) and (pointer:fine)').matches){var over=false;
-  function on(){over=true;if(!v){make();v.autoplay=false;v.addEventListener('playing',function(){if(!over){v.pause();p.classList.remove('live')}})}else if(!v.paused||v.readyState>2)p.classList.add('live');v.play().catch(function(){})}
-  function off(){over=false;p.classList.remove('live');if(v)v.pause()}
+ if(card&&matchMedia('(hover:hover) and (pointer:fine)').matches){var over=false,rt=0;
+  /* видео готовим заранее: при наведении оно стартует сразу с первого кадра, того же, что на обложке */
+  function prep(){if(v)return;make();v.autoplay=false;v.addEventListener('playing',function(){if(!over){v.pause();p.classList.remove('live')}})}
+  function on(){over=true;clearTimeout(rt);prep();v.play().catch(function(){})}
+  function off(){over=false;p.classList.remove('live');if(!v)return;v.pause();rt=setTimeout(function(){v.currentTime=0},400)}
+  var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){prep();near.disconnect()}})},{rootMargin:'600px 0px'});near.observe(card.closest('.rail')||sec);
   card.addEventListener('pointerenter',on);card.addEventListener('pointerleave',off);
   card.addEventListener('focus',function(){if(card.matches(':focus-visible'))on()});card.addEventListener('blur',off);
   return}

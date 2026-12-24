@@ -365,7 +365,8 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 .rail .hl-track>.rc,.rail .hl-track>.nc{position:relative;flex:none;width:clamp(300px,31vw,500px);aspect-ratio:4/5;overflow:hidden;background:#2a2321;scroll-snap-align:start}
 .rc .im,.rc .im .ph{position:absolute;inset:0}
 .rc .im::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(12,9,8,.88) 0,rgba(12,9,8,.35) 50%,rgba(12,9,8,.08) 100%);transition:opacity .6s var(--ease)}
-.rc .im .ph>img,.rc .im .ph>video{transition:transform 1.8s var(--ease)}
+.rc .im .ph>img{transition:transform 1.8s var(--ease)}
+.rc .im .ph>video{transition:opacity .35s linear,transform 1.8s var(--ease)}
 .rc:hover .im .ph>img,.rc:hover .im .ph>video{transform:scale(1.05)}
 .rc .cap{position:absolute;z-index:2;left:clamp(18px,1.6vw,28px);right:clamp(18px,1.6vw,28px);bottom:clamp(18px,1.6vw,28px);display:block;text-shadow:0 1px 2px rgba(0,0,0,.4),0 2px 20px rgba(0,0,0,.5)}
 .rc .ttl{display:block}
