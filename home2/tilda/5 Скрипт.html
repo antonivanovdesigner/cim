@@ -30,17 +30,31 @@ $$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('sect
  if(sec.id==='hero')make();
  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v)make();v.play().catch(function(){})}else if(v)v.pause()})},{rootMargin:'600px 0px'}).observe(sec)});
 
-/* афиша: обычная лента — листается пальцем, колесом/тачпадом или перетаскиванием; карточки выезжают справа при появлении */
-var af=D.getElementById('concerts'),tr=D.getElementById('afTrack'),bar=D.getElementById('afBar');
-new IntersectionObserver(function(es,o){if(es[0].isIntersecting){af.classList.add('in');o.disconnect()}},{threshold:.25}).observe(af);
-function afBarFx(){var m=tr.scrollWidth-tr.clientWidth,w=tr.clientWidth/tr.scrollWidth;bar.style.width=(w*100).toFixed(1)+'%';bar.style.transform='translateX('+(m>0?(tr.scrollLeft/m)*(1/w-1)*100:0).toFixed(1)+'%)'}
-tr.addEventListener('scroll',afBarFx,{passive:true});addEventListener('resize',afBarFx);afBarFx();
-(function(){var down=false,sx=0,sl=0,moved=false;
- tr.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=tr.scrollLeft});
- addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4&&!moved){moved=true;tr.classList.add('drag')}if(moved)tr.scrollLeft=sl-dx});
- addEventListener('pointerup',function(){if(!down)return;down=false;setTimeout(function(){tr.classList.remove('drag')},0)});
- tr.addEventListener('dragstart',function(e){e.preventDefault()});
-})();
+/* карточки мероприятий: видео играют сами, пока блок на экране */
+(function(){if(calm)return;
+ $$('.ph[data-hv]').forEach(function(p){var v=null,src=p.getAttribute('data-hv');
+  function play(){if(!v){v=D.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='auto';
+    v.addEventListener('playing',function(){v.classList.add('on')});v.addEventListener('error',function(){if(v.src.indexOf('/720p')>0){v.src=src.replace('/720p','/480p');v.play().catch(function(){})}});v.src=src;p.appendChild(v)}
+   v.play().catch(function(){})}
+  new IntersectionObserver(function(es){es[es.length-1].isIntersecting?play():v&&v.pause()},{rootMargin:'120px 0px'}).observe(p.closest('a'))})})();
+
+/* карточки мероприятий на компьютере: считаем позиции один раз, дальше двигает видеокарта */
+(function(){var t=D.querySelector('.ev-track');if(!t)return;var cs=[].slice.call(t.children),n=cs.length,on=-1,K=2.5;
+ function put(){if(innerWidth<1101){t.classList.remove('abs','go');return}
+  t.classList.add('abs');var c0=cs[0].querySelector('.cap'),g=parseFloat(getComputedStyle(t).columnGap)||14,W=t.clientWidth-g*(n-1),u=W/(on<0?n:n-1+K),min=W/(n-1+K),wm=min*K,x=0;
+  var pad=c0.offsetLeft;t.style.setProperty('--fs',Math.min(32,(W/n-2*pad)/9.3).toFixed(1)+'px');t.classList.toggle('act',on>=0);
+  cs.forEach(function(c,i){var w=i===on?u*K:u;c.classList.toggle('big',i===on);c.style.setProperty('--x',Math.round(x)+'px');c.style.setProperty('--wm',Math.ceil(wm)+'px');
+   c.style.setProperty('--mid',Math.round((w-wm)/2)+'px');c.style.setProperty('--cw',(W/n-2*pad).toFixed(1)+'px');c.style.zIndex=i+1;x+=w+g})}
+ function set(i){if(i===on)return;on=i;put()}
+ cs.forEach(function(c,i){c.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')set(i)});c.addEventListener('focus',function(){set(i)})});
+ t.addEventListener('pointerleave',function(){set(-1)});t.addEventListener('focusout',function(){set(-1)});
+ addEventListener('resize',function(){t.classList.remove('go');put();requestAnimationFrame(function(){if(!calm)t.classList.add('go')})});
+ put();requestAnimationFrame(function(){requestAnimationFrame(function(){if(!calm&&t.classList.contains('abs'))t.classList.add('go')})})})();
+
+/* клик мышью не оставляет фокус на карточке, при возврате «назад» он тоже снимается */
+var CARDS='a.af-card,a.stc,a.bc';
+D.addEventListener('mousedown',function(e){if(e.target.closest&&e.target.closest(CARDS))e.preventDefault()});
+addEventListener('pageshow',function(){var a=D.activeElement;if(a&&a.matches&&a.matches(CARDS))a.blur()});
 
 /* параллакс */
 var pxs=$$('.px').map(function(p){return {el:p,img:p.querySelector('img'),z:parseFloat(getComputedStyle(p).getPropertyValue('--z'))||1.12,on:false}});
@@ -52,11 +66,18 @@ function parFx(){if(calm)return;var vh=innerHeight;pxs.forEach(function(p){if(!p
 var cards=$$('.stc').map(function(el){return {el:el,ct:el.querySelector('.ct'),bar:el.querySelector('.bar i'),sh:el.querySelector('.shade'),v:''}});
 function stackFx(){if(calm||!cards.length)return;var vh=innerHeight,rs=cards.map(function(c){return c.el.getBoundingClientRect()});
  if(rs[0].top>vh+100||rs[rs.length-1].bottom<-100)return;
- cards.forEach(function(c,i){var e=clamp(1-rs[i].top/(vh*.85),0,1);e=1-Math.pow(1-e,3);
+ cards.forEach(function(c,i){var st=parseFloat(c.el.dataset.st)||0,e=clamp((vh*.85-rs[i].top)/(vh*.85-st),0,1);e=1-Math.pow(1-e,3);
   var k=i<cards.length-1?clamp((rs[i].height-(rs[i+1].top-rs[i].top))/rs[i].height,0,1):0;
   var v=e.toFixed(2)+' '+k.toFixed(2);if(v===c.v)return;c.v=v;
   c.ct.style.opacity=clamp(e*1.6-.6-k,0,1).toFixed(2);c.ct.style.transform='translate3d(0,'+Math.round((1-e)*60)+'px,0)';
   c.bar.style.transform='scaleX('+e.toFixed(2)+')';c.sh.style.opacity=(k*.8).toFixed(2)})}
+function stackTop(){cards.forEach(function(c){c.el.dataset.st=parseFloat(getComputedStyle(c.el).top)||0;c.v=''})}
+stackTop();addEventListener('resize',function(){stackTop();onScroll()});
+/* шапка на сером фоне тоже серая */
+var evSec=D.getElementById('events');
+var csSec=D.getElementById('concerts');
+/* пока заголовок концертов закреплён, меню остаётся на месте над ним */
+function greyFx(){var c=D.documentElement.classList;if(evSec)c.toggle('ongrey',evSec.getBoundingClientRect().top<=64);if(csSec){var r=csSec.getBoundingClientRect();c.toggle('keepmenu',r.top<=90&&r.bottom>innerHeight)}}
 /* кружок «Смотреть» рядом с курсором: без пересчёта страницы на каждое движение */
 var cur=D.getElementById('cur');
 if(cur&&matchMedia('(hover:hover) and (pointer:fine)').matches){var mx=0,my=0,curTk=false;
@@ -150,7 +171,7 @@ function Fluid(canvas,host,o){
 
 
 var tk=false;
-function onScroll(){if(tk)return;tk=true;requestAnimationFrame(function(){parFx();stackFx();swapFx();dimFx();tk=false})}
+function onScroll(){if(tk)return;tk=true;requestAnimationFrame(function(){parFx();stackFx();swapFx();dimFx();greyFx();tk=false})}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
 /* строка о закрытии по ширине кнопок */
