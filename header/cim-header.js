@@ -370,6 +370,14 @@
     s.textContent = [
       ':where(.more){position:relative;display:inline-block;padding-bottom:5px;font-size:13px;text-decoration:none}',
       ':where(.more)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;opacity:.5;transform-origin:0 50%;transition:transform .8s cubic-bezier(.76,0,.24,1)}',
+      ':where(.tnav){display:flex;align-items:center;gap:10px}',
+      ':where(.tnav .bar){position:relative;flex:none;width:96px;height:1px;margin:0 10px 0 0;background:var(--line,rgba(243,237,228,.12))}',
+      ':where(.bar i){position:absolute;left:0;top:0;height:1px;width:20%;background:var(--c2,rgba(243,237,228,.72))}',
+      ':where(.tb){display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid rgba(243,237,228,.3);background:none;color:var(--cream,#f3ede4);cursor:pointer;transition:background .5s cubic-bezier(.22,1,.36,1),color .5s cubic-bezier(.22,1,.36,1),border-color .5s,opacity .4s}',
+      ':where(.tb.nx svg){transform:scaleX(-1)}',
+      ':where(.tb:disabled){opacity:.3;cursor:default}',
+      '@media (hover:hover){:where(.tb:hover:not(:disabled)){background:var(--cream,#f3ede4);color:var(--ink,#1f1917);border-color:var(--cream,#f3ede4)}}',
+      '@media (max-width:820px){:where(.tnav){width:auto;margin:16px var(--pad,20px) 0}:where(.tnav .bar){flex:1;width:auto}}',
       '@media (hover:hover){:where(.more:hover,a:hover .more,button:hover .more,.pc:hover .more,.xc:hover .more,.bc:hover .more,.stc:hover .more,.af-card:hover .more,.card:hover .more,[data-card]:hover .more)::after{transform:scaleX(.4)}}'
     ].join('\n');
     (document.head || document.documentElement).appendChild(s);
