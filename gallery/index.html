@@ -839,6 +839,14 @@ $$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('sect
   if(b)v.addEventListener('timeupdate',function(){if(v.currentTime>=b||v.ended){v.currentTime=a;v.play().catch(function(){})}});
   v.addEventListener('ended',function(){v.currentTime=a;v.play().catch(function(){})});
   v.src=p.getAttribute('data-video');p.appendChild(v)}
+ /* карточки программ на компьютере: в покое кадр, видео играет при наведении (и при фокусе с клавиатуры); на телефоне играет само */
+ var card=p.closest('.rc');
+ if(card&&matchMedia('(hover:hover) and (pointer:fine)').matches){var over=false;
+  function on(){over=true;if(!v){make();v.autoplay=false;v.addEventListener('playing',function(){if(!over){v.pause();p.classList.remove('live')}})}else if(!v.paused||v.readyState>2)p.classList.add('live');v.play().catch(function(){})}
+  function off(){over=false;p.classList.remove('live');if(v)v.pause()}
+  card.addEventListener('pointerenter',on);card.addEventListener('pointerleave',off);
+  card.addEventListener('focus',function(){if(card.matches(':focus-visible'))on()});card.addEventListener('blur',off);
+  return}
  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){if(!v)make();v.play().catch(function(){})}else if(v)v.pause()})},{rootMargin:'200px 0px'}).observe(p.closest('.im,figure,.vid-m')||sec)});
 
 /* фильтр карточек: плавная смена */
