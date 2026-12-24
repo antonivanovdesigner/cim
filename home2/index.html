@@ -285,7 +285,7 @@ html.curon .stc{cursor:none}
 @media (max-width:820px){.cs .stc::before{background:linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,.56) 34%,rgba(0,0,0,.56) 68%,rgba(0,0,0,.18))}}
 @media (max-width:820px){.stc.c-op picture img{object-position:50% 40%!important}.stc.c-holo .ph>img{object-position:56% 50%!important}.stc.c-ny .ph>img{object-position:66% 50%!important}}
 #allrecords.t-records{overflow:visible!important}
-html .cimh{--ink:#000;--ink2:#000}html.ongrey .cimh.is-solid .cimh-bar{background:rgba(20,17,16,.92)}html .cimh.is-solid .cimh-bar{background:rgba(0,0,0,.82)}html .cimh-cover{background:#000}html .cimh-sticky{background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.9))}
+html .cimh{--ink:#000;--ink2:#000}html.ongrey .cimh.is-solid .cimh-bar{background:rgba(20,17,16,.92)}html.keepmenu .cimh.is-hidden .cimh-bar{transform:none}html .cimh.is-solid .cimh-bar{background:rgba(0,0,0,.82)}html .cimh-cover{background:#000}html .cimh-sticky{background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.9))}
 </style><script src="../header/cim-header.js" defer></script>
 </head>
 <body>
@@ -439,7 +439,9 @@ function stackTop(){cards.forEach(function(c){c.el.dataset.st=parseFloat(getComp
 stackTop();addEventListener('resize',function(){stackTop();onScroll()});
 /* шапка на сером фоне тоже серая */
 var evSec=D.getElementById('events');
-function greyFx(){if(evSec)D.documentElement.classList.toggle('ongrey',evSec.getBoundingClientRect().top<=64)}
+var csSec=D.getElementById('concerts');
+/* пока заголовок концертов закреплён, меню остаётся на месте над ним */
+function greyFx(){var c=D.documentElement.classList;if(evSec)c.toggle('ongrey',evSec.getBoundingClientRect().top<=64);if(csSec){var r=csSec.getBoundingClientRect();c.toggle('keepmenu',r.top<=90&&r.bottom>innerHeight)}}
 /* кружок «Смотреть» рядом с курсором: без пересчёта страницы на каждое движение */
 var cur=D.getElementById('cur');
 if(cur&&matchMedia('(hover:hover) and (pointer:fine)').matches){var mx=0,my=0,curTk=false;
