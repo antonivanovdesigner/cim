@@ -433,7 +433,8 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 .rc .im,.rc .im .ph{position:absolute;inset:0}
 .rc .im::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(12,9,8,.88) 0,rgba(12,9,8,.35) 50%,rgba(12,9,8,.08) 100%);transition:opacity .6s var(--ease)}
 .rc .im .ph>img{transition:transform 1.8s var(--ease)}
-.rc .im .ph>video{transition:opacity .35s linear,transform 1.8s var(--ease)}
+/* без затухания: видео и обложка - один и тот же кадр, смешивать их нельзя (двоится) */
+.rc .im .ph>video{transition:transform 1.8s var(--ease)}
 .rc:hover .im .ph>img,.rc:hover .im .ph>video{transform:scale(1.05)}
 .rc .cap{position:absolute;z-index:2;left:clamp(18px,1.6vw,28px);right:clamp(18px,1.6vw,28px);bottom:clamp(18px,1.6vw,28px);display:block;text-shadow:0 1px 2px rgba(0,0,0,.4),0 2px 20px rgba(0,0,0,.5)}
 .rc .ttl{display:block}
@@ -891,11 +892,11 @@ $$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('sect
   v.src=p.getAttribute('data-video');p.appendChild(v)}
  /* карточки программ на компьютере: в покое кадр, видео играет при наведении (и при фокусе с клавиатуры); на телефоне играет само */
  var card=p.closest('.rc');
- if(card&&matchMedia('(hover:hover) and (pointer:fine)').matches){var over=false,rt=0;
-  /* видео готовим заранее: при наведении оно стартует сразу с первого кадра, того же, что на обложке */
-  function prep(){if(v)return;make();v.autoplay=false;v.addEventListener('playing',function(){if(!over){v.pause();p.classList.remove('live')}})}
-  function on(){over=true;clearTimeout(rt);prep();v.play().catch(function(){})}
-  function off(){over=false;p.classList.remove('live');if(!v)return;v.pause();rt=setTimeout(function(){v.currentTime=0},400)}
+ if(card&&matchMedia('(hover:hover) and (pointer:fine)').matches){var over=false;
+  /* видео готовим заранее и сразу кладём первым кадром поверх обложки: при наведении оно просто начинает играть, при уходе замирает */
+  function prep(){if(v)return;make();v.autoplay=false;v.addEventListener('loadeddata',function(){p.classList.add('live')});v.addEventListener('playing',function(){if(!over)v.pause()})}
+  function on(){over=true;prep();v.play().catch(function(){})}
+  function off(){over=false;if(v)v.pause()}
   var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){prep();near.disconnect()}})},{rootMargin:'600px 0px'});near.observe(card.closest('.rail')||sec);
   card.addEventListener('pointerenter',on);card.addEventListener('pointerleave',off);
   card.addEventListener('focus',function(){if(card.matches(':focus-visible'))on()});card.addEventListener('blur',off);
