@@ -91,7 +91,7 @@ section{position:relative;padding:var(--sec) var(--pad)}
 .ab-tall{position:relative;overflow:hidden}
 .ab-r{display:flex;flex-direction:column;gap:var(--gap)}
 .ab-r figure{position:relative;flex:1;overflow:hidden}
-.ab-swap-wrap{display:none}
+.ab-swap-wrap{display:none}.ab-one{display:none}
 .ab-swap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.07);transition:opacity 1.1s var(--ease),transform 1.8s var(--ease)}
 .ab-swap img.on{opacity:1;transform:none}
 .tags{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px}
@@ -174,10 +174,15 @@ a.af-card:focus-visible,a.stc:focus-visible,a.bc:focus-visible{outline-offset:-4
  .af-track{scroll-snap-type:x mandatory;cursor:auto}
  .af-card{width:72vw}
  .ab-g{grid-template-columns:1fr;height:auto;min-height:0;gap:12px}.ab-tx,.ab-r{display:contents}
- .ab-tx .sub{margin-bottom:24px}.ab-tx .lead{margin-bottom:6px}
- .ab-tall{display:block;order:1;aspect-ratio:4/5}
- .ab-r figure{display:block;order:2;flex:none;min-height:0;aspect-ratio:1/1}
- .ab-sm{display:block;order:3;flex:none;min-height:0;margin:0;aspect-ratio:3/2}
+ .ab-tx .lead{margin-bottom:6px}
+ /* на телефоне одно фото, мягко уходящее в фон: блок проходной, не задерживает */
+ .ab{padding-top:0;padding-bottom:32px;background:linear-gradient(#000 62%,#141110)}
+ .ab-tall,.ab-r figure,.ab-sm{display:none}
+ .ab-one{display:block;position:relative;aspect-ratio:1/1;margin:0 calc(-1 * var(--pad)) -64px;background:#141110}
+ .ab-one img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ .ab-one::after{content:"";position:absolute;inset:-1px 0;background:linear-gradient(#000 0,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 56%,rgba(0,0,0,.72) 80%,#000 100%)}
+ .ab-tx .lead,.ab-tx .sub{position:relative;z-index:1}
+ .ab-tx .sub{margin-bottom:0}
  .ev2 h2{max-width:none;font-size:29px;line-height:1.04}
  .bn-h{margin-bottom:32px}.bn-g{display:flex;flex-direction:column;gap:44px;height:auto;min-height:0}
  .bc,.bc.s{display:block;grid-column:auto;grid-row:auto;aspect-ratio:auto;background:none;overflow:visible}
@@ -305,6 +310,7 @@ html .cimh{--ink:#000;--ink2:#000}html.ongrey .cimh.is-solid .cimh-bar{backgroun
 
 <section class="ab" id="about">
   <div class="ab-g">
+    <figure class="ab-one"><img src="img/space.jpg" alt="Зал галереи с портретом, иконами и роялем" loading="lazy"></figure>
     <div class="ab-tx">
       <p class="lead rv">Центр Искусств Москва&nbsp;— это экосистема проектов, где каждый причастный получает комплекс достоинств</p>
       <p class="sub rv t1">от исключительной возможности в&nbsp;мире искусств и&nbsp;персонального чувственного опыта до&nbsp;совместного созидательного союза и&nbsp;соучастия.</p>
