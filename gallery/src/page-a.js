@@ -98,7 +98,7 @@ track(D.getElementById('hlTrack'),D.getElementById('hlBar'));
 
 track(D.getElementById('stripTrack'),D.getElementById('stripBar'));
 
-track(D.getElementById('pgG'),D.getElementById('pgBar'));track(D.getElementById('ncG'),D.getElementById('ncBar'));
+track(D.getElementById('pgG'),D.getElementById('pgBar'));
 
 /* схема */
 (function(){var halls=$$('.plan-map [data-n]'),bs=$$('.plan-list button'),t=D.getElementById('planTitle'),dsc=D.getElementById('planDesc');
