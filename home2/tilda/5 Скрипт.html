@@ -68,10 +68,10 @@ function stackFx(){if(calm||!cards.length)return;var vh=innerHeight,rs=cards.map
  if(rs[0].top>vh+100||rs[rs.length-1].bottom<-100)return;
  cards.forEach(function(c,i){var st=parseFloat(c.el.dataset.st)||0,e=clamp((vh*.85-rs[i].top)/(vh*.85-st),0,1);e=1-Math.pow(1-e,3);
   var k=i<cards.length-1?clamp((rs[i].height-(rs[i+1].top-rs[i].top))/rs[i].height,0,1):0;
-  var v=e.toFixed(2)+' '+k.toFixed(2);if(v===c.v)return;c.v=v;
+  var v=e.toFixed(2)+' '+k.toFixed(3);if(v===c.v)return;c.v=v;
   c.ct.style.opacity=clamp(e*1.6-.6-k,0,1).toFixed(2);c.ct.style.transform='translate3d(0,'+Math.round((1-e)*60)+'px,0)';
-  c.bar.style.transform='scaleX('+e.toFixed(2)+')';c.sh.style.opacity=(k*.8).toFixed(2)})}
-function stackTop(){cards.forEach(function(c){c.el.dataset.st=parseFloat(getComputedStyle(c.el).top)||0;c.v=''})}
+  c.bar.style.transform='scaleX('+clamp(k/(1-(parseFloat(c.el.dataset.bt)||0)/rs[i].height),0,1).toFixed(3)+')';c.sh.style.opacity=(k*.8).toFixed(2)})}
+function stackTop(){cards.forEach(function(c){c.el.dataset.st=parseFloat(getComputedStyle(c.el).top)||0;c.el.dataset.bt=c.el.querySelector('.bar').offsetTop;c.v=''})}
 stackTop();addEventListener('resize',function(){stackTop();onScroll()});
 /* шапка на сером фоне тоже серая */
 var evSec=D.getElementById('events');
