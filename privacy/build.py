@@ -28,7 +28,7 @@ footer = '\n'.join(H[f1:f2 + 1])
 footer = must(footer, '<a href="#concerts">Концерты</a>', '<a href="/events">События</a>')
 footer = re.sub(r'<a href="#">[^<]*</a>', '', footer)
 footer = must(footer, '<span>2009 – 2026 © Центр Искусств Москва · Волхонка, 15</span>', '<span>2009 – 2026 © Центр Искусств Москва, Волхонка, 15</span>')
-assert '<a href="/privacy">Политика обработки персональных данных</a>' in footer
+assert '<span style="display:flex;gap:6px 28px;flex-wrap:wrap"><a href="/privacy">Политика обработки персональных данных</a><a href="/tickets-rules">Правила покупки и возврата билетов</a></span>' in footer
 assert 'href="#"' not in footer
 g1 = idx('Жидкость в футере'); g2 = idx("getElementById('mark')", g1)
 while H[g2].strip() != '})();': g2 += 1
@@ -135,3 +135,24 @@ for f in (R / 'home2' / 'tilda').glob('[123] *.html'): shutil.copy(f, t / f.name
 (t / '4 Стили и разметка.html').write_text('<!-- Блок 4 из 5: стили и разметка страницы «Политика обработки персональных данных» /privacy (вставить в T123) -->\n<style>\n' + css + '\n</style>\n' + markup + '\n' + footer + '\n', encoding='utf-8')
 (t / '5 Скрипт.html').write_text('<!-- Блок 5 из 5: скрипт страницы и общая шапка ЦИМ (вставить в T123 последним) -->\n<script>\n' + js + '\n</script>\n<script>\n' + header_js + '\n</script>\n', encoding='utf-8')
 print('ok', len(page), len(sections), 'разделов')
+
+# ---- заглушка «Правила покупки и возврата билетов» (/tickets-rules): та же вёрстка, пока без документа ----
+RS = R / 'tickets-rules'; RS.mkdir(exist_ok=True)
+rmarkup = '''<main id="top" data-cim-page data-label="Правила билетов">
+<header class="pv-hero" id="hero">
+  <h1 class="h1 sp lines">Правила покупки и возврата билетов</h1>
+  <p class="sub rv t2">Документ готовится к публикации</p>
+</header>
+<div class="pv-wrap">
+  <article class="pv-doc">
+    <section class="ps"><div class="pb"><p class="pl" style="padding-left:0">Правила появятся на этой странице. По вопросам покупки и возврата билетов напишите нам на <a href="mailto:info@artcentre.moscow">info@artcentre.moscow</a> или позвоните по телефону <a href="tel:+74959899561">+7 (495) 989 95 61</a>.</p></div></section>
+  </article>
+</div>
+</main>'''
+rpage = page.replace('<title>Политика обработки персональных данных', '<title>Правила покупки и возврата билетов').replace(markup, rmarkup)
+(RS / 'index.html').write_text(rpage, encoding='utf-8')
+rt = RS / 'tilda'; rt.mkdir(exist_ok=True)
+for f in (R / 'home2' / 'tilda').glob('[123] *.html'): shutil.copy(f, rt / f.name)
+(rt / '4 Стили и разметка.html').write_text('<!-- Блок 4 из 5: стили и разметка страницы «Правила покупки и возврата билетов» /tickets-rules (вставить в T123) -->\n<style>\n' + css + '\n</style>\n' + rmarkup + '\n' + footer + '\n', encoding='utf-8')
+shutil.copy(t / '5 Скрипт.html', rt / '5 Скрипт.html')
+print('rules ok')

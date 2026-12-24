@@ -18,7 +18,7 @@ footer = L(279, 290)
 footer = must(footer, '<a href="#afisha">События</a>', '<a href="/gallery#programs">События</a>')
 footer = re.sub(r'<a href="#">[^<]*</a>', '', footer)
 footer = must(footer, '<span>2009 – 2026 © Центр Искусств Москва · Волхонка, 15</span>', '<span>2009 – 2026 © Центр Искусств Москва, Волхонка, 15</span>')
-footer = must(footer, '<a href="/privacy">Политика обработки персональных данных</a>', '<a href="/privacy">Политика обработки персональных данных</a>')
+footer = must(footer, '<span style="display:flex;gap:6px 28px;flex-wrap:wrap"><a href="/privacy">Политика обработки персональных данных</a><a href="/tickets-rules">Правила покупки и возврата билетов</a></span>', '<span style="display:flex;gap:6px 28px;flex-wrap:wrap"><a href="/privacy">Политика обработки персональных данных</a><a href="/tickets-rules">Правила покупки и возврата билетов</a></span>')
 footer = must(footer, '<span class="sr">Центр Искусств Москва</span>', '<span class="sr">Центр Искусств Москва, Нейролаборатория</span>')
 assert 'href="#"' not in footer
 # логотип в футере: две строки «НЕЙРО-» и «ЛАБОРАТОРИЯ» вместо «ЦЕНТР ИСКУССТВ МОСКВА»
