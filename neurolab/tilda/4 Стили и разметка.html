@@ -209,6 +209,7 @@ h3{font-weight:300;font-size:clamp(24px,1.9vw,32px);line-height:1.1;letter-spaci
 .fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:focus+label,.fld textarea:not(:placeholder-shown)+label{top:2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--c3);margin-top:4px}
 .consent input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--ac);flex:none}
+.consent a{color:var(--cream);text-decoration:underline;text-decoration-color:rgba(243,237,228,.35);text-underline-offset:3px}
 #reqForm .lk{margin-top:10px;justify-self:start;min-width:240px}
 .thanks{display:none}
 .done #reqForm{display:none}.done .thanks{display:block}
@@ -800,7 +801,7 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
           <div class="fld"><input id="f2" name="company" type="text" placeholder=" " autocomplete="organization"><label for="f2">Компания</label></div>
           <div class="fld"><input id="f3" name="contact" type="text" placeholder=" " autocomplete="tel"><label for="f3">Телефон или Telegram</label></div>
           <div class="fld"><textarea id="f5" name="idea" rows="2" placeholder=" "></textarea><label for="f5">Повод и&nbsp;дата, если уже известны</label></div>
-          <label class="consent"><input type="checkbox" name="consent">Я&nbsp;даю согласие на&nbsp;обработку персональных данных в&nbsp;соответствии с&nbsp;политикой конфиденциальности</label>
+          <label class="consent"><input type="checkbox" name="consent">Я&nbsp;даю согласие на&nbsp;обработку персональных данных в&nbsp;соответствии с&nbsp;<a href="/privacy" target="_blank" rel="noopener">политикой обработки персональных данных</a></label>
           <button class="btn fill" type="submit">Отправить запрос</button>
         </form>
         <div class="thanks"><p id="thx">Благодарим. Мы&nbsp;свяжемся с&nbsp;вами, чтобы обсудить вашу идею.</p></div>
@@ -997,5 +998,5 @@ html.rq-in .cimh-sticky{transform:translateY(100%)!important}
     <div><span class="meta">Проекты</span><a href="https://experience.inspiro.rest/" target="_blank" rel="noopener">Inspiro</a><a href="https://altaybiorezerv.ru/" target="_blank" rel="noopener">Алтайбиорезерв</a></div>
   </div>
   <div class="mark" id="mark"><canvas id="markC" aria-hidden="true"></canvas><span class="sr">Центр Искусств Москва, Нейролаборатория</span></div>
-  <div class="legal"><span>2009 – 2026 © Центр Искусств Москва, Волхонка, 15</span><span>Политика конфиденциальности</span><span>Пользовательское соглашение</span></div>
+  <div class="legal"><span>2009 – 2026 © Центр Искусств Москва, Волхонка, 15</span><a href="/privacy">Политика обработки персональных данных</a></div>
 </footer>

@@ -150,6 +150,7 @@ h3{font-weight:300;font-size:clamp(24px,1.9vw,32px);line-height:1.1;letter-spaci
 .fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:focus+label,.fld textarea:not(:placeholder-shown)+label{top:2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;line-height:1.5;color:var(--c3);margin-top:4px}
 .consent input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--ac);flex:none}
+.consent a{color:var(--cream);text-decoration:underline;text-decoration-color:rgba(243,237,228,.35);text-underline-offset:3px}
 #reqForm .lk{margin-top:10px;justify-self:start;min-width:240px}
 .thanks{display:none}
 .done #reqForm{display:none}.done .thanks{display:block}

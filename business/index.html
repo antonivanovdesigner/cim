@@ -322,6 +322,7 @@ form{display:grid;gap:22px}
 .fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:focus+label,.fld textarea:not(:placeholder-shown)+label{top:2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
 .consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--c3);margin-top:6px}
 .consent input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--cream);flex:none}
+.consent a{color:var(--cream);text-decoration:underline;text-decoration-color:rgba(243,237,228,.35);text-underline-offset:3px}
 form .lk{margin-top:16px;justify-self:start}
 .thanks{display:none}
 .done form{display:none}.done .thanks{display:block}
@@ -632,7 +633,7 @@ footer{min-height:100svh;display:flex;flex-direction:column}footer .legal{margin
           <div class="fld" data-m="agency"><input id="f2a" type="text" placeholder=" " autocomplete="organization"><label for="f2a">Агентство</label></div>
           <div class="fld"><input id="f3" type="text" placeholder=" " autocomplete="tel"><label for="f3">Телефон или Telegram</label></div>
           <div class="fld"><textarea id="f5" rows="2" placeholder=" "></textarea><label for="f5">Повод и&nbsp;дата, если уже известны</label></div>
-          <label class="consent"><input type="checkbox">Я&nbsp;даю согласие на&nbsp;обработку персональных данных в&nbsp;соответствии с&nbsp;политикой конфиденциальности</label>
+          <label class="consent"><input type="checkbox">Я&nbsp;даю согласие на&nbsp;обработку персональных данных в&nbsp;соответствии с&nbsp;<a href="/privacy" target="_blank" rel="noopener">политикой обработки персональных данных</a></label>
           <button class="lk" type="submit">Отправить запрос<i class="ar"></i></button>
         </form>
         <div class="thanks"><p id="thx">Благодарю. Я&nbsp;свяжусь с&nbsp;вами лично, чтобы подготовить просмотр под ваше событие.</p></div>
@@ -651,7 +652,7 @@ footer{min-height:100svh;display:flex;flex-direction:column}footer .legal{margin
     <div><span class="meta">Проекты</span><a href="#top">Inspiro</a><a href="#top">Kurator</a><a href="#top">ArtCentre Production</a></div>
   </div>
   <div class="mark" id="mark"><canvas id="markC" aria-hidden="true"></canvas><span class="sr">Центр Искусств Москва</span></div>
-  <div class="legal"><span>© Центр Искусств Москва, 2026</span><span>Политика конфиденциальности · Пользовательское соглашение</span></div>
+  <div class="legal"><span>© Центр Искусств Москва, 2026</span><a href="/privacy">Политика обработки персональных данных</a></div>
 </footer>
 <div class="cur" id="cur" aria-hidden="true"><i>Смотреть</i></div>
 <div class="sticky" id="sticky"><a class="lk" href="#form" style="width:100%">Частный просмотр<i class="ar"></i></a></div>

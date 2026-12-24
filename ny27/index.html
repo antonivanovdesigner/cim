@@ -322,6 +322,7 @@ html{scroll-behavior:smooth}
 #elka .fld input:focus+label,#elka .fld input:not(:placeholder-shown)+label,#elka .fld textarea:focus+label,#elka .fld textarea:not(:placeholder-shown)+label{top:2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:500}
 #elka .consent{display:flex;gap:12px;align-items:flex-start;font-size:13px;color:var(--c3);margin-top:6px}
 #elka .consent input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--cream);flex:none}
+#elka .consent a{color:var(--cream);text-decoration:underline;text-decoration-color:rgba(243,237,228,.35);text-underline-offset:3px}
 #elka form .lk{margin-top:16px;justify-self:start}
 #elka .thanks{display:none}
 #elka .done form{display:none}
@@ -867,7 +868,7 @@ html{scroll-behavior:auto}}
 <div class="fld"><input id="f1" type="text" placeholder=" " autocomplete="name"><label for="f1">Имя</label></div>
 <div class="fld"><input id="f2" type="text" placeholder=" " autocomplete="organization"><label for="f2">Компания</label></div>
 <div class="fld"><input id="f3" type="text" placeholder=" " autocomplete="tel"><label for="f3">Телефон или Telegram</label></div>
-<label class="consent"><input type="checkbox" id="fOk">Я&nbsp;даю согласие на&nbsp;обработку персональных данных в&nbsp;соответствии с&nbsp;политикой конфиденциальности</label>
+<label class="consent"><input type="checkbox" id="fOk">Я&nbsp;даю согласие на&nbsp;обработку персональных данных в&nbsp;соответствии с&nbsp;<a href="/privacy" target="_blank" rel="noopener">политикой обработки персональных данных</a></label>
 <p class="err" id="err" aria-live="polite"></p>
 <button class="lk" type="submit">Отправить<i class="ar"></i></button>
 </form>
@@ -887,7 +888,7 @@ html{scroll-behavior:auto}}
     <div><span class="meta">Партнёр</span><span>INSPIRO ArtCenter</span></div>
   </div>
   <div class="mark" id="mark"><canvas id="markC" aria-hidden="true"></canvas><span class="sr">Центр Искусств Москва — Новогодняя ёлка</span></div>
-  <div class="legal"><span>© Центр Искусств Москва, 2026</span><span>Политика конфиденциальности · Пользовательское соглашение</span></div>
+  <div class="legal"><span>© Центр Искусств Москва, 2026</span><a href="/privacy">Политика обработки персональных данных</a></div>
 </footer>
 <div class="sticky" id="sticky"><a class="lk" href="https://artcentremoscow.timepad.ru/event/4323138/" target="_blank" rel="noopener" style="width:100%">Купить билет<i class="ar"></i></a></div>
 </div>

@@ -28,7 +28,7 @@ footer = '\n'.join(H[f1:f2 + 1])
 footer = must(footer, '<a href="#concerts">Концерты</a>', '<a href="/events">События</a>')
 footer = re.sub(r'<a href="#">[^<]*</a>', '', footer)
 footer = must(footer, '<span>2009 – 2026 © Центр Искусств Москва · Волхонка, 15</span>', '<span>2009 – 2026 © Центр Искусств Москва, Волхонка, 15</span>')
-footer = must(footer, '<span>Политика конфиденциальности · Пользовательское соглашение</span>', '<a href="/privacy">Политика обработки персональных данных</a>')
+assert '<a href="/privacy">Политика обработки персональных данных</a>' in footer
 assert 'href="#"' not in footer
 g1 = idx('Жидкость в футере'); g2 = idx("getElementById('mark')", g1)
 while H[g2].strip() != '})();': g2 += 1
