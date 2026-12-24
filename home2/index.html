@@ -175,12 +175,12 @@ a.af-card:focus-visible,a.stc:focus-visible,a.bc:focus-visible{outline-offset:-4
  .af-card{width:72vw}
  .ab-g{grid-template-columns:1fr;height:auto;min-height:0;gap:12px}.ab-tx,.ab-r{display:contents}
  .ab-tx .lead{margin-bottom:6px}
- /* на телефоне одно фото, мягко уходящее в фон: блок проходной, не задерживает */
- .ab{padding-top:0;padding-bottom:32px;background:linear-gradient(#000 62%,#141110)}
+ /* на телефоне: отступ, текст, под ним одно фото, уходящее в фон. Блок проходной, не задерживает */
+ .ab{padding-top:88px;padding-bottom:0;background:#000}
  .ab-tall,.ab-r figure,.ab-sm{display:none}
- .ab-one{display:block;position:relative;aspect-ratio:1/1;margin:0 calc(-1 * var(--pad)) -64px;background:#141110}
+ .ab-one{display:block;order:9;position:relative;aspect-ratio:4/5;margin:-56px calc(-1 * var(--pad)) 0;background:#141110}
  .ab-one img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
- .ab-one::after{content:"";position:absolute;inset:-1px 0;background:linear-gradient(#000 0,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 56%,rgba(0,0,0,.72) 80%,#000 100%)}
+ .ab-one::after{content:"";position:absolute;inset:-1px 0;background:linear-gradient(#000 0,rgba(0,0,0,.72) 14%,rgba(0,0,0,0) 40%,rgba(20,17,16,0) 66%,rgba(20,17,16,.72) 86%,#141110 100%)}
  .ab-tx .lead,.ab-tx .sub{position:relative;z-index:1}
  .ab-tx .sub{margin-bottom:0}
  .ev2 h2{max-width:none;font-size:29px;line-height:1.04}
