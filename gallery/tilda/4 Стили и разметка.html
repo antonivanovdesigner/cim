@@ -63,7 +63,7 @@ button:focus-visible,a:focus-visible{outline:1px solid currentColor;outline-offs
 .sec-h .h2{max-width:20ch}
 .sec-h .sub{max-width:38ch}
 
-.js .rm.dn{clip-path:inset(0 0 100% 0)}.js .rm.dn.in{clip-path:inset(0)}
+.js .rm.dn{clip-path:inset(0 0 100% 0)}.js .rm.dn.in{clip-path:inset(-2px)}
 /* 1. первый экран */
 .hero{height:100svh;min-height:640px;padding:0;overflow:hidden}
 .hero .ph{background:#151110}
@@ -374,10 +374,6 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 
 /* большие карточки на всю ширину и высоту экрана */
 /* курсор */
-.cur{position:fixed;left:0;top:0;z-index:1500;width:0;height:0;pointer-events:none;will-change:transform;transform:translate3d(-300px,-300px,0)}
-.cur i{position:absolute;left:-52px;top:-52px;width:104px;height:104px;border-radius:50%;background:var(--cream);color:#1c1715;display:flex;align-items:center;justify-content:center;font:500 11px/1 var(--f);font-style:normal;letter-spacing:.06em;text-transform:uppercase;transform:scale(0);transition:transform .45s cubic-bezier(.25,1,.5,1)}
-.cur.on i{transform:scale(1)}
-@media (hover:hover) and (pointer:fine){.lnk,.lnk *{cursor:none}}
 /* светлая шторка */
 .dr-p{--ink2:#ece5da;--cream:#1c1715;--c2:rgba(28,23,21,.82);--c3:rgba(28,23,21,.62);--line:rgba(28,23,21,.16);width:min(720px,100%);background:#ece5da;color:#1c1715}
 .dr-bg{background:rgba(10,8,7,.62)}
@@ -605,11 +601,11 @@ button.xc .more{display:inline-block}
     <h2 class="h2 sp">Шедевры частных коллекций</h2>
   </div>
   <div class="ex-g" id="exG">
-    <button type="button" class="xc rv lnk" data-t="now" data-d="ex1"><span class="im rm dn"><img src="https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@85f98cb/gallery/img/g12.webp" alt="" loading="lazy"></span><span class="shade"></span><span class="cap"><span class="mt">Основная экспозиция</span><h3>Современное камнерезное искусство из&nbsp;частных собраний</h3><span class="more">Подробнее</span></span></button>
-    <button type="button" class="xc rv t1 lnk" data-t="now" data-d="ex2"><span class="im rm dn"><img src="https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@85f98cb/gallery/img/g13.webp" alt="" loading="lazy"></span><span class="mt">Основная экспозиция</span><h3>Кабинет старых мастеров. Европейская живопись XV–XIX веков из&nbsp;частных собраний</h3><span class="more">Подробнее</span></button>
-    <button type="button" class="xc rv lnk" data-t="now" data-d="ex3"><span class="im rm dn"><img src="https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@85f98cb/gallery/img/g14.webp" alt="" loading="lazy"></span><span class="mt">Выставка</span><h3>Образы веры: итальянская живопись и&nbsp;русская икона XIV–XVI веков</h3><span class="more">Подробнее</span></button>
-    <button type="button" class="xc rv t2 lnk" data-t="now" data-d="ex4"><span class="im rm dn"><img src="https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@85f98cb/gallery/img/g15.webp" alt="" loading="lazy"></span><span class="mt">Выставка</span><h3>Золотой век русского портрета. 1760–1820-е годы</h3><span class="more">Подробнее</span></button>
-    <button type="button" class="xc rv lnk" data-t="now" data-d="ex5"><span class="im rm dn"><img src="https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@85f98cb/gallery/img/g16.webp" alt="" loading="lazy"></span><span class="mt">Выставка</span><h3>Русский модернизм. Живопись 1890-х – 1930-х годов из&nbsp;частных собраний</h3><span class="more">Подробнее</span></button>
+    <button type="button" class="xc rv" data-t="now" data-d="ex1"><span class="im rm dn"><img src="https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@85f98cb/gallery/img/g12.webp" alt="" loading="lazy"></span><span class="shade"></span><span class="cap"><span class="mt">Основная экспозиция</span><h3>Современное камнерезное искусство из&nbsp;частных собраний</h3><span class="more">Подробнее</span></span></button>
+    <button type="button" class="xc rv t1" data-t="now" data-d="ex2"><span class="im rm dn"><img src="https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@85f98cb/gallery/img/g13.webp" alt="" loading="lazy"></span><span class="mt">Основная экспозиция</span><h3>Кабинет старых мастеров. Европейская живопись XV–XIX веков из&nbsp;частных собраний</h3><span class="more">Подробнее</span></button>
+    <button type="button" class="xc rv" data-t="now" data-d="ex3"><span class="im rm dn"><img src="https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@85f98cb/gallery/img/g14.webp" alt="" loading="lazy"></span><span class="mt">Выставка</span><h3>Образы веры: итальянская живопись и&nbsp;русская икона XIV–XVI веков</h3><span class="more">Подробнее</span></button>
+    <button type="button" class="xc rv t2" data-t="now" data-d="ex4"><span class="im rm dn"><img src="https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@85f98cb/gallery/img/g15.webp" alt="" loading="lazy"></span><span class="mt">Выставка</span><h3>Золотой век русского портрета. 1760–1820-е годы</h3><span class="more">Подробнее</span></button>
+    <button type="button" class="xc rv" data-t="now" data-d="ex5"><span class="im rm dn"><img src="https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@85f98cb/gallery/img/g16.webp" alt="" loading="lazy"></span><span class="mt">Выставка</span><h3>Русский модернизм. Живопись 1890-х – 1930-х годов из&nbsp;частных собраний</h3><span class="more">Подробнее</span></button>
   </div>
 </section>
 
@@ -657,7 +653,6 @@ button.xc .more{display:inline-block}
 </script>
 </main>
 
-<div class="cur" id="cur" aria-hidden="true"><i>Смотреть</i></div>
 <div class="dr" id="dr" aria-hidden="true"><div class="dr-bg" data-close></div><div class="dr-p" role="dialog" aria-modal="true" aria-labelledby="drT"><div class="dr-x"><button type="button" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></div><div class="dr-c" id="drC"></div></div></div>
 
 <template id="d-ex1">

@@ -64,18 +64,6 @@ D.addEventListener('keydown',function(e){if(e.key==='Escape'&&dr.classList.conta
 D.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('#dr a.tp-buy,a.cimh-cta,a.cimh-mcta,.cimh-sticky a');if(!a)return;
  if(!a.closest('#dr')&&!/timepad|#visit/.test(a.getAttribute('href')||''))return;var b=D.getElementById('buyBtn');if(!b)return;e.preventDefault();e.stopPropagation();if(a.closest('#dr'))closeDr();b.click()},true);
 
-/* курсор «Смотреть» над карточками программ (как в нейролабе) */
-(function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches||calm)return;var cur=D.getElementById('cur'),x=0,y=0,tx=0,ty=0,raf=0,inside=false;if(!cur)return;
- function loop(){x+=(tx-x)*.45;y+=(ty-y)*.45;cur.style.transform='translate3d('+x+'px,'+y+'px,0)';raf=(Math.abs(tx-x)+Math.abs(ty-y)>.3)?requestAnimationFrame(loop):0}
- function set(e){tx=e.clientX;ty=e.clientY;if(!raf)raf=requestAnimationFrame(loop)}
- $$('.lnk').forEach(function(a){
-  a.addEventListener('pointerenter',function(e){inside=true;x=tx=e.clientX;y=ty=e.clientY;cur.style.transform='translate3d('+x+'px,'+y+'px,0)';cur.classList.add('on')});
-  a.addEventListener('pointermove',set,{passive:true});
-  a.addEventListener('pointerleave',function(){inside=false;cur.classList.remove('on')})});
- addEventListener('scroll',function(){if(!inside)return;var el=D.elementFromPoint(tx,ty);if(!el||!el.closest('.lnk')){inside=false;cur.classList.remove('on')}},{passive:true});
- D.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.lnk')){cur.classList.remove('on');inside=false}});
-})();
-
 /* лента залов: колесо/тачпад, палец, перетаскивание мышью */
 function track(tr,bar,home){
  function fx(){var m=tr.scrollWidth-tr.clientWidth,w=tr.clientWidth/tr.scrollWidth;bar.style.width=(w*100).toFixed(1)+'%';bar.style.transform='translateX('+(m>0?(tr.scrollLeft/m)*(1/w-1)*100:0).toFixed(1)+'%)'}

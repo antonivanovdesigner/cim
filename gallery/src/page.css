@@ -4,7 +4,7 @@
 .sec-h .h2{max-width:20ch}
 .sec-h .sub{max-width:38ch}
 
-.js .rm.dn{clip-path:inset(0 0 100% 0)}.js .rm.dn.in{clip-path:inset(0)}
+.js .rm.dn{clip-path:inset(0 0 100% 0)}.js .rm.dn.in{clip-path:inset(-2px)}
 /* 1. первый экран */
 .hero{height:100svh;min-height:640px;padding:0;overflow:hidden}
 .hero .ph{background:#151110}
@@ -315,10 +315,6 @@ html.dr-lock,html.dr-lock body{overflow:hidden}
 
 /* большие карточки на всю ширину и высоту экрана */
 /* курсор */
-.cur{position:fixed;left:0;top:0;z-index:1500;width:0;height:0;pointer-events:none;will-change:transform;transform:translate3d(-300px,-300px,0)}
-.cur i{position:absolute;left:-52px;top:-52px;width:104px;height:104px;border-radius:50%;background:var(--cream);color:#1c1715;display:flex;align-items:center;justify-content:center;font:500 11px/1 var(--f);font-style:normal;letter-spacing:.06em;text-transform:uppercase;transform:scale(0);transition:transform .45s cubic-bezier(.25,1,.5,1)}
-.cur.on i{transform:scale(1)}
-@media (hover:hover) and (pointer:fine){.lnk,.lnk *{cursor:none}}
 /* светлая шторка */
 .dr-p{--ink2:#ece5da;--cream:#1c1715;--c2:rgba(28,23,21,.82);--c3:rgba(28,23,21,.62);--line:rgba(28,23,21,.16);width:min(720px,100%);background:#ece5da;color:#1c1715}
 .dr-bg{background:rgba(10,8,7,.62)}
