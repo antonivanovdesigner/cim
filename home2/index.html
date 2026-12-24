@@ -253,8 +253,11 @@ html.curon .stc{cursor:none}
  .ev2 .ev-track{display:flex;column-gap:8px;height:clamp(360px,54svh,500px);contain:layout paint}
  .ev-track .af-card{flex:1 1 0;min-width:0;width:auto;height:100%;aspect-ratio:auto}
  .ev-track .af-card .ph>img{transform:none;transition:opacity .6s}
-  .ev-track .af-card h3{font-size:clamp(24px,2.2vw,38px);line-height:1.06;letter-spacing:-.02em}
+  .ev-track .af-card h3{font-size:var(--fs,24px)}
+ .ev-track.abs .af-card h3{transform-origin:0 100%}
+ .ev-track.abs .af-card.big h3{scale:1.4}
  .ev-track.abs.act .af-card:not(.big) .cap{opacity:0}
+ .ev-track.abs.go .af-card h3{transition:scale .7s cubic-bezier(.25,1,.5,1)}
  .ev-track.abs.go .af-card .cap{transition:opacity .4s}
  /* раздвижение без пересчёта вёрстки: карточки сдвигаются и перекрывают друг друга */
  .ev2 .ev-track.abs{position:relative;display:block;margin-left:0;margin-right:0;padding:0;overflow:hidden}
@@ -277,6 +280,7 @@ html.curon .stc{cursor:none}
 @media (min-width:821px){.ev2.cs h2 br{display:none}}
 .stc picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cs .stc .ct{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;top:0;bottom:0;right:auto;width:min(720px,calc(100% - 2 * var(--pad)));text-shadow:0 1px 2px rgba(0,0,0,.6),0 2px 18px rgba(0,0,0,.6)}
+@media (min-width:821px){.cs .stc h3{font-size:clamp(24px,2.2vw,38px);line-height:1.06}}
 .cs .stc .ds{margin-top:clamp(16px,2vw,28px)}
 .cs .stc .ds p{color:var(--cream);font-size:16px;max-width:40ch}
 .cs .stc::before{background:linear-gradient(to right,rgba(0,0,0,.78),rgba(0,0,0,.45) 34%,rgba(0,0,0,0) 64%)}
@@ -317,7 +321,7 @@ html .cimh{--ink:#000;--ink2:#000}html.ongrey .cimh.is-solid .cimh-bar{backgroun
   <div class="af-track ev-track">
 <a class="af-card shade-b" style="--i:0" href="/business"><div class="ph" data-hv="https://kinescope.io/fMzXKsw7x65fY8fwwu4uLc/720p"><img src="https://edge-ams-1.kinescopecdn.net/37b91fc8-d683-49ee-9446-78c6f1a899bd/posters/baf029f2-bbb5-410f-8c20-6622bbf6ef3f/poster_lg/01a2a5ef-9425-7cf9-82e5-6d22355ee728.jpg" alt="Аренда галереи" decoding="async"></div><div class="cap"><h3>Аренда<br>галереи</h3><span class="more">Подробнее</span></div></a>
 <a class="af-card shade-b" style="--i:1" href="/gallery"><div class="ph" data-hv="https://kinescope.io/tyut2icmyT8qhF7FRZiCqS/720p"><img src="https://edge-ams-1.kinescopecdn.net/37b91fc8-d683-49ee-9446-78c6f1a899bd/posters/9196fb34-c074-420c-83e7-86e75fffe246/poster_lg/01a288ed-40a0-705f-a822-01bc16b9523e.jpg" alt="Приватные экскурсии" decoding="async"></div><div class="cap"><h3>Приватные экскурсии</h3><span class="more">Подробнее</span></div></a>
-<a class="af-card shade-b" style="--i:2" href="https://artcenter.inspiroprojects.ru" target="_blank" rel="noopener"><div class="ph" data-hv="https://kinescope.io/2C9WYQKKDDPg7SZKJ1uzSK/720p"><img src="https://edge-ams-1.kinescopecdn.net/37b91fc8-d683-49ee-9446-78c6f1a899bd/posters/33eb3b68-d78d-4f63-a478-e76514090c42/poster_lg/01a2a5f0-2d32-70fd-b556-8046723b266c.jpg" alt="Гастрономический ужин" decoding="async"></div><div class="cap"><h3>Гастроно&shy;мический ужин</h3><span class="more">Подробнее</span></div></a>
+<a class="af-card shade-b" style="--i:2" href="https://artcenter.inspiroprojects.ru" target="_blank" rel="noopener"><div class="ph" data-hv="https://kinescope.io/2C9WYQKKDDPg7SZKJ1uzSK/720p"><img src="https://edge-ams-1.kinescopecdn.net/37b91fc8-d683-49ee-9446-78c6f1a899bd/posters/33eb3b68-d78d-4f63-a478-e76514090c42/poster_lg/01a2a5f0-2d32-70fd-b556-8046723b266c.jpg" alt="Гастрономический ужин" decoding="async"></div><div class="cap"><h3>Гастрономический ужин</h3><span class="more">Подробнее</span></div></a>
 <a class="af-card shade-b" style="--i:3" href="#concerts"><div class="ph" data-hv="https://kinescope.io/rQaT26jDBUaCLEu3fp3g6G/720p"><img src="https://edge-ams-1.kinescopecdn.net/37b91fc8-d683-49ee-9446-78c6f1a899bd/posters/6a6a701a-6f07-4eec-9bc9-48bd3f9fd2b5/poster_lg/01a2a5ef-8e13-7c24-88cc-5ae670aa5d7e.jpg" alt="Концертные программы" decoding="async"></div><div class="cap"><h3>Концертные программы</h3><span class="more">Подробнее</span></div></a>
 <a class="af-card shade-b" style="--i:4" href="/business"><div class="ph" data-hv="https://kinescope.io/qT1uKLtw6R5H2VCmWoG2ZE/720p"><img src="https://edge-ams-1.kinescopecdn.net/37b91fc8-d683-49ee-9446-78c6f1a899bd/posters/4695b0dc-ba64-409a-8b11-488754a9fe8d/poster_lg/01a288ed-27f7-70a7-96ce-172c19b37be9.jpg" alt="Камерные лекции и&nbsp;дискуссии" decoding="async"></div><div class="cap"><h3>Камерные лекции и&nbsp;дискуссии</h3><span class="more">Подробнее</span></div></a>
   </div>
@@ -404,9 +408,9 @@ $$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('sect
 (function(){var t=D.querySelector('.ev-track');if(!t)return;var cs=[].slice.call(t.children),n=cs.length,on=-1,K=2.5;
  function put(){if(innerWidth<1101){t.classList.remove('abs','go');return}
   t.classList.add('abs');var c0=cs[0].querySelector('.cap'),g=parseFloat(getComputedStyle(t).columnGap)||14,W=t.clientWidth-g*(n-1),u=W/(on<0?n:n-1+K),min=W/(n-1+K),wm=min*K,x=0;
-  var pad=c0.offsetLeft;t.classList.toggle('act',on>=0);
+  var pad=c0.offsetLeft;t.style.setProperty('--fs',Math.min(32,(W/n-2*pad)/9.3).toFixed(1)+'px');t.classList.toggle('act',on>=0);
   cs.forEach(function(c,i){var w=i===on?u*K:u;c.classList.toggle('big',i===on);c.style.setProperty('--x',Math.round(x)+'px');c.style.setProperty('--wm',Math.ceil(wm)+'px');
-   c.style.setProperty('--mid',Math.round((w-wm)/2)+'px');c.style.setProperty('--cw',((i===on?w:W/n)-2*pad).toFixed(1)+'px');c.style.zIndex=i+1;x+=w+g})}
+   c.style.setProperty('--mid',Math.round((w-wm)/2)+'px');c.style.setProperty('--cw',(W/n-2*pad).toFixed(1)+'px');c.style.zIndex=i+1;x+=w+g})}
  function set(i){if(i===on)return;on=i;put()}
  cs.forEach(function(c,i){c.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')set(i)});c.addEventListener('focus',function(){set(i)})});
  t.addEventListener('pointerleave',function(){set(-1)});t.addEventListener('focusout',function(){set(-1)});
