@@ -37,7 +37,7 @@ page = f'''<!DOCTYPE html>
 t = G / 'tilda'; t.mkdir(exist_ok=True)
 for f in (G.parent / 'home2' / 'tilda').glob('[123] *.html'):
     shutil.copy(f, t / f.name)
-CDN = 'https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@da74434/gallery/img/'
+CDN = 'https://cdn.jsdelivr.net/gh/antonivanovdesigner/cim@39c106b/gallery/img/'
 tl = lambda x: x.replace('srcset="img/', 'srcset="' + CDN).replace('src="img/', 'src="' + CDN)
 (t / '4 Стили и разметка.html').write_text('<!-- Блок 4 из 5: стили и вся разметка страницы «Галерея» (вставить в T123) -->\n<style>\n' + css + '\n</style>\n' + tl(markup) + '\n' + footer + '\n', encoding='utf-8')
 (t / '5 Скрипт.html').write_text('<!-- Блок 5 из 5: скрипт (вставить в T123 последним) -->\n<script>\n' + js + '\n</script>\n', encoding='utf-8')
