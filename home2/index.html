@@ -243,10 +243,17 @@ html.curon .stc{cursor:none}
 @media (min-width:1101px){
  .ev2 .ev-track{display:flex;height:clamp(520px,80svh,780px);contain:layout paint}
  .ev-track .af-card{flex:1 1 0;min-width:0;width:auto;height:100%;aspect-ratio:auto}
- .ev-track .af-card.rv{transition:flex-grow .7s cubic-bezier(.25,1,.5,1),opacity 1s var(--ease),transform 1s var(--ease)}
- .ev-track .af-card:hover,.ev-track .af-card:focus-visible{flex-grow:1.9}
  .ev-track .af-card .ph>img{transform:none;transition:opacity .6s}
- .ev-track .af-card h3{font-size:clamp(18px,1.45vw,28px)}
+ .ev-track .af-card h3{font-size:clamp(17px,1.32vw,26px)}
+ /* раздвижение без пересчёта вёрстки: карточки сдвигаются и перекрывают друг друга */
+ .ev2 .ev-track.abs{position:relative;display:block;margin-left:0;margin-right:0;padding:0;overflow:hidden}
+ .ev-track.abs .af-card{position:absolute;left:0;top:0;width:var(--wm);box-shadow:-18px 0 0 #000;translate:var(--x) 0}
+ .ev-track.abs .af-card .ph,.ev-track.abs .af-card .cap{translate:var(--in) 0}
+ .ev-track.abs .af-card .ph{translate:var(--mid) 0}
+ .ev-track.abs .af-card .cap{right:auto;width:var(--cw);translate:none}
+ .ev-track.abs.go .af-card{transition:translate .7s cubic-bezier(.25,1,.5,1),opacity 1s var(--ease),transform 1s var(--ease)}
+ .ev-track.abs.go .af-card .ph{transition:translate .7s cubic-bezier(.25,1,.5,1)}
+ .ev-track.abs+.sl-c.on{display:none}
 }
 .ev2.cs{padding-bottom:0;scroll-margin-top:var(--hdr)}
 .stc picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -375,6 +382,18 @@ $$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('sect
   function stop(){if(v){v.pause();v.classList.remove('on')}}
   if(touch){new IntersectionObserver(function(es){es[0].intersectionRatio>=.75?play():stop()},{threshold:[0,.75]}).observe(a)}
   else{a.addEventListener('pointerenter',play);a.addEventListener('pointerleave',stop);a.addEventListener('focus',play);a.addEventListener('blur',stop)}})})();
+
+/* карточки мероприятий на компьютере: считаем позиции один раз, дальше двигает видеокарта */
+(function(){var t=D.querySelector('.ev-track');if(!t)return;var cs=[].slice.call(t.children),n=cs.length,on=-1,K=1.9;
+ function put(){if(innerWidth<1101){t.classList.remove('abs','go');return}
+  t.classList.add('abs');var g=parseFloat(getComputedStyle(t).columnGap)||14,W=t.clientWidth-g*(n-1),u=W/(on<0?n:n-1+K),min=W/(n-1+K),wm=min*K,x=0;
+  cs.forEach(function(c,i){var w=i===on?u*K:u;c.style.setProperty('--x',x.toFixed(1)+'px');c.style.setProperty('--wm',wm.toFixed(1)+'px');
+   c.style.setProperty('--mid',((w-wm)/2).toFixed(1)+'px');c.style.setProperty('--cw',(min-2*c.querySelector('.cap').offsetLeft).toFixed(1)+'px');c.style.zIndex=i+1;x+=w+g})}
+ function set(i){if(i===on)return;on=i;put()}
+ cs.forEach(function(c,i){c.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')set(i)});c.addEventListener('focus',function(){set(i)})});
+ t.addEventListener('pointerleave',function(){set(-1)});t.addEventListener('focusout',function(){set(-1)});
+ addEventListener('resize',function(){t.classList.remove('go');put();requestAnimationFrame(function(){if(!calm)t.classList.add('go')})});
+ put();requestAnimationFrame(function(){requestAnimationFrame(function(){if(!calm&&t.classList.contains('abs'))t.classList.add('go')})})})();
 
 /* параллакс */
 var pxs=$$('.px').map(function(p){return {el:p,img:p.querySelector('img'),z:parseFloat(getComputedStyle(p).getPropertyValue('--z'))||1.12,on:false}});
