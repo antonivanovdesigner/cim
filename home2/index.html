@@ -416,7 +416,7 @@ $$('.ph[data-video]').forEach(function(p){if(calm)return;var sec=p.closest('sect
   v.src=o.src+'#t=0.001';o.p.appendChild(v)}
  function play(o){o.want=true;prep(o);o.v.play().catch(function(){})}
  function stop(o){o.want=false;if(o.v)o.v.pause()}
- if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+ if(innerWidth>820&&matchMedia('(hover:hover) and (pointer:fine)').matches){
   list.forEach(function(o){
    o.card.addEventListener('pointerenter',function(){play(o)});o.card.addEventListener('pointerleave',function(){stop(o)});
    o.card.addEventListener('focus',function(){if(o.card.matches(':focus-visible'))play(o)});o.card.addEventListener('blur',function(){stop(o)})});
